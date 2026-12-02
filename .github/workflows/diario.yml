@@ -1,0 +1,39 @@
+name: Diario - dados e publicacao
+on:
+  schedule:
+    - cron: '17 10-23 * * *'   # 7h17-20h17 Brasilia
+    - cron: '17 0-2 * * *'     # 21h17-23h17 Brasilia
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: diario
+  cancel-in-progress: false
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Atualizar dados do Sleeper
+        if: github.event_name != 'push'
+        run: |
+          python3 -I build_data.py --prev data.json --out data_novo.json --fbb fbb.json --kick kickoffs.json --plano plano.json
+          python3 -I -c "import json;d=json.load(open('data_novo.json'));assert len(d['nos']['lineup'])==19 and len(d['classificacao'])==24 and d['mercado']['escalacao']['formacao']"
+          mv data_novo.json data.json
+          git config user.name "Diario PF"
+          git config user.email "diario-bot@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || (git commit -m "Dados $(TZ=America/Sao_Paulo date '+%Y-%m-%d %H:%M')" && (git push || (git pull --rebase && git push)))
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
