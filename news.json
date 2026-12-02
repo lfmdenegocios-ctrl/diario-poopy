@@ -1,27 +1,5 @@
 [
 {
-"id": "2026-12-02-dallas-goedert",
-"tag": "nosso",
-"titulo": "Sources: Eagles TE Goedert out vs. Cardinals with shoulder injury",
-"texto": "Eagles tight end Dallas Goedert will miss Sunday's game against the Cardinals because of a right shoulder injury, sources told NFL Network's Ian Rapoport. Impacto: Dallas Goedert (TE) está no nosso elenco — titular.",
-"quando": "02/12/2026 16:09",
-"ts": "2026-12-02T16:09-03:00",
-"fonte": "ESPN",
-"url": "https://www.espn.com/nfl/story/_/id/50665830/eagles-te-dallas-goedert-shoulder-vs-cardinals",
-"auto": true
-},
-{
-"id": "2026-12-02-dallas-goedert",
-"tag": "nosso",
-"titulo": "Dallas Goedert injury: Eagles tight end will miss Cardinals game while “week-to-week”",
-"texto": "Philly’s starting tight end is once again expected to miss time. Impacto: Dallas Goedert (TE) está no nosso elenco — titular.",
-"quando": "02/12/2026 15:59",
-"ts": "2026-12-02T15:59-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/articles/dallas-goedert-injury-eagles-tight-185943344.html",
-"auto": true
-},
-{
 "id": "2026-12-02-caleb-williams",
 "tag": "liga",
 "titulo": "Latest Week 13 buzz: What now for Browns, Seahawks? Which QBs could get paid in 2027?",
@@ -41,18 +19,8 @@
 "ts": "2026-12-02T15:49-03:00",
 "fonte": "Yahoo Sports",
 "url": "https://sports.yahoo.com/nfl/articles/report-dallas-goedert-week-shoulder-184906332.html",
-"auto": true
-},
-{
-"id": "2026-12-02-dallas-goedert",
-"tag": "nosso",
-"titulo": "Report: Dallas Goedert out this week with a shoulder injury",
-"texto": "The Eagles will reportedly be without tight end Dallas Goedert as they try for their third straight win this weekend. Impacto: Dallas Goedert (TE) está no nosso elenco — titular.",
-"quando": "02/12/2026 15:49",
-"ts": "2026-12-02T15:49-03:00",
-"fonte": "ProFootballTalk",
-"url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/report-dallas-goedert-out-this-week-with-a-shoulder-injury",
-"auto": true
+"auto": true,
+"jogador": "Dallas Goedert"
 },
 {
 "id": "2026-12-02-tommy-devito",
