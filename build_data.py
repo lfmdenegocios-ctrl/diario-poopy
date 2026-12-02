@@ -269,6 +269,6 @@ data = {'atualizado': now.strftime('%d/%m/%Y %H:%M'), 'atualizado_iso': now.isof
         'chance': wp, 'chance_nota': 'Estimativa: projeção do Sleeper (ou pontos já feitos) com desvio de 40 pontos no placar.',
         'divpos': divpos, 'jogos': kick, 'elenco': ros, 'cap': cap, 'contagem': cont, 'fbb_atualizado': fbup,
         'classificacao': st, 'vagas': L['settings'].get('playoff_teams', 8), 'inicio_playoffs': L['settings'].get('playoff_week_start', 15),
-        'calendario': cal(ME), 'mercado': mercado, 'rival': {'rid': RIVAL, 'nome': rown.get(RIVAL), 'cal': cal(RIVAL)}}
+        'calendario': cal(ME), 'mercado': mercado, 'adv_titulares': [nm(i) for i in op['starters']] if op else [], 'rival': {'rid': RIVAL, 'nome': rown.get(RIVAL), 'cal': cal(RIVAL)}}
 json.dump(data, open(a.out, 'w'), ensure_ascii=False)
 print('ok', W, data['nos']['esperado'], data['adv'], wp)
