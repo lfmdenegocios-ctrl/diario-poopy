@@ -168,6 +168,36 @@ tr.cut td{border-bottom:2px dashed var(--neon)}
 @keyframes glow{50%{box-shadow:0 0 0 7px rgba(255,106,26,.07)}}
 .wk.po{background:linear-gradient(160deg,#1b1430,var(--card));border-style:dashed}.wk.po .res{color:#c9a6ff}
 .note{font-size:13px;color:var(--ink3);margin-top:10px}
+
+/* mercado */
+.alert{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 16px;background:rgba(255,200,61,.08);border:1px solid rgba(255,200,61,.45);margin-bottom:14px}
+.alert b{font:800 16px var(--h);color:var(--mid);letter-spacing:.3px;flex:none}
+.cert{display:inline-block;font:700 11px var(--m);border-radius:999px;padding:2px 8px;margin-left:6px}
+.cert.c{color:var(--ok);background:rgba(93,255,143,.12)}.cert.p{color:var(--neon);background:rgba(46,230,255,.12)}
+.chg{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;align-items:center}
+.chg:first-of-type{border-top:0}.chg .in{color:var(--ok);font:800 14px var(--h)}.chg .out{color:var(--bad);font:800 14px var(--h)}
+.gtabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.gtabs button{font:800 15px var(--h);letter-spacing:.4px;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:10px;padding:9px 14px;min-height:42px;cursor:pointer}
+.gtabs button[aria-pressed=true]{background:var(--neon);color:#04141a;border-color:var(--neon)}
+.fa .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.fa .pn{font:800 21px/1.05 var(--h)}
+.fa .meta{font:500 13px var(--m);color:var(--ink2);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 8px}
+.stats div{background:rgba(255,255,255,.04);border-radius:10px;padding:8px 6px;text-align:center}
+.stats b{display:block;font:700 18px var(--m)}.stats span{font:600 11px var(--b);color:var(--ink3)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font:600 12px var(--b);border-radius:999px;padding:3px 9px;background:rgba(46,230,255,.1);color:var(--neon)}
+.chip.hot{background:rgba(255,106,26,.15);color:var(--acc2)}
+.cmp{font-size:13px;color:var(--ink2);margin-top:8px}
+.cmp b{color:var(--ok)}
+.badge-up{font:800 11px var(--m);color:#04140a;background:var(--ok);border-radius:4px;padding:2px 6px}
+.spark{display:inline-flex;align-items:flex-end;gap:2px;height:22px;vertical-align:middle}
+.spark i{display:block;width:6px;border-radius:2px 2px 0 0;background:var(--neon);opacity:.85}
+.spark i.z{background:var(--ink3);height:2px!important}
+.feed{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));max-width:none}
+.post{display:flex;flex-direction:column}
+.post p{flex:1}
+
 footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--ink3);font-size:13px}
 .empty{color:var(--ink3)}
 .rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}.rv.on{opacity:1;transform:none}
@@ -189,6 +219,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <a href="#escalacao" data-v="escalacao"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="3"/></svg>Escalação</a>
 <a href="#elenco" data-v="elenco"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Elenco e cap</a>
 <a href="#classificacao" data-v="classificacao"><svg viewBox="0 0 24 24"><path d="M8 21V11H3v10M15 21V4h-5v17M21 21v-7h-5v7"/></svg>Classificação</a>
+<a href="#mercado" data-v="mercado"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M15 8h5v5"/></svg>Mercado</a>
 <a href="#noticias" data-v="noticias"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h3v9a2 2 0 0 1-2 2M8 9h6M8 13h6"/></svg>Notícias</a>
 <a href="#calendario" data-v="calendario"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário</a>
 </nav></div></header>
@@ -238,6 +269,22 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <p class="note">A linha tracejada marca o 8º lugar no geral (as 8 vagas). É uma referência aproximada: campeões de divisão têm vaga garantida, e o regulamento fala em 4 divisões enquanto o Sleeper está com 6.</p>
 </section>
 
+
+<section id="v-mercado" hidden>
+<div class="sh"><h2>Mercado</h2><p>Escalação sugerida, livres que valem olhar e quem cortar. Base: projeção do Sleeper, média da temporada, últimas 3 semanas e % de snaps na nossa pontuação. Cada item diz se é certeza ou palpite.</p></div>
+<div id="avisos"></div>
+<div class="grid g2">
+<div class="card rv"><h3 style="font-size:24px">Escalação sugerida <span class="cert p">palpite</span></h3><p class="note" id="sugResumo" style="margin-top:6px"></p><div id="sugChg" style="margin-top:6px"></div><p class="note" id="sugNota"></p></div>
+<div class="card rv"><h3 style="font-size:24px;margin-bottom:8px">Formação sugerida</h3><div class="field" id="sugField"></div><div id="sugSeal" style="margin-top:10px"></div></div>
+</div>
+<h3 style="font-size:28px;margin:26px 0 4px">Livres no radar</h3>
+<p class="note" style="margin:0 0 6px">Jogadores sem time na liga. A posição é a do Sleeper: confira no FBB antes do lance (posição errada pode invalidar a formação). Valor de lance fica para o grupo decidir.</p>
+<div class="gtabs" id="gtabs" role="group" aria-label="Posição"></div>
+<div class="grid g3" id="alvos"></div>
+<h3 style="font-size:28px;margin:26px 0 4px">Candidatos a corte</h3>
+<p class="note" style="margin:0 0 12px">Drop na temporada: o salário de 2026 continua contando 100% no cap; contratos de 2+ anos geram multa em 2027 (40%, 60% ou 80% conforme os anos restantes — base de cálculo estimada).</p>
+<div class="grid g3" id="cortes"></div>
+</section>
 <section id="v-noticias" hidden>
 <div class="sh"><h2>Notícias</h2><p>Só o que importa para nós e para a liga, com fonte e horário de Brasília. Mais recente no topo.</p></div>
 <div class="filters" role="group" aria-label="Filtrar notícias"><button data-f="todas" aria-pressed="true">Todas</button><button data-f="nosso" aria-pressed="false">Nosso time</button><button data-f="liga" aria-pressed="false">Liga/waiver</button><button data-f="nfl" aria-pressed="false">NFL geral</button></div>
@@ -274,7 +321,7 @@ function animate(view){
  if(view==='capa'){count($('usPt'),D.nos.pts,2);count($('opPt'),D.adv.pts,2);const c=D.chance;$('ringFg').style.strokeDashoffset=String(364.4*(1-c/100));count($('ringTxt'),c,0,'%');for(const el of document.querySelectorAll('#kpis [data-c]'))count(el,+el.dataset.c,+el.dataset.d||0,el.dataset.s||'')}
  if(view==='elenco'){for(const el of document.querySelectorAll('#v-elenco [data-w]'))el.style.width=el.dataset.w+'%';for(const el of document.querySelectorAll('#capk [data-c]'))count(el,+el.dataset.c,+el.dataset.d||0,el.dataset.s||'')}
 }
-function views(){const v=(location.hash||'#capa').slice(1);const ok=['capa','escalacao','elenco','classificacao','noticias','calendario'].includes(v)?v:'capa';
+function views(){const v=(location.hash||'#capa').slice(1);const ok=['capa','escalacao','mercado','elenco','classificacao','noticias','calendario'].includes(v)?v:'capa';
  for(const s of document.querySelectorAll('main section'))s.hidden=s.id!=='v-'+ok;
  for(const a of document.querySelectorAll('.tabs a')){if(a.dataset.v===ok){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}
  animate(ok)}
@@ -319,7 +366,7 @@ function escalacao(){
  $('seal').innerHTML=f?`<span class="seal ok">✓ Formação ${esc(f.nome)} válida</span>`:`<span class="seal bad">✕ Formação inválida</span> <span class="note">Nenhuma das formações 4-3, 4-4, 3-4 e 3-3-5 fecha com estes jogadores.</span>`;
  $('ofe').innerHTML=of.map(p=>`<div class="card pc glow ${stCls(p)} rv"><div class="top"><span class="slot">${esc(SL[p.slot]||p.slot)}</span><span class="stp ${stCls(p)}">${esc(stTxt(p))}</span></div>
  <div class="pn">${esc(p.n)}</div><div class="gm">${esc(p.team||'')}${p.opp?' x '+esc(p.opp):''}${p.jogo&&p.jogo!=='bye'?' · '+esc(p.jogo):''}</div>
- <div class="pj">${p.pts?fmt(p.pts,2):fmt(p.proj)}<small>${p.pts?'pontos':'projeção'}</small></div></div>`).join('');
+ <div class="pj">${p.pts?fmt(p.pts,2):fmt(p.proj)}<small>${p.pts?'pontos':'projeção'}</small></div><div class="gm">média ${fmt(p.ppg)} · últ. 3 ${fmt(p.ult3)} · snaps ${p.snap!=null?p.snap+'%':'—'} ${spark(p.ult)}</div></div>`).join('');
 }
 function elenco(){
  const c=D.cap||{},up=String(D.fbb_atualizado||'');
@@ -331,7 +378,7 @@ function elenco(){
  const ord=['QB','RB','WR','TE','K','DT','DL','DE','DE/LB','LB','CB','CB/S','DB','S'];
  const r=D.elenco.slice().sort((a,b)=>(ord.indexOf(a.pos)-ord.indexOf(b.pos))||((b.sal?.[0]||0)-(a.sal?.[0]||0)));
  const y=v=>v==null?'—':'$'+fmt(v);
- $('ros').innerHTML='<thead><tr><th>Jogador</th><th>Pos.</th><th>NFL</th><th>Situação</th><th class="n">2026</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th><th class="n">Anos</th><th>Contrato</th></tr></thead><tbody>'+r.map(p=>{const s=stCls(p);return`<tr><td><b>${esc(p.n)}</b>${s==='q'||s==='out'?`<span class="sw ${s}">${esc(p.st)}</span>`:''}</td><td class="pos">${esc(p.pos)}</td><td>${esc(p.team||'—')}</td><td>${esc(p.onde)}</td>${[0,1,2,3].map(i=>`<td class="n">${y(p.sal?.[i])}</td>`).join('')}<td class="n">${p.anos??'—'}</td><td class="ctype">${esc(p.tipo||'—')}</td></tr>`}).join('')+'</tbody>';
+ $('ros').innerHTML='<thead><tr><th>Jogador</th><th>Pos.</th><th>NFL</th><th>Situação</th><th class="n">Média</th><th>Últ. 3</th><th class="n">Snaps</th><th class="n">2026</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th><th class="n">Anos</th><th>Contrato</th></tr></thead><tbody>'+r.map(p=>{const s=stCls(p);return`<tr><td><b>${esc(p.n)}</b>${s==='q'||s==='out'?`<span class="sw ${s}">${esc(p.st)}</span>`:''}</td><td class="pos">${esc(p.pos)}</td><td>${esc(p.team||'—')}</td><td>${esc(p.onde)}</td><td class="n">${fmt(p.ppg)}</td><td>${spark(p.ult)}</td><td class="n">${p.snap!=null?p.snap+'%':'—'}</td>${[0,1,2,3].map(i=>`<td class="n">${y(p.sal?.[i])}</td>`).join('')}<td class="n">${p.anos??'—'}</td><td class="ctype">${esc(p.tipo||'—')}</td></tr>`}).join('')+'</tbody>';
 }
 function classif(){
  const me=D.classificacao.find(t=>t.rid===8),dv=D.classificacao.filter(t=>t.div===me.div);
@@ -350,6 +397,38 @@ function calendario(){
  $('weeks').innerHTML=wk.join('');
  $('calNota').textContent=D.calendario.some(x=>x.ajustado)?'* Resultado oficial da liga diferente do placar do Sleeper (ajuste do comissário, por exemplo por formação inválida).':'';
 }
+
+function spark(a){a=a||[];const mx=Math.max(1,...a.map(v=>v||0));return '<span class="spark" title="'+esc(a.map(v=>v==null?'—':fmt(v)).join(' · '))+'">'+a.map(v=>v==null||v<=0?'<i class="z"></i>':`<i style="height:${Math.max(3,Math.round(v/mx*22))}px"></i>`).join('')+'</span>'}
+let gsel=null;
+function mercado(){
+ const M=D.mercado;if(!M)return;
+ $('avisos').innerHTML=(M.plano||[]).map(a=>`<div class="alert"><b>${a.tipo==='prazo'?'PRAZO':'AVISO'}</b><span>${esc(a.texto)}<span class="cert ${a.certeza==='certo'?'c':'p'}">${a.certeza==='certo'?'certeza':'palpite'}</span></span></div>`).join('')+`<div class="alert" style="background:rgba(46,230,255,.06);border-color:rgba(46,230,255,.35)"><b style="color:var(--neon)">ELENCO</b><span>${M.elenco_ocupado}/${M.elenco_max} vagas ocupadas (sem IR e taxi). Cap disponível: $${fmt(D.cap?.disponivel)}M — cada FAAB de lance sai daqui.</span></div>`;
+ const E=M.escalacao;
+ $('sugResumo').innerHTML=`Projeção da sugerida <b class="mono">${fmt(E.proj)}</b> contra <b class="mono">${fmt(E.proj_atual)}</b> da escalação salva no Sleeper.`;
+ const ent=E.entra||[],sai=E.sai||[];
+ $('sugChg').innerHTML=ent.length?ent.map((x,i)=>{const s=sai[i];const close=s&&s.valor!=null&&Math.abs((x.valor||0)-(s.valor||0))<1.2;return `<div class="chg"><span><span class="in">ENTRA</span> ${esc(x.n)} <span class="ctype">(${esc(x.slot)} · proj ${fmt(x.proj)} · últ.3 ${fmt(x.ult3)})</span></span><span>${s?`<span class="out">SAI</span> ${esc(s.n)} <span class="ctype">(${esc(s.motivo)})</span>${close?' <span class="cert p">troca apertada</span>':''}`:''}</span></div>`}).join(''):'<p class="note">A escalação salva no Sleeper já é a melhor pelos números.</p>';
+ $('sugNota').textContent=E.nota||'';
+ const g={DT:[],DE:[],LB:[],CB:[],S:[]};for(const x of E.defesa||[])(g[x.slot]||(g[x.slot]=[])).push(x);
+ const last=s=>{const w=String(s).split(' ');return w.length>1&&/^(Jr\.?|Sr\.?|II|III|IV)$/.test(w[w.length-1])?w[w.length-2]:w[w.length-1]};
+ const tk=(p,k)=>`<div class="tk ${stCls(p)}"><i>${esc(k)}</i><b>${esc(last(p.n))}</b><small>${fmt(p.proj)}</small></div>`;
+ const cbs=g.CB.slice(),cl=cbs.shift(),cr=cbs.shift();const dl=[...g.DE.slice(0,1),...g.DT,...g.DE.slice(1)];
+ $('sugField').innerHTML=`<div class="flegend"><span>DEFESA · ${esc(E.formacao||'?')}</span><span>projeção</span></div><div class="frow">${g.S.map(p=>tk(p,'S')).join('')}</div><div class="frow">${g.LB.map(p=>tk(p,'LB')).join('')}${cbs.map(p=>tk(p,'CB')).join('')}</div><div class="frow dl"><div>${cl?tk(cl,'CB'):''}</div><div class="mid">${dl.map(p=>tk(p,g.DT.includes(p)?'DT':'DE')).join('')}</div><div>${cr?tk(cr,'CB'):''}</div></div><div class="los"><span>linha de scrimmage</span></div>`;
+ const f=formation((E.defesa||[]).map(x=>({pos:x.slot})));
+ $('sugSeal').innerHTML=f?`<span class="seal ok">✓ Formação ${esc(f.nome)} válida</span>`:`<span class="seal bad">✕ Formação inválida</span>`;
+ const G=Object.keys(M.alvos||{});if(!gsel){let b=-1e9;for(const k of G)for(const x of M.alvos[k]||[])if(x.melhora&&x.vs){const d=(x.ult3??x.ppg??0)-(x.vs.v||0)+((x.snap||0)>=60?3:0);if(d>b){b=d;gsel=k}}gsel=gsel||G[0]}
+ const nm={QB:'QB',RB:'RB',WR:'WR',TE:'TE',K:'K',DL:'DL',LB:'LB',DB:'DB'};
+ $('gtabs').innerHTML=G.map(k=>`<button data-g="${k}" aria-pressed="${k===gsel}">${nm[k]||k}${(M.alvos[k]||[]).some(x=>x.melhora)?' •':''}</button>`).join('');
+ for(const b of $('gtabs').querySelectorAll('button'))b.onclick=()=>{gsel=b.dataset.g;mercado()};
+ const L=M.alvos[gsel]||[];
+ $('alvos').innerHTML=L.length?L.map(x=>`<div class="card fa glow"><div class="top"><div><div class="pn">${esc(x.n)}</div><div class="meta">${esc(x.pos)} · ${esc(x.team)}${x.opp?' x '+esc(x.opp):''}${x.jogo&&x.jogo!=='bye'?' · '+esc(x.jogo):''}</div></div>${x.melhora?'<span class="badge-up">MELHORA</span>':''}</div>
+ <div class="stats"><div><b>${fmt(x.proj)}</b><span>proj.</span></div><div><b>${fmt(x.ult3)}</b><span>últ. 3</span></div><div><b>${fmt(x.ppg)}</b><span>média</span></div><div><b>${x.snap!=null?x.snap+'%':'—'}</b><span>snaps</span></div></div>
+ <div class="chips">${x.dc?`<span class="chip">depth: ${esc(x.dc)}</span>`:''}${(x.sinais||[]).map(s=>`<span class="chip ${/herda/.test(s)?'hot':''}">${esc(s)}</span>`).join('')}</div>
+ ${x.vs?`<div class="cmp">Nosso pior ${esc(gsel)}: ${esc(x.vs.n)} (${fmt(x.vs.v)} nas últ. 3)${x.melhora?' — <b>este rende mais</b>':''}</div>`:''}</div>`).join(''):'<p class="empty">Nenhum livre relevante nesta posição agora.</p>';
+ $('cortes').innerHTML=(M.cortes||[]).map(c=>`<div class="card fa"><div class="top"><div><div class="pn">${esc(c.n)}</div><div class="meta">${esc(c.pos)} · ${esc(c.team||'—')}</div></div>${c.motivo.some(m=>/grupo/.test(m))?'<span class="badge-up" style="background:var(--mid)">COMBINADO</span>':''}</div>
+ <div class="stats"><div><b>${fmt(c.ult3)}</b><span>últ. 3</span></div><div><b>${c.snap!=null?c.snap+'%':'—'}</b><span>snaps</span></div><div><b>$${fmt(c.sal)}M</b><span>salário 26</span></div><div><b>${c.multa_2027?'$'+fmt(c.multa_2027)+'M':'zero'}</b><span>multa 27</span></div></div>
+ <div class="chips">${(c.motivo||[]).map(m=>`<span class="chip">${esc(m)}</span>`).join('')}${c.anos?`<span class="chip">${c.anos} ano(s) de contrato</span>`:''}</div></div>`).join('')||'<p class="empty">Ninguém para cortar agora.</p>';
+}
+
 function isNew(n){const t=Date.parse(n.ts||'');return t&&Date.now()-t<6*3600e3}
 function feed(){
  const list=news.filter(n=>filt==='todas'||n.tag===filt);
@@ -362,7 +441,7 @@ for(const b of document.querySelectorAll('.filters button'))b.addEventListener('
 try{const s=localStorage.getItem('pf-filt');if(s&&(s==='todas'||TAGS[s])){filt=s;for(const x of document.querySelectorAll('.filters button'))x.setAttribute('aria-pressed',String(x.dataset.f===s))}}catch(e){}
 addEventListener('hashchange',views);
 const pd=fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;$('upd').textContent='Atualizado às '+String(d.atualizado).slice(11);
- for(const f of [capa,escalacao,elenco,classif,calendario]){try{f()}catch(e){console.error(e)}}}).catch(e=>{$('upd').textContent='sem dados agora';console.error(e)});
+ for(const f of [capa,escalacao,mercado,elenco,classif,calendario]){try{f()}catch(e){console.error(e)}}}).catch(e=>{$('upd').textContent='sem dados agora';console.error(e)});
 const pn=fetch('news.json',{cache:'no-store'}).then(r=>r.json()).then(n=>{news=Array.isArray(n)?n.slice().sort((a,b)=>String(b.ts||'').localeCompare(String(a.ts||''))):[];feed()}).catch(()=>{$('feed').innerHTML='<p class="empty">Não consegui carregar as notícias agora.</p>'});
 Promise.allSettled([pd,pn]).then(views);
 }
