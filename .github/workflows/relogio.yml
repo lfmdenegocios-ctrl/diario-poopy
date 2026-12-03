@@ -1,0 +1,40 @@
+name: Relogio - dispara o Diario toda hora
+# O agendamento nativo do GitHub (schedule) nao esta disparando de forma confiavel.
+# Este workflow fica rodando ~5h30, dispara o Diario a cada hora (7h-23h de Brasilia)
+# e no fim se reinicia sozinho. O schedule abaixo so serve para religar se a corrente quebrar.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/relogio.yml']
+  schedule:
+    - cron: '47 */3 * * *'
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: relogio
+  cancel-in-progress: false
+jobs:
+  relogio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Disparar o Diario de hora em hora
+        run: |
+          fim=$((SECONDS + 330*60))
+          ultimo=""
+          while [ $SECONDS -lt $fim ]; do
+            hora=$(TZ=America/Sao_Paulo date +%-H)
+            chave=$(TZ=America/Sao_Paulo date +%Y%m%d%H)
+            if [ "$hora" -ge 7 ] && [ "$hora" -le 23 ] && [ "$chave" != "$ultimo" ]; then
+              echo "$(TZ=America/Sao_Paulo date '+%d/%m %H:%M') disparando o Diario"
+              gh workflow run diario.yml --ref main && ultimo="$chave" || echo "falhou, tento de novo em 1 min"
+            fi
+            sleep 60
+          done
+      - name: Reiniciar o relogio
+        run: gh workflow run relogio.yml --ref main
