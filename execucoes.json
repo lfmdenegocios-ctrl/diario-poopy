@@ -1,1 +1,12 @@
-[]
+[
+ {
+  "inicio": "2026-12-03T10:13-03:00",
+  "fim": "2026-12-03T10:27-03:00",
+  "minutos": 14,
+  "buscas_web": 9,
+  "noticias_novas": 1,
+  "dados_ok": true,
+  "alerta": true,
+  "erro": null
+ }
+]
