@@ -234,6 +234,17 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 .tk.fx i{border-style:dashed}
 .tk .fxb{font:800 9px var(--m);letter-spacing:.5px;color:#0b1020;background:var(--acc2);border-radius:4px;padding:0 4px;margin-top:-8px;position:relative;z-index:1}
 .los.top{margin:10px 6px 4px}.los.top span{top:-16px}
+
+.abadge{min-width:20px;height:20px;border-radius:999px;background:var(--bad);color:#fff;font:800 12px/20px var(--m);text-align:center;padding:0 5px;margin-left:2px}
+.al{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok)}
+.al.bad{border-left-color:var(--bad);background:linear-gradient(90deg,rgba(255,77,99,.10),var(--card) 40%)}
+.al.mid{border-left-color:var(--mid);background:linear-gradient(90deg,rgba(255,200,61,.08),var(--card) 40%)}
+.al .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 15px var(--m);background:rgba(93,255,143,.15);color:var(--ok)}
+.al.bad .ic{background:rgba(255,77,99,.18);color:var(--bad)}.al.mid .ic{background:rgba(255,200,61,.15);color:var(--mid)}
+.al h4{margin:0;font:800 17px/1.2 var(--h);letter-spacing:.2px}
+.al p{margin:4px 0 0;color:var(--ink2);font-size:14px}
+.al .rg{font:700 11px var(--m);color:var(--ink3);margin-left:6px}
+#capaAl{border-color:rgba(255,77,99,.6);background:rgba(255,77,99,.12);color:var(--ink)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -247,6 +258,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 </div>
 <nav class="tabs" aria-label="Seções">
 <a href="#capa" data-v="capa"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Capa</a>
+<a href="#alertas" data-v="alertas"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/></svg>Alertas<span class="abadge" id="aBadge" hidden></span></a>
 <a href="#escalacao" data-v="escalacao"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="3"/></svg>Escalação</a>
 <a href="#elenco" data-v="elenco"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Elenco e cap</a>
 <a href="#classificacao" data-v="classificacao"><svg viewBox="0 0 24 24"><path d="M8 21V11H3v10M15 21V4h-5v17M21 21v-7h-5v7"/></svg>Classificação</a>
@@ -257,6 +269,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 
 <main>
 <section id="v-capa">
+<a href="#alertas" id="capaAl" class="alert" style="display:none;text-decoration:none;margin-bottom:14px"></a>
 <div class="mast rv"><div class="mast-logo"><img src="logo.webp" alt="Escudo do Poopy Fictioneers" width="190" height="190"></div><div class="mast-tx"><div class="mast-kick">Diário oficial do vestiário</div><div class="mast-t"><span class="gold">Poopy</span><span class="gold">Fictioneers</span></div><div class="mast-sub"><span>ZNMLE · Dynasty IDP</span><span id="mrec">temporada 2026</span></div></div></div>
 <div class="hero rv">
 <div class="hero-top"><span id="dl">Zona Neutra Master League Edition</span><span class="tagx" id="mode">PROJETADO</span></div>
@@ -328,6 +341,11 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <div class="feed" id="feed"></div>
 </section>
 
+<section id="v-alertas" hidden>
+<div class="sh"><h2>Alertas</h2><p>Checagem automática do regulamento a cada atualização (toda hora, 7h–23h). Vermelho = irregular agora; amarelo = atenção; verde = ok. Posições pelo FBB.</p></div>
+<div id="alSum" class="fsum" style="justify-content:flex-start;margin-bottom:12px"></div>
+<div id="alList" class="grid" style="gap:10px"></div>
+</section>
 <section id="v-calendario" hidden>
 <div class="sh"><h2>Calendário</h2><p>Temporada regular até a semana 14; playoffs nas semanas 15 a 17.</p></div>
 <div class="weeks" id="weeks"></div>
@@ -393,12 +411,67 @@ function animate(view){
  if(view==='capa'){count($('usPt'),D.nos.pts,2);count($('opPt'),D.adv.pts,2);const c=D.chance;$('ringFg').style.strokeDashoffset=String(364.4*(1-c/100));count($('ringTxt'),c,0,'%');for(const el of document.querySelectorAll('#kpis [data-c]'))count(el,+el.dataset.c,+el.dataset.d||0,el.dataset.s||'')}
  if(view==='elenco'){for(const el of document.querySelectorAll('#v-elenco [data-w]'))el.style.width=el.dataset.w+'%';for(const el of document.querySelectorAll('#capk [data-c]'))count(el,+el.dataset.c,+el.dataset.d||0,el.dataset.s||'')}
 }
-function views(){const v=(location.hash||'#capa').slice(1);const ok=['capa','escalacao','mercado','elenco','classificacao','noticias','calendario'].includes(v)?v:'capa';
+function views(){const v=(location.hash||'#capa').slice(1);const ok=['capa','escalacao','mercado','elenco','classificacao','noticias','calendario','alertas'].includes(v)?v:'capa';
  for(const s of document.querySelectorAll('main section'))s.hidden=s.id!=='v-'+ok;
  for(const a of document.querySelectorAll('.tabs a')){if(a.dataset.v===ok){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}
  animate(ok)}
 function formation(ps){const o=ps.map(p=>String(p.pos||'').split('/'));let f=null;
  const rec=(i,c,a)=>{if(f)return;if(i===o.length){for(const[k,F]of Object.entries(FORMS))if(Object.keys(F).every(x=>(c[x]||0)===F[x])){f={nome:k,asg:a.slice()};return}return}for(const x of o[i]){c[x]=(c[x]||0)+1;a.push(x);rec(i+1,c,a);a.pop();c[x]--}};rec(0,{},[]);return f}
+
+function alertas(){
+ const A=[];const add=(n,t,tx,rg)=>A.push({n,t,tx,rg});
+ const E=D.elenco||[],ativ=E.filter(x=>x.onde==='Titular'||x.onde==='Banco'),L=D.nos.lineup||[];
+ const lesao=s=>/Out|IR|PUP|Sus/i.test(s||''),fora=s=>/Out|IR|PUP|Sus|Doubtful/i.test(s||'');
+ const nm=l=>l.map(x=>x.n+(x.team?' ('+x.team+')':'')).join(', ');
+ // 7.3.1
+ const ks=ativ.filter(x=>x.pos==='K'&&x.team&&!lesao(x.st)),qbs=ativ.filter(x=>x.pos==='QB'&&/QB1$/.test(x.dc||'')&&!lesao(x.st));
+ if(ks.length>1)add(2,'Dois kickers titulares no elenco',`${nm(ks)}. Só pode 1 K titular saudável no roster principal. Cortar um já: multa e infração.`,'7.3.1');
+ else add(0,'Kicker: só 1 titular saudável',ks.length?nm(ks):'nenhum K no elenco','7.3.1');
+ if(qbs.length>1)add(2,'Dois QBs titulares no elenco',`${nm(qbs)}. Só pode 1 QB titular saudável (exceto bye/lesão do titular). Cortar um até terça 23h.`,'7.3.1');
+ else add(0,'QB: só 1 titular saudável',nm(qbs)||'—','7.3.1');
+ // formação
+ const def=L.filter(p=>IDP.includes(p.slot)),f=formation(def);
+ if(!f)add(2,'Formação defensiva inválida','Nenhuma das formações 4-3, 4-4, 3-4 e 3-3-5 fecha com os titulares, pelas posições do FBB. Formação inválida = derrota automática.','7.4 / 5.3');
+ else add(0,`Formação ${f.nome} válida`,'Conferida com as posições do FBB.','7.4');
+ const semFbb=L.filter(p=>p.fbb===false);
+ if(semFbb.length)add(1,'Posição não confirmada no FBB',nm(semFbb)+'. Conferir no Fantasy Black Belt antes do kickoff.','7.4');
+ // anti-tank
+
+ const tank=L.filter(p=>p.jogo==='bye'||fora(p.st));
+ if(tank.length)add(2,'Titular de bye ou fora do jogo',nm(tank.map(p=>({...p,n:p.n+' — '+(p.jogo==='bye'?'bye':p.st)})))+'. Proibido deixar escalado havendo alternativa no banco.','10');
+ else add(0,'Ninguém de bye ou fora entre os titulares','','10');
+ const duv=L.filter(p=>/Questionable/i.test(p.st||''));
+ if(duv.length)add(1,'Titulares em dúvida (Questionable)',nm(duv)+'. Acompanhar o relatório de lesões até o jogo.','—');
+ // elenco 28–34
+ const n=ativ.length;
+ if(n>34||n<28)add(2,`Elenco com ${n} jogadores`,'Temporada regular: mínimo 28, máximo 34 (sem IR e taxi).','7.2');
+ else add(n>=34?1:0,`Elenco: ${n}/34`,n>=34?'Lotado: qualquer waiver exige corte junto.':'Dentro do limite (28 a 34, sem IR e taxi).','7.2');
+ // limites por posição
+ const LIM={RB:4,WR:6,TE:3,DT:4,DE:6,LB:6,CB:5,S:5},c={};
+ for(const x of ativ){const ps=String(x.pos).split('/');for(const p of ps)c[p]=(c[p]||0)+1/ps.length}
+ const over=Object.keys(LIM).filter(k=>(c[k]||0)>LIM[k]),full=Object.keys(LIM).filter(k=>(c[k]||0)===LIM[k]);
+ if(over.length)add(2,'Acima do limite de posição',over.map(k=>`${k} ${c[k]}/${LIM[k]}`).join(' · ')+'. Regularizar por corte (troca não vale).','7.3');
+ else add(full.length?1:0,'Limites por posição',full.length?'No limite: '+full.map(k=>`${k} ${c[k]}/${LIM[k]}`).join(' · ')+' — pegar alguém dessas posições exige corte da mesma posição.':'Todas abaixo do limite.','7.3');
+ // IR
+ const irBad=E.filter(x=>x.onde==='IR'&&!/IR|PUP/i.test(x.st||''));
+ if(irBad.length)add(2,'Jogador no IR sem status de IR/PUP',nm(irBad.map(x=>({...x,n:x.n+' — '+(x.st||'saudável')})))+'. Só pode ficar no IR quem a NFL declarou IR/PUP.','7.6');
+ else add(0,'IR regular','Todos no IR estão com status IR/PUP.','7.6');
+ // cap
+ const cap=D.cap||{};
+ if(cap.disponivel!=null&&cap.disponivel<0)add(2,'Estouro de cap',`Disponível: $${fmt(cap.disponivel)}M.`,'8.1');
+ else if(cap.disponivel!=null&&cap.disponivel<5)add(1,'Cap apertado',`Só $${fmt(cap.disponivel)}M livres — lance de waiver sai daqui.`,'8.2');
+ else add(0,'Cap ok',`$${fmt(cap.disponivel)}M disponíveis.`,'8.1');
+ // prazos de hoje
+ const hoje=String(D.atualizado||'').slice(0,5),hj=L.filter(p=>String(p.jogo||'').includes(hoje));
+ if(hj.length)add(1,'Titulares que jogam hoje',`${nm(hj)} — trava no kickoff (${[...new Set(hj.map(p=>String(p.jogo).split(' ').pop()))].join(', ')}). Mudanças nesses jogadores só até lá.`,'—');
+ for(const a of (D.mercado?.plano||[]))if(a.tipo==='prazo')add(1,'Prazo combinado',a.texto,'grupo');
+ A.sort((a,b)=>b.n-a.n);
+ const nb=A.filter(a=>a.n===2).length,nm1=A.filter(a=>a.n===1).length;
+ $('alSum').innerHTML=`<span style="color:var(--bad)">${nb} irregular</span><span style="color:var(--mid)">${nm1} atenção</span><span class="tot">${A.length-nb-nm1} ok</span>`;
+ $('alList').innerHTML=A.map(a=>`<div class="al ${a.n===2?'bad':a.n===1?'mid':''}"><span class="ic">${a.n===2?'!':a.n===1?'?':'✓'}</span><div><h4>${esc(a.t)}<span class="rg">regra ${esc(a.rg)}</span></h4>${a.tx?`<p>${esc(a.tx)}</p>`:''}</div></div>`).join('');
+ const b=$('aBadge');if(nb){b.hidden=false;b.textContent=nb}else b.hidden=true;
+ const ca=$('capaAl');if(nb){ca.style.display='flex';ca.innerHTML=`<b style="color:var(--bad)">REGRA</b><span>${nb} irregularidade${nb>1?'s':''} no time agora: ${esc(A.filter(a=>a.n===2).map(a=>a.t).join(' · '))}. Toque para ver.</span>`}else ca.style.display='none';
+}
 function rec(rid){const t=D.classificacao.find(x=>x.rid===rid);return t?`${t.v}-${t.d}${t.e?'-'+t.e:''}`:'—'}
 function capa(){
  const live=(D.nos.pts||0)+(D.adv.pts||0)>0;
@@ -515,7 +588,7 @@ for(const b of document.querySelectorAll('.filters button'))b.addEventListener('
 try{const s=localStorage.getItem('pf-filt');if(s&&(s==='todas'||TAGS[s])){filt=s;for(const x of document.querySelectorAll('.filters button'))x.setAttribute('aria-pressed',String(x.dataset.f===s))}}catch(e){}
 addEventListener('hashchange',views);
 const pd=fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;$('upd').textContent='Atualizado às '+String(d.atualizado).slice(11);
- for(const f of [capa,escalacao,mercado,elenco,classif,calendario]){try{f()}catch(e){console.error(e)}}}).catch(e=>{$('upd').textContent='sem dados agora';console.error(e)});
+ for(const f of [capa,escalacao,mercado,elenco,classif,calendario,alertas]){try{f()}catch(e){console.error(e)}}}).catch(e=>{$('upd').textContent='sem dados agora';console.error(e)});
 const pn=fetch('news.json',{cache:'no-store'}).then(r=>r.json()).then(n=>{news=Array.isArray(n)?n.slice().sort((a,b)=>String(b.ts||'').localeCompare(String(a.ts||''))):[];feed()}).catch(()=>{$('feed').innerHTML='<p class="empty">Não consegui carregar as notícias agora.</p>'});
 Promise.allSettled([pd,pn]).then(views);
 }
