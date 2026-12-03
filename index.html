@@ -294,6 +294,13 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 .cal-c{border-radius:6px;font:700 12px var(--m);padding:5px 4px;color:#0b1020}
 .conf-u{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
 .conf-u div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}.conf-u b{display:block;font:800 13px var(--m);color:var(--ink3);letter-spacing:.5px}.conf-u span{font:800 20px var(--m)}
+
+.rc-step{display:flex;align-items:center;gap:8px;font:800 13px var(--m);letter-spacing:1px;text-transform:uppercase;color:var(--ink2);margin:14px 0 8px}.rc-step:first-child{margin-top:0}
+.rc-step span{width:22px;height:22px;border-radius:50%;background:var(--acc);color:#140a04;display:grid;place-items:center;font-size:12px}
+.chips.big button{font-size:16px;padding:10px 18px}
+.rc-adj{margin:4px 0 2px}.rc-adj summary{cursor:pointer;color:var(--neon);font:700 13px var(--b);margin-bottom:8px}
+.rc-leg{margin:4px 2px 8px;line-height:1.5}
+.tend{font:800 12px var(--m);white-space:nowrap}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -387,42 +394,44 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <div class="card" style="padding:0;overflow:auto;margin-top:10px"><table class="stack"><thead><tr><th>Jogador</th><th class="n">Média</th><th class="n">Últ. 3</th><th class="n">Snaps</th><th class="n">Proj.</th><th>Depth</th><th>Cortado por</th><th>Alerta</th></tr></thead><tbody id="cortados"></tbody></table></div>
 </section>
 <section id="v-recorte" hidden>
-<div class="sh"><h2>Recorte de rodadas</h2><p>Pontos de cada jogador num intervalo de semanas, na pontuação da nossa liga. Semanas já jogadas = pontos reais; semanas futuras = projeção do Sleeper (bom para streaming de K, QB e defesa). Posição do nosso elenco pelo FBB; dos demais, pelo depth chart do Sleeper.</p></div>
+<div class="sh"><h2>Recorte de rodadas</h2><p>Quem está rendendo <b>agora</b>, e não só na média da temporada.</p></div>
 <div class="card rc-ctl">
+ <div class="rc-step"><span>1</span>Período</div>
+ <div class="chips big" id="rcPre"><button data-p="u3">Últimas 3</button><button data-p="u4">Últimas 4</button><button data-p="temp">Temporada</button><button data-p="p4">Próximas 4</button></div>
  <div class="rc-top"><b id="rcLbl">—</b><span id="rcTipo" class="ctype"></span></div>
+ <details class="rc-adj"><summary>Ajustar semanas na mão</summary>
  <div class="rc-sl"><div class="rc-tr"><div id="rcFill"></div><div id="rcNow"></div></div><input type="range" id="rcA" min="1" max="17" value="1" aria-label="Semana inicial"><input type="range" id="rcB" min="1" max="17" value="12" aria-label="Semana final"></div>
- <div class="rc-wk" id="rcWk"></div>
- <div class="chips" id="rcPre"><button data-p="temp">Temporada</button><button data-p="u4">Últimas 4</button><button data-p="u3">Últimas 3</button><button data-p="p4">Próximas 4 (proj.)</button><button data-p="rf">Até o fim (proj.)</button></div>
+ <div class="rc-wk" id="rcWk"></div></details>
+ <div class="rc-step"><span>2</span>Posição</div>
+ <div class="chips" id="rcPos"><button data-g="">Todas</button><button data-g="QB">QB</button><button data-g="RB">RB</button><button data-g="WR">WR</button><button data-g="TE">TE</button><button data-g="K">K</button><button data-g="DL">DL</button><button data-g="LB">LB</button><button data-g="DB">DB</button></div>
+ <div class="rc-step"><span>3</span>Quem mostrar</div>
+ <div class="chips" id="rcQuem"><button data-q="todos">Todos</button><button data-q="liv">Só livres (waiver)</button><button data-q="nos">Só o nosso time</button></div>
+ <input id="rcQ" type="search" placeholder="…ou busque um nome (ex.: Tre Tucker)" autocomplete="off" style="margin-top:12px;width:100%">
+ <div hidden><input type="checkbox" id="rcNos"><input type="checkbox" id="rcLiv"><div id="rcOrd"><button data-o="tot"></button></div></div>
 </div>
 <div id="rcCmp"></div>
-<div class="rc-bar">
- <div class="chips" id="rcPos"><button data-g="">Todos</button><button data-g="QB">QB</button><button data-g="RB">RB</button><button data-g="WR">WR</button><button data-g="TE">TE</button><button data-g="K">K</button><button data-g="DL">DL</button><button data-g="LB">LB</button><button data-g="DB">DB</button></div>
- <input id="rcQ" type="search" placeholder="Buscar jogador ou time (ex.: Tre Tucker, LV)" autocomplete="off">
- <div class="chips" id="rcOrd"><button data-o="tot">Total</button><button data-o="med">Média</button></div>
- <label class="ctype rc-chk"><input type="checkbox" id="rcNos"> só nosso elenco</label>
- <label class="ctype rc-chk"><input type="checkbox" id="rcLiv"> só livres (waiver)</label>
-</div>
-<div class="card" style="padding:0;overflow:auto"><table class="stack rc-tb"><thead><tr><th>#</th><th>Jogador</th><th class="n">Total</th><th class="n">Média</th><th class="n">Jogos</th><th class="n">Snaps</th><th class="n">Uso/jogo</th><th class="n">Rank temp.</th><th>Semana a semana</th><th></th></tr></thead><tbody id="rcBody"><tr><td colspan="10">Carregando…</td></tr></tbody></table></div>
+<p class="ctype rc-leg"><b>Pontos</b> = soma no período · <b>Por jogo</b> = média · <b>Uso</b> = alvos, carregadas ou tackles por jogo · <b>Tendência</b> = posição no período comparada com a temporada (▲ subiu, ▼ caiu) · barras tracejadas = projeção</p>
+<div class="card" style="padding:0;overflow:auto"><table class="stack rc-tb"><thead><tr><th>#</th><th>Jogador</th><th class="n">Pontos</th><th class="n">Por jogo</th><th class="n">Snaps</th><th class="n">Uso</th><th class="n">Tendência</th><th>Semanas</th><th></th></tr></thead><tbody id="rcBody"><tr><td colspan="9">Carregando…</td></tr></tbody></table></div>
 <div style="text-align:center;margin:12px 0"><button class="rc-more" id="rcMore">Mostrar mais</button></div>
 </section>
 <section id="v-analise" hidden>
-<div class="sh"><h2>Análise</h2><p>As ferramentas para opinar com base: por que o jogador pontuou, quem está ganhando espaço, quais confrontos vêm pela frente e como está o nosso duelo da semana.</p></div>
-<div class="chips" id="anTab" style="margin-bottom:14px"><button data-t="jog">Jogador a fundo</button><button data-t="cal">Força do calendário</button><button data-t="conf">Confronto da semana</button></div>
+<div class="sh"><h2>Análise</h2><p>Três perguntas, uma resposta cada.</p></div>
+<div class="chips" id="anTab" style="margin-bottom:14px"><button data-t="jog">Por que ele pontuou?</button><button data-t="cal">Quem tem jogo fácil?</button><button data-t="conf">Como está nosso jogo?</button></div>
 
 <div id="an-jog">
- <div class="card an-exp"><b>O que é:</b> escolha um jogador e veja, semana a semana, quanto ele pontuou <i>e por quê</i>: % de snaps, uso (alvos, carregadas ou tackles) e <b>quais colegas importantes do time não jogaram</b> naquela semana. Embaixo, a tabela <b>com × sem colega</b> compara a média dele nos jogos em que cada colega jogou e nos jogos em que ficou fora. <b>Como ler:</b> se a média sobe muito quando um colega está fora, os pontos dependem da ausência dele; se o uso (snaps, alvos) subiu e se manteve com todo mundo de volta, ele ganhou espaço de verdade.</div>
+ <div class="card an-exp"><b>Pra que serve:</b> saber se o jogador pontuou porque ganhou espaço ou só porque um colega estava fora. Busque o nome e leia a frase em destaque.</div>
  <div class="an-srch"><input id="anQ" type="search" placeholder="Buscar jogador (ex.: Tre Tucker)" autocomplete="off"><div id="anSug" class="an-sug"></div></div>
  <div id="anJog"></div>
 </div>
 
 <div id="an-cal" hidden>
- <div class="card an-exp"><b>O que é:</b> quantos pontos cada defesa da NFL <b>cede</b> para uma posição (média por titular: QB1, 2 RBs, 3 WRs, TE1, K, 2 DLs, 3 LBs, 3 DBs, na pontuação da nossa liga) e quem cada time enfrenta nas próximas semanas. <b>Como ler:</b> <span style="color:var(--ok)">verde</span> = adversário que cede muito (confronto bom para escalar), <span style="color:var(--bad)">vermelho</span> = adversário que cede pouco (confronto duro). A coluna "Média" resume o calendário do time no período. Bom para escolher K, QB e DL de streaming. Times com jogadores nossos daquela posição aparecem com ★.</div>
- <div class="rc-bar"><div class="chips" id="calPos"></div><div class="chips" id="calBase"><button data-b="temp">Base: temporada</button><button data-b="u4">Base: últimas 4</button></div><div class="chips" id="calAte"><button data-a="14">Até sem. 14</button><button data-a="17">Até sem. 17 (playoffs)</button></div></div>
+ <div class="card an-exp"><b>Pra que serve:</b> ver quem tem jogo fácil nas próximas semanas. Escolha a posição: <span style="color:var(--ok)">verde = fácil</span>, <span style="color:var(--mid)">amarelo = médio</span>, <span style="color:var(--bad)">vermelho = difícil</span>. ★ = time com jogador nosso nessa posição.</div>
+ <div class="rc-bar"><div class="chips" id="calPos"></div><div class="chips" id="calBase"><button data-b="temp">Defesas na temporada</button><button data-b="u4">Defesas nas últimas 4</button></div><div class="chips" id="calAte"><button data-a="14">Até a sem. 14</button><button data-a="17">Até os playoffs</button></div></div>
  <div class="card" style="padding:0;overflow:auto"><table class="cal-tb" id="calTb"></table></div>
 </div>
 
 <div id="an-conf" hidden>
- <div class="card an-exp"><b>O que é:</b> nosso time contra o adversário da semana, posição por posição, com a projeção do Sleeper (ou os pontos, quando o jogo já aconteceu), o status de lesão e o horário de cada jogo. <b>Como ler:</b> a coluna "Vantagem" mostra quem leva aquele duelo; o resumo por setor (ataque, DL, LB, DB, K) mostra onde a semana vai ser decidida; a forma recente mostra se o adversário vem subindo ou caindo.</div>
+ <div class="card an-exp"><b>Pra que serve:</b> ver onde a gente ganha e onde perde o jogo da semana. Verde = vantagem nossa, vermelho = vantagem deles.</div>
  <div id="confBox"></div>
 </div>
 </section>
@@ -583,7 +592,7 @@ function rcInit(){const A=$('rcA'),B=$('rcB');A.value=rcA;B.value=rcB;
  for(const b of document.querySelectorAll('#rcPos button'))b.onclick=()=>{rcG=b.dataset.g;rcN=100;rcDraw()};
  for(const b of document.querySelectorAll('#rcOrd button'))b.onclick=()=>{rcO=b.dataset.o;rcDraw()};
  for(const b of document.querySelectorAll('#rcPre button'))b.onclick=()=>{const u=RC.ultima,p=b.dataset.p;[rcA,rcB]=p==='temp'?[1,u]:p==='u4'?[Math.max(1,u-3),u]:p==='u3'?[Math.max(1,u-2),u]:p==='p4'?[u+1,Math.min(17,u+4)]:[u+1,17];A.value=rcA;B.value=rcB;rcN=100;rcDraw()};
- $('rcQ').oninput=()=>{rcN=100;rcDraw()};$('rcNos').onchange=()=>rcDraw();$('rcLiv').onchange=()=>{rcN=100;rcDraw()};$('rcMore').onclick=()=>{rcN+=100;rcDraw()};
+ for(const b of document.querySelectorAll('#rcQuem button'))b.onclick=()=>{$('rcLiv').checked=b.dataset.q==='liv';$('rcNos').checked=b.dataset.q==='nos';rcN=100;rcDraw()};$('rcQ').oninput=()=>{rcN=100;rcDraw()};$('rcNos').onchange=()=>rcDraw();$('rcLiv').onchange=()=>{rcN=100;rcDraw()};$('rcMore').onclick=()=>{rcN+=100;rcDraw()};
  $('rcBody').onclick=e=>{const b=e.target.closest('.rc-add');if(!b)return;const id=b.dataset.id;const i=rcSel.indexOf(id);if(i>=0)rcSel.splice(i,1);else{if(rcSel.length>=4)rcSel.shift();rcSel.push(id)}rcDraw()};
  $('rcCmp').onclick=e=>{const b=e.target.closest('.x');if(!b)return;rcSel=rcSel.filter(x=>x!==b.dataset.id);rcDraw()}}
 function rcSpark(j){let h='';const vs=[];for(let w=rcA;w<=rcB;w++)vs.push(rcVal(j,w));const mx=Math.max(4,...vs.map(v=>v||0));
@@ -593,7 +602,7 @@ function rcDraw(){if(!RC)return;const fut=rcB>RC.ultima,pas=rcA<=RC.ultima;
  $('rcTipo').textContent=fut&&pas?`pontos reais até a sem. ${RC.ultima} + projeção depois`:fut?'só projeção (semanas futuras)':'pontos reais';
  $('rcFill').style.left=((rcA-1)/16*100)+'%';$('rcFill').style.width=((rcB-rcA)/16*100)+'%';
  for(const b of document.querySelectorAll('#rcPos button'))b.setAttribute('aria-pressed',b.dataset.g===rcG);
- for(const b of document.querySelectorAll('#rcOrd button'))b.setAttribute('aria-pressed',b.dataset.o===rcO);
+ for(const b of document.querySelectorAll('#rcOrd button'))b.setAttribute('aria-pressed',b.dataset.o===rcO);for(const b of document.querySelectorAll('#rcQuem button'))b.setAttribute('aria-pressed',b.dataset.q===($('rcLiv').checked?'liv':$('rcNos').checked?'nos':'todos'));{const u=RC.ultima,P={u3:[Math.max(1,u-2),u],u4:[Math.max(1,u-3),u],temp:[1,u],p4:[u+1,Math.min(17,u+4)]};for(const b of document.querySelectorAll('#rcPre button')){const p=P[b.dataset.p];b.setAttribute('aria-pressed',!!p&&p[0]===rcA&&p[1]===rcB)}}
  const q=$('rcQ').value.trim().toLowerCase(),nos=$('rcNos').checked,meus=new Set((D?.elenco||[]).map(x=>x.id));
  // rank do recorte por grupo
  const all=Object.entries(RC.jogadores).map(([id,j])=>({id,j,...rcStats(j)}));
@@ -602,12 +611,13 @@ function rcDraw(){if(!RC)return;const fut=rcB>RC.ultima,pas=rcA<=RC.ultima;
  let L=all.filter(x=>(!rcG||x.j.g===rcG)&&(!nos||meus.has(x.id))&&(!$('rcLiv').checked||!x.j.dono)&&(!q||x.j.n.toLowerCase().includes(q)||String(x.j.team||'').toLowerCase()===q));
  L.sort(rcO==='med'?(a,b)=>(b.g>=Math.min(2,rcB-rcA+1)?b.m:-1)-(a.g>=Math.min(2,rcB-rcA+1)?a.m:-1):(a,b)=>b.t-a.t);
  L=L.filter(x=>x.t>0||q||nos);
- $('rcBody').innerHTML=L.slice(0,rcN).map((x,i)=>`<tr class="${meus.has(x.id)?'me':''}"><td class="n">${i+1}</td><td><b>${esc(x.j.n)}</b> <span class="ctype">${esc(x.j.pos)}${x.j.fbb?' (FBB)':''} · ${esc(x.j.team||'FA')}${x.j.st?' · '+esc(x.j.st):''}</span><br><span class="ctype">${x.r}º ${x.j.g} no recorte · ${x.j.dono?esc(x.j.dono):'<b style="color:var(--ok)">LIVRE</b>'}</span> <a class="ctype" href="#analise" data-an="${x.id}" style="color:var(--neon)">análise ›</a></td><td class="n"><b>${fmt(x.t,1)}</b></td><td class="n">${x.m!=null?fmt(x.m,1):'—'}</td><td class="n">${x.g}</td><td class="n">${x.sn!=null?x.sn+'%':'—'}</td><td class="n ctype">${x.uso}</td><td class="n">${RCSR[x.id]?RCSR[x.id]+'º '+x.j.g:'—'}</td><td>${rcSpark(x.j)}</td><td><button class="rc-add" data-id="${x.id}" aria-pressed="${rcSel.includes(x.id)}" title="Comparar">${rcSel.includes(x.id)?'✓':'+'}</button></td></tr>`).join('')||'<tr><td colspan="10">Ninguém com esse filtro.</td></tr>';
+ $('rcBody').innerHTML=L.slice(0,rcN).map((x,i)=>{const sr=RCSR[x.id],dv=sr&&!(rcA===1&&rcB===RC.ultima)?sr-x.r:0;const td=!sr||rcA>RC.ultima?'—':(rcA===1&&rcB===RC.ultima)?`${sr}º ${x.j.g}`:`<span class="tend ${dv>=5?'up':dv<=-5?'dn':''}">${x.r}º ${dv>=5?'▲':dv<=-5?'▼':'='}</span><br><span class="ctype">temp.: ${sr}º</span>`;
+ return `<tr class="${meus.has(x.id)?'me':''}"><td class="n">${i+1}</td><td><b>${esc(x.j.n)}</b> <span class="ctype">${esc(x.j.pos)} · ${esc(x.j.team||'FA')}${x.j.st?' · '+esc(x.j.st):''}</span><br><span class="ctype">${x.j.dono?esc(x.j.dono):'<b style="color:var(--ok)">LIVRE</b>'}</span> · <a class="ctype" href="#analise" data-an="${x.id}" style="color:var(--neon)">por que pontuou? ›</a></td><td class="n"><b>${fmt(x.t,1)}</b></td><td class="n">${x.m!=null?fmt(x.m,1):'—'} <span class="ctype">(${x.g}j)</span></td><td class="n">${x.sn!=null?x.sn+'%':'—'}</td><td class="n ctype">${x.uso}</td><td class="n">${td}</td><td>${rcSpark(x.j)}</td><td><button class="rc-add" data-id="${x.id}" aria-pressed="${rcSel.includes(x.id)}" title="Comparar">${rcSel.includes(x.id)?'✓':'+'}</button></td></tr>`}).join('')||'<tr><td colspan="9">Ninguém com esse filtro.</td></tr>';
  $('rcMore').style.display=L.length>rcN?'':'none';
  try{localStorage.setItem('pf-rc',JSON.stringify({sel:rcSel}))}catch(e){}
  rcCmp(all)}
 function rcCmp(all){const S=rcSel.map(id=>all.find(x=>x.id===id)).filter(Boolean);
- if(!S.length){$('rcCmp').innerHTML='<p class="note">Toque no <b>+</b> de até 4 jogadores para comparar lado a lado no mesmo recorte.</p>';return}
+ if(!S.length){$('rcCmp').innerHTML='<p class="note">Quer comparar? Toque no <b>+</b> ao lado de até 4 jogadores.</p>';return}
  const best=k=>Math.max(...S.map(x=>x[k]??-1));
  const cards=S.map((x,i)=>`<div class="cmp-c" style="--c:${RCOR[i]}"><button class="x" data-id="${x.id}" aria-label="Remover">×</button><h4>${esc(x.j.n)}</h4><span class="ctype">${esc(x.j.pos)} · ${esc(x.j.team||'FA')}</span><dl>
  <dt>Total</dt><dd class="${x.t===best('t')&&S.length>1?'cmp-best':''}">${fmt(x.t,1)}</dd>
@@ -677,7 +687,7 @@ function anCal(){for(const b of document.querySelectorAll('#calPos button'))b.se
  const fw=[];for(let w=U+1;w<=calAte;w++)fw.push(w);
  const meus=new Set((D?.elenco||[]).filter(x=>x.onde==='Titular'||x.onde==='Banco').filter(x=>{const g={DE:'DL',DT:'DL',CB:'DB',S:'DB'}[String(x.pos).split('/')[0]]||String(x.pos).split('/')[0];return g===calG}).map(x=>x.team));
  const lin=teams.map(t=>{const ops=fw.map(w=>(RC.calendario[t]||[])[w-1]);const rs=ops.map(o=>o?rk[o.replace('@','')]:null);const vs=rs.filter(Boolean);const m=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:99;return{t,ops,rs,m}}).sort((a,b)=>a.m-b.m);
- $('calTb').innerHTML=`<thead><tr><th>Time</th><th title="Média do ranking dos adversários: 1º = defesa que mais cede">Calendário (rank médio)</th>${fw.map(w=>`<th>Sem ${w}</th>`).join('')}</tr></thead><tbody>${lin.map(l=>`<tr><td><b>${esc(l.t)}</b>${meus.has(l.t)?' <span style="color:var(--acc2)">★</span>':''}</td><td><span class="cal-c" style="background:${l.m<99?cor(Math.round(l.m)):'#444'}">${l.m<99?fmt(l.m,1)+'º':'—'}</span></td>${l.ops.map((o,i)=>o?`<td><span class="cal-c" style="background:${cor(l.rs[i])}" title="${esc(o)} cede ${fmt(val[o.replace('@','')],1)} por ${calG} titular (${l.rs[i]}º que mais cede)">${esc(o)}</span></td>`:'<td class="ctype">bye</td>').join('')}</tr>`).join('')}</tbody>`;
+ $('calTb').innerHTML=`<thead><tr><th>Time</th><th>Calendário</th>${fw.map(w=>`<th>Sem ${w}</th>`).join('')}</tr></thead><tbody>${lin.map(l=>`<tr><td><b>${esc(l.t)}</b>${meus.has(l.t)?' <span style="color:var(--acc2)">★</span>':''}</td><td><span class="cal-c" style="background:${l.m<99?cor(Math.round(l.m)):'#444'}">${l.m>=99?'—':l.m<=N/3?'Fácil':l.m<=2*N/3?'Médio':'Difícil'}</span></td>${l.ops.map((o,i)=>o?`<td><span class="cal-c" style="background:${cor(l.rs[i])}" title="${esc(o)} cede ${fmt(val[o.replace('@','')],1)} pts por ${calG} titular (${l.rs[i]}º que mais cede de ${N})">${esc(o)}</span></td>`:'<td class="ctype">bye</td>').join('')}</tr>`).join('')}</tbody>`;
 }
 function anConf(){const C=RC.confronto;if(!C){$('confBox').innerHTML='<p class="note">Sem confronto nesta semana.</p>';return}
  const W=C.semana,J=RC.jogadores,cur=W<=RC.ultima;
