@@ -1,5 +1,53 @@
 [
 {
+"id": "2026-12-03-bryce-young",
+"tag": "nosso",
+"titulo": "Bryce Young tiptoes around Tampa field condition talk",
+"texto": "Buccaneers quarterback Baker Mayfield said after Monday's loss to the Panthers, and again on Wednesday, that the field conditions at Raymond James Stadium were… Impacto: Bryce Young (QB) está no nosso elenco — titular.",
+"quando": "03/12/2026 06:52",
+"ts": "2026-12-03T06:52-03:00",
+"fonte": "ProFootballTalk",
+"url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bryce-young-tiptoes-around-tampa-field-condition-talk",
+"auto": true,
+"jogador": "Bryce Young"
+},
+{
+"id": "2026-12-02-caleb-williams",
+"tag": "liga",
+"titulo": "Caleb Williams vs. Trevor Lawrence: QB Showdown at Soldier Field Looms",
+"texto": "The latest episode of @bearsoverbeers is here! Impacto: Caleb Williams é titular do Wild Roosters, nosso adversário da semana.",
+"quando": "02/12/2026 22:22",
+"ts": "2026-12-02T22:22-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/caleb-williams-vs-trevor-lawrence-012210140.html",
+"auto": true,
+"jogador": "Caleb Williams"
+},
+{
+"id": "2026-12-02-devonta-smith",
+"tag": "nosso",
+"titulo": "DeVonta Smith missed practice on Wednesday",
+"texto": "Eagles wide receiver DeVonta Smith had a career game on Thanksgiving, but he wasn't able to get on the practice field Wednesday. Impacto: DeVonta Smith (WR) está no nosso elenco — titular.",
+"quando": "02/12/2026 20:08",
+"ts": "2026-12-02T20:08-03:00",
+"fonte": "ProFootballTalk",
+"url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/devonta-smith-missed-practice-on-wednesday",
+"auto": true,
+"jogador": "DeVonta Smith"
+},
+{
+"id": "2026-12-02-kedon-slovis",
+"tag": "liga",
+"titulo": "Cardinals could make NFL history at QB: Kedon Slovis preparing to be Arizona's fifth starter in six weeks",
+"texto": "No roster in NFL history has seen this many different starting quarterbacks over this small a period. Impacto: Kedon Slovis (QB, ARI) está livre na liga e aparece no radar do Mercado.",
+"quando": "02/12/2026 17:19",
+"ts": "2026-12-02T17:19-03:00",
+"fonte": "CBS Sports",
+"url": "https://www.cbssports.com/nfl/news/cardinals-could-join-nfl-history-kedon-slovis-arizona-fifth-starting-qb-six-weeks/",
+"auto": true,
+"jogador": "Kedon Slovis"
+},
+{
 "id": "2026-12-02-caleb-williams",
 "tag": "liga",
 "titulo": "Latest Week 13 buzz: What now for Browns, Seahawks? Which QBs could get paid in 2027?",
@@ -42,6 +90,18 @@
 "fonte": "Sleeper (confrontos da liga)",
 "url": "https://sleeper.com/leagues/1387891760289550336/matchup",
 "ts": "2026-12-02T08:20-03:00"
+},
+{
+"id": "2026-12-02-devonta-smith",
+"tag": "nosso",
+"titulo": "DeVonta Smith: Misses Wednesday's practice",
+"texto": "Smith (glute/elbow) was listed as a non-participant on Wednesday's injury report for the Eagles. Impacto: DeVonta Smith (WR) está no nosso elenco — titular.",
+"quando": "02/12/2026 00:07",
+"ts": "2026-12-02T00:07-03:00",
+"fonte": "RotoWire",
+"url": "https://www.rotowire.com//football/player/devonta-smith-15406",
+"auto": true,
+"jogador": "DeVonta Smith"
 },
 {
 "id": "2026-12-02-depth-phi",
