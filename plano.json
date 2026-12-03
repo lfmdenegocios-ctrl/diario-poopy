@@ -1,13 +1,5 @@
 {
- "excluir_escalacao": [
-  "Andre Szmyt"
- ],
- "nota_escalacao": "Szmyt fora da conta: o grupo escolheu manter o Tucker (regra QB/K 7.3.1).",
- "avisos": [
-  {
-   "tipo": "prazo",
-   "texto": "Cortar Andre Szmyt (K) já: o grupo decidiu manter o Tucker e a regra 7.3.1 só permite 1 K titular saudável. Custo: $1M deste ano, sem multa em 2027.",
-   "certeza": "certo"
-  }
- ]
+ "excluir_escalacao": [],
+ "nota_escalacao": null,
+ "avisos": []
 }
