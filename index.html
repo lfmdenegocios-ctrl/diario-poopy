@@ -301,6 +301,11 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 .rc-adj{margin:4px 0 2px}.rc-adj summary{cursor:pointer;color:var(--neon);font:700 13px var(--b);margin-bottom:8px}
 .rc-leg{margin:4px 2px 8px;line-height:1.5}
 .tend{font:800 12px var(--m);white-space:nowrap}
+
+.ref-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.ref-c{padding:14px 16px}.ref-c .an-head b:first-child{font-size:22px}
+.ref-l{margin:4px 0 0;padding-left:18px;font-size:14px}.ref-l li{margin:3px 0}
+.ref-f{border-top:1px solid var(--line);padding:8px 0;font-size:14px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -416,7 +421,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 </section>
 <section id="v-analise" hidden>
 <div class="sh"><h2>Análise</h2><p>Três perguntas, uma resposta cada.</p></div>
-<div class="chips" id="anTab" style="margin-bottom:14px"><button data-t="jog">Por que ele pontuou?</button><button data-t="cal">Quem tem jogo fácil?</button><button data-t="conf">Como está nosso jogo?</button></div>
+<div class="chips" id="anTab" style="margin-bottom:14px"><button data-t="jog">Por que ele pontuou?</button><button data-t="cal">Quem tem jogo fácil?</button><button data-t="conf">Como está nosso jogo?</button><button data-t="ide">Qual o time ideal?</button><button data-t="ref">Onde reforçar?</button></div>
 
 <div id="an-jog">
  <div class="card an-exp"><b>Pra que serve:</b> saber se o jogador pontuou porque ganhou espaço ou só porque um colega estava fora. Busque o nome e leia a frase em destaque.</div>
@@ -430,6 +435,14 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
  <div class="card" style="padding:0;overflow:auto"><table class="cal-tb" id="calTb"></table></div>
 </div>
 
+<div id="an-ide" hidden>
+ <div class="card an-exp"><b>Pra que serve:</b> a melhor escalação possível com o nosso elenco nesta semana, já dentro de uma formação válida pelo FBB. Pesa projeção, forma recente e confronto. <span style="color:var(--ok)">ENTRA</span> / <span style="color:var(--bad)">SAI</span> mostram o que muda em relação ao time salvo no Sleeper.</div>
+ <div id="ideBox"></div>
+</div>
+<div id="an-ref" hidden>
+ <div class="card an-exp"><b>Pra que serve:</b> ver onde o time está fraco e se tem alguém livre no waiver que melhora. Cada posição mostra como nossos titulares estão nas últimas 4 semanas comparados com a liga, e os melhores livres que rendem mais que o nosso pior titular ali. Antes de dar lance: conferir a posição no FBB e o limite de posição.</div>
+ <div id="refBox"></div>
+</div>
 <div id="an-conf" hidden>
  <div class="card an-exp"><b>Pra que serve:</b> ver onde a gente ganha e onde perde o jogo da semana. Verde = vantagem nossa, vermelho = vantagem deles.</div>
  <div id="confBox"></div>
@@ -650,8 +663,8 @@ function anInit(){if(anOk)return;anOk=true;
  if(!anId){const m=(D?.nos?.lineup||[])[0];anId=rcSel[0]||(m&&RC.jogadores[m.id]?m.id:Object.keys(RC.jogadores)[0])}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-an]');if(a){anId=a.dataset.an;anT='jog'}});
 function anDraw(){if(!RC)return;for(const b of document.querySelectorAll('#anTab button'))b.setAttribute('aria-pressed',b.dataset.t===anT);
- for(const t of ['jog','cal','conf'])$('an-'+t).hidden=t!==anT;
- if(anT==='jog')anJog();else if(anT==='cal')anCal();else anConf()}
+ for(const t of ['jog','cal','conf','ide','ref'])$('an-'+t).hidden=t!==anT;
+ if(anT==='jog')anJog();else if(anT==='cal')anCal();else if(anT==='ide')anIde();else if(anT==='ref')anRef();else anConf()}
 function anJog(){const j=RC.jogadores[anId];if(!j){$('anJog').innerHTML='<p class="note">Busque um jogador.</p>';return}
  const U=RC.ultima,ks=rcUsoK(j),team=j.team;
  // colegas relevantes: mesmo time, mesmo lado da bola, jogam bastante
@@ -702,6 +715,40 @@ function anConf(){const C=RC.confronto;if(!C){$('confBox').innerHTML='<p class="
  <div class="conf-u">${Object.entries(U).map(([g,[a,b]])=>`<div><b>${esc(g.toUpperCase())}</b><span class="${a-b>=1?'up':a-b<=-1?'dn':''}">${a-b>0?'+':''}${fmt(a-b,1)}</span><div class="ctype">${fmt(a,1)} × ${fmt(b,1)}</div></div>`).join('')}</div>
  <div class="an-v"><b>Forma do ${esc(C.adv)}:</b> média de ${fmt(m,1)} por semana na temporada; ${fmt(m3,1)} nas últimas 3 (${l3.map(x=>fmt(x,1)).join(', ')}). ${m3>m+10?'Vem em alta.':m3<m-10?'Vem em queda.':'Estável.'}</div>
  <div style="overflow:auto"><table class="an-tb"><thead><tr><th>Vaga</th><th>Nosso</th><th class="n">Nós</th><th class="n">Eles</th><th>Deles</th><th class="n">Vantagem</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
+
+const GRP=p=>({DE:'DL',DT:'DL',CB:'DB',S:'DB'}[String(p).split('/')[0]]||String(p).split('/')[0]);
+function cedeRank(g){const U=RC.ultima,v={};for(const t of Object.keys(RC.cede)){const c=RC.cede[t];const a=[];for(let w=1;w<=U;w++){const x=c[w]?.[g];if(x!=null)a.push(x)}if(a.length)v[t]=a.reduce((s,x)=>s+x,0)/a.length}const o=Object.keys(v).sort((a,b)=>v[b]-v[a]),r={};o.forEach((t,i)=>r[t]=i+1);return{r,N:o.length}}
+function matchLbl(id,g){const j=RC.jogadores[id];if(!j)return '';const W=RC.ultima+1,o=j.opp[W-1];if(!o)return '<span class="ctype">bye</span>';const {r,N}=cedeRank(g);const k=r[o];if(!k)return `<span class="ctype">x ${esc(o)}</span>`;const t=k<=N/3?['Fácil','up']:k<=2*N/3?['Médio','']:['Difícil','dn'];return `<span class="ctype">x ${esc(o)}</span> <b class="${t[1]}" style="font-size:12px">${t[0]}</b>`}
+function last4(j){const U=RC.ultima,a=[];for(let w=Math.max(1,U-3);w<=U;w++)if(j.pts[w-1]!=null)a.push(j.pts[w-1]);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null}
+function anIde(){const E=D?.mercado?.escalacao;if(!E){$('ideBox').innerHTML='<p class="note">Sem sugestão agora.</p>';return}
+ const ent=new Set((E.entra||[]).map(x=>x.n)),atual=new Set((D.nos.lineup||[]).map(x=>x.n));
+ const row=(p,lab)=>{const j=RC.jogadores[p.id],l4=j?last4(j):null;return `<tr class="${ent.has(p.n)?'me':''}"><td class="ctype">${esc(lab)}</td><td><b>${esc(p.n)}</b> <span class="ctype">${esc(p.pos)} · ${esc(p.team||'')}${p.st?' · <span style="color:var(--mid)">'+esc(p.st)+'</span>':''}</span>${ent.has(p.n)?' <b class="up" style="font-size:12px">ENTRA</b>':''}</td><td class="n"><b>${fmt(p.proj,1)}</b></td><td class="n">${l4!=null?fmt(l4,1):'—'}</td><td class="n">${p.snap!=null?p.snap+'%':'—'}</td><td>${matchLbl(p.id,GRP(p.slot==='FLEX'||p.slot==='QB'||p.slot==='RB'||p.slot==='WR'||p.slot==='TE'||p.slot==='K'?p.pos:p.slot))}</td><td class="ctype">${esc(p.jogo||'')}</td></tr>`};
+ const head='<thead><tr><th>Vaga</th><th>Jogador</th><th class="n">Proj.</th><th class="n">Últ. 4</th><th class="n">Snaps</th><th>Confronto</th><th>Jogo</th></tr></thead>';
+ const sai=(E.sai||[]);const dif=(E.proj||0)-(E.proj_atual||0);
+ $('ideBox').innerHTML=`<div class="card" style="padding:16px"><div class="an-head"><b>Formação ${esc(E.formacao||'?')} · ${fmt(E.proj,1)} pts projetados</b><span class="ctype">time salvo hoje: ${fmt(E.proj_atual,1)}</span></div>
+ <div class="an-v">${(E.entra||[]).length?`<b>Mudanças sugeridas:</b> ${(E.entra||[]).map((x,i)=>`<span class="up">entra ${esc(x.n)}</span>${sai[i]?` no lugar de <span class="dn">${esc(sai[i].n)}</span>`:''}`).join(' · ')}. ${dif<0?`A projeção pura do Sleeper cai ${fmt(-dif,1)}, mas a conta também pesa a forma recente (últimos jogos), que favorece a troca.`:''}`:'<b>O time salvo já é o ideal.</b> Nenhuma troca melhora a escalação.'}${E.nota?' '+esc(E.nota):''}</div>
+ <h3 style="font-size:20px;margin:14px 0 6px">Ataque</h3><div style="overflow:auto"><table class="an-tb">${head}<tbody>${(E.ataque||[]).map(p=>row(p,p.slot)).join('')}</tbody></table></div>
+ <h3 style="font-size:20px;margin:14px 0 6px">Defesa</h3><div style="overflow:auto"><table class="an-tb">${head}<tbody>${(E.defesa||[]).map(p=>row(p,p.slot)).join('')}</tbody></table></div>
+ <p class="ctype" style="margin-top:10px">Confronto: quanto o adversário cede para a posição na temporada (Fácil = está entre os que mais cedem). Últ. 4 = média nas últimas 4 semanas.</p></div>`}
+function anRef(){const U=RC.ultima,W=U+1,J=RC.jogadores;
+ const L=(D?.nos?.lineup||[]);const meus=new Set((D?.elenco||[]).map(x=>x.id));
+ const SLOTS={QB:24,RB:48,WR:72,TE:30,K:24,DL:72,LB:72,DB:72};
+ // ranking das últimas 4 por grupo
+ const rk={};const byG={};for(const[id,j]of Object.entries(J)){let t=0,g=0;for(let w=Math.max(1,U-3);w<=U;w++)if(j.pts[w-1]!=null){t+=j.pts[w-1];g++}(byG[j.g]=byG[j.g]||[]).push([id,g?t/g:0,g])}
+ for(const g in byG)byG[g].filter(x=>x[2]>=2).sort((a,b)=>b[1]-a[1]).forEach(([id],i)=>rk[id]=i+1);
+ const val=j=>{const l=last4(j);const p=j.proj[W-1];return l==null?(p??0):p==null?l:l*0.5+p*0.5};
+ const grupos=['QB','RB','WR','TE','K','DL','LB','DB'];const lim={RB:4,WR:6,TE:3};
+ const cards=grupos.map(g=>{const tit=L.filter(p=>GRP(p.pos)===g).map(p=>({p,j:J[p.id]})).filter(x=>x.j);
+  if(!tit.length)return '';
+  const pior=tit.reduce((a,b)=>val(a.j)<=val(b.j)?a:b),vp=val(pior.j);
+  const st=tit.map(x=>{const r=rk[x.p.id];const lab=!r?['sem jogos','']:r<=SLOTS[g]/2?['forte','up']:r<=SLOTS[g]?['ok','']:['fraco','dn'];return `<li><b>${esc(x.p.n)}</b> <span class="ctype">${r?r+'º '+g+' nas últ. 4':''}</span> <b class="${lab[1]}" style="font-size:12px">${lab[0]}</b></li>`}).join('');
+  const fracos=tit.filter(x=>{const r=rk[x.p.id];return !r||r>SLOTS[g]}).length;
+  const liv=Object.entries(J).filter(([id,j])=>j.g===g&&!j.dono&&j.team&&!/Out|IR|PUP|Sus|Doubtful/i.test(j.st||'')&&j.proj[W-1]).map(([id,j])=>{const sn=j.snap.slice(Math.max(0,U-4),U).filter(v=>v!=null);return{id,j,v:val(j),l4:last4(j),sn:sn.length?Math.round(sn.reduce((a,b)=>a+b,0)/sn.length):null}}).filter(x=>x.v>vp+1&&(g==='K'||(x.sn??0)>=40)).sort((a,b)=>b.v-a.v).slice(0,3);
+  const nivel=fracos?['Precisa de reforço','dn']:liv.length?['Dá para melhorar','']:['Bem servido','up'];
+  return `<div class="card ref-c"><div class="an-head"><b>${g}</b><b class="${nivel[1]}" style="font-size:15px">${nivel[0]}</b></div><ul class="ref-l">${st}</ul>
+  ${liv.length?`<div class="ctype" style="margin:8px 0 4px">Livres que rendem mais que ${esc(pior.p.n)}:</div>${liv.map(x=>`<div class="ref-f"><b>${esc(x.j.n)}</b> <span class="ctype">${esc(x.j.pos)} · ${esc(x.j.team)}</span><br><span class="ctype">últ. 4: ${x.l4!=null?fmt(x.l4,1):'—'} · snaps ${x.sn!=null?x.sn+'%':'—'} · proj. sem ${W}: ${fmt(x.j.proj[W-1],1)} · </span>${matchLbl(x.id,g)} <a class="ctype" href="#analise" data-an="${x.id}" style="color:var(--neon)">por que pontuou? ›</a></div>`).join('')}`:'<div class="ctype" style="margin-top:8px">Nenhum livre rende mais que nossos titulares aqui.</div>'}
+  ${g==='K'||g==='QB'?'<div class="ctype" style="margin-top:6px;color:var(--mid)">Regra 7.3.1: só 1 '+g+' titular saudável — trocar exige cortar o atual.</div>':''}</div>`}).join('');
+ $('refBox').innerHTML=`<div class="ref-g">${cards}</div><p class="ctype" style="margin-top:10px">Forte = entre os melhores titulares da liga na posição; ok = nível de titular; fraco = abaixo do que um time de 24 escala. Livres listados só se jogam 40%+ dos snaps e rendem pelo menos 1 ponto a mais (média das últimas 4 + projeção da semana) que nosso pior titular da posição. Posições de livres pelo Sleeper: confira no FBB.</p>`}
 function rec(rid){const t=D.classificacao.find(x=>x.rid===rid);return t?`${t.v}-${t.d}${t.e?'-'+t.e:''}`:'—'}
 function capa(){
  const live=(D.nos.pts||0)+(D.adv.pts||0)>0;
