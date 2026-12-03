@@ -57,6 +57,7 @@ GRUPO = {'QB': 'QB', 'RB': 'RB', 'WR': 'WR', 'TE': 'TE', 'K': 'K', 'DE': 'DL', '
 
 ULT = W - 1  # última semana jogada
 J = {}
+CEDE = {}  # time -> semana -> grupo -> [pontos dos adversários]
 
 
 def reg(pid):
@@ -67,7 +68,8 @@ def reg(pid):
         if not g: return None
         J[pid] = {'n': f"{p.get('first_name', '')} {p.get('last_name', '')}".strip(), 'pos': pos, 'g': g, 'fbb': fbb,
                   'team': p.get('team'), 'st': p.get('injury_status'),
-                  'pts': [None] * 17, 'snap': [None] * 17, 'opp': [None] * 17, 'proj': [None] * 17}
+                  'pts': [None] * 17, 'snap': [None] * 17, 'opp': [None] * 17, 'proj': [None] * 17,
+                  'tgt': [None] * 17, 'car': [None] * 17, 'tkl': [None] * 17, 'tm': [None] * 17}
     return J[pid]
 
 
@@ -81,6 +83,12 @@ for w in range(1, min(ULT, 17) + 1):
         if st.get('off_snp') and st.get('tm_off_snp'): j['snap'][w - 1] = round(100 * st['off_snp'] / st['tm_off_snp'])
         elif st.get('def_snp') and st.get('tm_def_snp'): j['snap'][w - 1] = round(100 * st['def_snp'] / st['tm_def_snp'])
         j['opp'][w - 1] = e.get('opponent')
+        j['tm'][w - 1] = e.get('team')
+        j['tgt'][w - 1] = int(st.get('rec_tgt', 0)) if j['g'] in ('RB', 'WR', 'TE') else None
+        j['car'][w - 1] = int(st.get('rush_att', 0)) if j['g'] in ('QB', 'RB') else None
+        if j['g'] == 'QB': j['tgt'][w - 1] = int(st.get('pass_att', 0))
+        if j['g'] in ('DL', 'LB', 'DB'): j['tkl'][w - 1] = round(st.get('idp_tkl_solo', 0) + st.get('idp_tkl_ast', 0), 1)
+        CEDE.setdefault(e.get('opponent'), {}).setdefault(w, {}).setdefault(j['g'], []).append(pts_of(st))
 
 POS = ['QB', 'RB', 'WR', 'TE', 'K', 'DL', 'LB', 'DB']
 for w in range(max(W, 1), 18):
@@ -94,14 +102,65 @@ for w in range(max(W, 1), 18):
         j['proj'][w - 1] = round(v, 1)
         j['opp'][w - 1] = e.get('opponent') or j['opp'][w - 1]
 
+# dono de cada jogador na liga
+ros = get(f'https://api.sleeper.app/v1/league/{LG}/rosters')
+users = {u['user_id']: u for u in get(f'https://api.sleeper.app/v1/league/{LG}/users')}
+def tname(r):
+    u = users.get(r.get('owner_id')) or {}
+    return (u.get('metadata') or {}).get('team_name') or u.get('display_name') or f"Time {r['roster_id']}"
+DONO = {}
+for r in ros:
+    for pid in (r.get('players') or []): DONO[pid] = tname(r)
+TN = {r['roster_id']: tname(r) for r in ros}
+
+# confronto da semana
+conf = None
+try:
+    M = get(f'https://api.sleeper.app/v1/league/{LG}/matchups/{W}')
+    eu = next(m for m in M if m['roster_id'] == 8)
+    ele = next(m for m in M if m['matchup_id'] == eu['matchup_id'] and m['roster_id'] != 8)
+    slots = L['roster_positions']
+    hist = []
+    for w in range(1, min(ULT, 17) + 1):
+        MW = get(f'https://api.sleeper.app/v1/league/{LG}/matchups/{w}')
+        x = next((m for m in MW if m['roster_id'] == ele['roster_id']), None)
+        if x: hist.append(round(x.get('points') or 0, 1))
+    conf = {'semana': W, 'adv': TN.get(ele['roster_id']), 'adv_rid': ele['roster_id'], 'slots': slots[:len(eu['starters'])],
+            'nos': eu['starters'], 'eles': ele['starters'], 'pts_nos': eu.get('points'), 'pts_eles': ele.get('points'), 'hist_eles': hist}
+    for pid in eu['starters'] + ele['starters']:
+        if pid and pid != '0': reg(pid)
+except Exception as ex:
+    print('confronto: falhou', ex)
+
+# calendário (adversário por semana)
+CAL = {}
+try:
+    for g in get(f'https://api.sleeper.com/schedule/nfl/regular/{ANO}') or []:
+        w = int(g['week'])
+        if w > 17: continue
+        CAL.setdefault(g['home'], [None] * 17)[w - 1] = g['away']
+        CAL.setdefault(g['away'], [None] * 17)[w - 1] = '@' + g['home']
+except Exception as ex:
+    print('calendario: falhou', ex)
+
+# pontos cedidos: média por titular (QB1, RB2, WR3, TE1, K1, DL2, LB3, DB3) por time e semana
+TOPN = {'QB': 1, 'RB': 2, 'WR': 3, 'TE': 1, 'K': 1, 'DL': 2, 'LB': 3, 'DB': 3}
+cede = {}
+for t, ws in CEDE.items():
+    if not t: continue
+    cede[t] = {}
+    for w, gs in ws.items():
+        cede[t][w] = {g: round(sum(sorted(v, reverse=True)[:TOPN[g]]) / TOPN[g], 1) for g, v in gs.items() if g in TOPN and len(v) >= TOPN[g]}
+
 out = {}
 for pid, j in J.items():
     tot = sum(x for x in j['pts'] if x)
     pj = sum(x for x in j['proj'] if x)
-    if tot < 1 and pj < 1: continue
+    if tot < 1 and pj < 1 and not (conf and (pid in conf['nos'] or pid in conf['eles'])): continue
+    j['dono'] = DONO.get(pid)
     j['pts'] = [round(x, 1) if x is not None else None for x in j['pts']]
     out[pid] = j
 
 json.dump({'ano': ANO, 'ultima': ULT, 'semana_atual': W, 'gerado': time.strftime('%Y-%m-%dT%H:%M'),
-           'jogadores': out}, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+           'jogadores': out, 'confronto': conf, 'calendario': CAL, 'cede': cede}, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('recorte:', len(out), 'jogadores, semanas jogadas', ULT)

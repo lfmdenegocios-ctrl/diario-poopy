@@ -280,6 +280,20 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 .cmp-c dl{display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin:8px 0 0;font-size:14px}.cmp-c dt{color:var(--ink3)}.cmp-c dd{margin:0;font:700 14px var(--m);text-align:right}
 .cmp-best{color:var(--ok)}
 .cmp svg{width:100%;height:auto;margin-top:14px}
+
+.an-exp{padding:14px 16px;margin-bottom:12px;font-size:14.5px;line-height:1.5;color:var(--ink2);border-left:4px solid var(--neon)}
+.an-exp b{color:var(--ink)}
+.an-srch{position:relative;margin-bottom:12px}.an-srch input{width:100%;font:600 15px var(--b);background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:44px}
+.an-sug{position:absolute;z-index:5;left:0;right:0;top:100%;background:#0f1730;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.an-sug button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:10px 14px;font:600 14px var(--b);cursor:pointer}.an-sug button:hover,.an-sug button:focus{background:rgba(217,164,65,.12)}
+.an-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}.an-head b{font:900 26px var(--h)}
+.an-v{padding:12px 14px;border-radius:12px;background:rgba(127,182,255,.08);border:1px solid rgba(127,182,255,.3);margin:10px 0;font-size:15px}
+.an-tb td,.an-tb th{white-space:nowrap}.an-tb .fora{color:var(--mid);white-space:normal;font-size:13px}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.cal-tb{font-size:13px}.cal-tb th,.cal-tb td{padding:7px 6px;text-align:center;white-space:nowrap}.cal-tb td:first-child,.cal-tb th:first-child{text-align:left;position:sticky;left:0;background:#0d1530;z-index:1}
+.cal-c{border-radius:6px;font:700 12px var(--m);padding:5px 4px;color:#0b1020}
+.conf-u{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.conf-u div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}.conf-u b{display:block;font:800 13px var(--m);color:var(--ink3);letter-spacing:.5px}.conf-u span{font:800 20px var(--m)}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -299,6 +313,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <a href="#classificacao" data-v="classificacao"><svg viewBox="0 0 24 24"><path d="M8 21V11H3v10M15 21V4h-5v17M21 21v-7h-5v7"/></svg>Classificação</a>
 <a href="#mercado" data-v="mercado"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M15 8h5v5"/></svg>Mercado</a>
 <a href="#recorte" data-v="recorte"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M3 7h6M15 9h6"/></svg>Recorte</a>
+<a href="#analise" data-v="analise"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg>Análise</a>
 <a href="#noticias" data-v="noticias"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h3v9a2 2 0 0 1-2 2M8 9h6M8 13h6"/></svg>Notícias</a>
 <a href="#calendario" data-v="calendario"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário</a>
 </nav></div></header>
@@ -385,9 +400,31 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
  <input id="rcQ" type="search" placeholder="Buscar jogador ou time (ex.: Tre Tucker, LV)" autocomplete="off">
  <div class="chips" id="rcOrd"><button data-o="tot">Total</button><button data-o="med">Média</button></div>
  <label class="ctype rc-chk"><input type="checkbox" id="rcNos"> só nosso elenco</label>
+ <label class="ctype rc-chk"><input type="checkbox" id="rcLiv"> só livres (waiver)</label>
 </div>
-<div class="card" style="padding:0;overflow:auto"><table class="stack rc-tb"><thead><tr><th>#</th><th>Jogador</th><th class="n">Total</th><th class="n">Média</th><th class="n">Jogos</th><th class="n">Snaps</th><th class="n">Rank temp.</th><th>Semana a semana</th><th></th></tr></thead><tbody id="rcBody"><tr><td colspan="9">Carregando…</td></tr></tbody></table></div>
+<div class="card" style="padding:0;overflow:auto"><table class="stack rc-tb"><thead><tr><th>#</th><th>Jogador</th><th class="n">Total</th><th class="n">Média</th><th class="n">Jogos</th><th class="n">Snaps</th><th class="n">Uso/jogo</th><th class="n">Rank temp.</th><th>Semana a semana</th><th></th></tr></thead><tbody id="rcBody"><tr><td colspan="10">Carregando…</td></tr></tbody></table></div>
 <div style="text-align:center;margin:12px 0"><button class="rc-more" id="rcMore">Mostrar mais</button></div>
+</section>
+<section id="v-analise" hidden>
+<div class="sh"><h2>Análise</h2><p>As ferramentas para opinar com base: por que o jogador pontuou, quem está ganhando espaço, quais confrontos vêm pela frente e como está o nosso duelo da semana.</p></div>
+<div class="chips" id="anTab" style="margin-bottom:14px"><button data-t="jog">Jogador a fundo</button><button data-t="cal">Força do calendário</button><button data-t="conf">Confronto da semana</button></div>
+
+<div id="an-jog">
+ <div class="card an-exp"><b>O que é:</b> escolha um jogador e veja, semana a semana, quanto ele pontuou <i>e por quê</i>: % de snaps, uso (alvos, carregadas ou tackles) e <b>quais colegas importantes do time não jogaram</b> naquela semana. Embaixo, a tabela <b>com × sem colega</b> compara a média dele nos jogos em que cada colega jogou e nos jogos em que ficou fora. <b>Como ler:</b> se a média sobe muito quando um colega está fora, os pontos dependem da ausência dele; se o uso (snaps, alvos) subiu e se manteve com todo mundo de volta, ele ganhou espaço de verdade.</div>
+ <div class="an-srch"><input id="anQ" type="search" placeholder="Buscar jogador (ex.: Tre Tucker)" autocomplete="off"><div id="anSug" class="an-sug"></div></div>
+ <div id="anJog"></div>
+</div>
+
+<div id="an-cal" hidden>
+ <div class="card an-exp"><b>O que é:</b> quantos pontos cada defesa da NFL <b>cede</b> para uma posição (média por titular: QB1, 2 RBs, 3 WRs, TE1, K, 2 DLs, 3 LBs, 3 DBs, na pontuação da nossa liga) e quem cada time enfrenta nas próximas semanas. <b>Como ler:</b> <span style="color:var(--ok)">verde</span> = adversário que cede muito (confronto bom para escalar), <span style="color:var(--bad)">vermelho</span> = adversário que cede pouco (confronto duro). A coluna "Média" resume o calendário do time no período. Bom para escolher K, QB e DL de streaming. Times com jogadores nossos daquela posição aparecem com ★.</div>
+ <div class="rc-bar"><div class="chips" id="calPos"></div><div class="chips" id="calBase"><button data-b="temp">Base: temporada</button><button data-b="u4">Base: últimas 4</button></div><div class="chips" id="calAte"><button data-a="14">Até sem. 14</button><button data-a="17">Até sem. 17 (playoffs)</button></div></div>
+ <div class="card" style="padding:0;overflow:auto"><table class="cal-tb" id="calTb"></table></div>
+</div>
+
+<div id="an-conf" hidden>
+ <div class="card an-exp"><b>O que é:</b> nosso time contra o adversário da semana, posição por posição, com a projeção do Sleeper (ou os pontos, quando o jogo já aconteceu), o status de lesão e o horário de cada jogo. <b>Como ler:</b> a coluna "Vantagem" mostra quem leva aquele duelo; o resumo por setor (ataque, DL, LB, DB, K) mostra onde a semana vai ser decidida; a forma recente mostra se o adversário vem subindo ou caindo.</div>
+ <div id="confBox"></div>
+</div>
 </section>
 <section id="v-noticias" hidden>
 <div class="sh"><h2>Notícias</h2><p>Só o que importa para nós e para a liga, com fonte e horário de Brasília. Mais recente no topo.</p></div>
@@ -465,9 +502,10 @@ function animate(view){
  if(view==='capa'){count($('usPt'),D.nos.pts,2);count($('opPt'),D.adv.pts,2);const c=D.chance;$('ringFg').style.strokeDashoffset=String(364.4*(1-c/100));count($('ringTxt'),c,0,'%');for(const el of document.querySelectorAll('#kpis [data-c]'))count(el,+el.dataset.c,+el.dataset.d||0,el.dataset.s||'')}
  if(view==='elenco'){for(const el of document.querySelectorAll('#v-elenco [data-w]'))el.style.width=el.dataset.w+'%';for(const el of document.querySelectorAll('#capk [data-c]'))count(el,+el.dataset.c,+el.dataset.d||0,el.dataset.s||'')}
 }
-function views(){const v=(location.hash||'#capa').slice(1);const ok=['capa','escalacao','mercado','elenco','classificacao','noticias','calendario','alertas','recorte'].includes(v)?v:'capa';
+function views(){const v=(location.hash||'#capa').slice(1);const ok=['capa','escalacao','mercado','elenco','classificacao','noticias','calendario','alertas','recorte','analise'].includes(v)?v:'capa';
  for(const s of document.querySelectorAll('main section'))s.hidden=s.id!=='v-'+ok;
  for(const a of document.querySelectorAll('.tabs a')){if(a.dataset.v===ok){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}
+ if(ok==='analise')anLoad().catch(e=>{console.error(e)});
  if(ok==='recorte')rcLoad().catch(e=>{$('rcBody').innerHTML='<tr><td colspan=9>Não consegui carregar o recorte agora.</td></tr>';console.error(e)});
  animate(ok)}
 function formation(ps){const o=ps.map(p=>String(p.pos||'').split('/'));let f=null;
@@ -531,7 +569,10 @@ function alertas(){
 let RC=null,rcA=1,rcB=12,rcG='',rcO='tot',rcN=100,rcSel=[];const RCOR=['#f3d27a','#7fb6ff','#5dff8f','#ff7ab6'];
 function rcLoad(){if(RC)return Promise.resolve(RC);return fetch('recorte.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{RC=d;const u=d.ultima||12;rcA=Math.max(1,u-3);rcB=u;try{const s=JSON.parse(localStorage.getItem('pf-rc')||'null');if(s){rcSel=s.sel||[];}}catch(e){}if(!rcSel.length)rcSel=[];rcInit();rcDraw();return d})}
 function rcVal(j,w){return w<=RC.ultima?j.pts[w-1]:j.proj[w-1]}
-function rcStats(j){let t=0,g=0,s=0,sn=0;for(let w=rcA;w<=rcB;w++){const v=rcVal(j,w);if(v!=null&&!(w>RC.ultima&&!v)){t+=v;g++}const q=j.snap[w-1];if(w<=RC.ultima&&q!=null){s+=q;sn++}}return{t:Math.round(t*10)/10,g,m:g?Math.round(t/g*10)/10:null,sn:sn?Math.round(s/sn):null}}
+function rcUsoK(j){return j.g==='QB'?['tgt','car']:['RB'].includes(j.g)?['car','tgt']:['WR','TE'].includes(j.g)?['tgt']:['DL','LB','DB'].includes(j.g)?['tkl']:[]}
+const USOL={tgt:'alvos',car:'carreg.',tkl:'tackles'},USOQ={tgt:'passes'};
+function usoTxt(j,ks,vals){return ks.map((k,i)=>`${vals[i]!=null?fmt(vals[i],1):'—'} ${j.g==='QB'&&k==='tgt'?'passes':USOL[k]}`).join(' · ')}
+function rcStats(j){let t=0,g=0,s=0,sn=0;const ks=rcUsoK(j),us=ks.map(()=>0);let gu=0;for(let w=rcA;w<=rcB;w++){const v=rcVal(j,w);if(v!=null&&!(w>RC.ultima&&!v)){t+=v;g++}const q=j.snap[w-1];if(w<=RC.ultima&&q!=null){s+=q;sn++}if(w<=RC.ultima&&j.pts[w-1]!=null){gu++;ks.forEach((k,i)=>us[i]+=(j[k]?.[w-1]||0))}}return{t:Math.round(t*10)/10,g,m:g?Math.round(t/g*10)/10:null,sn:sn?Math.round(s/sn):null,uso:gu&&ks.length?usoTxt(j,ks,us.map(u=>u/gu)):'—'}}
 function rcSeasonRank(){const R={};const by={};for(const[id,j]of Object.entries(RC.jogadores)){const t=j.pts.reduce((a,b)=>a+(b||0),0);(by[j.g]=by[j.g]||[]).push([id,t])}for(const g in by)by[g].sort((a,b)=>b[1]-a[1]).forEach(([id],i)=>R[id]=i+1);return R}
 let RCSR=null;
 function rcInit(){const A=$('rcA'),B=$('rcB');A.value=rcA;B.value=rcB;
@@ -542,7 +583,7 @@ function rcInit(){const A=$('rcA'),B=$('rcB');A.value=rcA;B.value=rcB;
  for(const b of document.querySelectorAll('#rcPos button'))b.onclick=()=>{rcG=b.dataset.g;rcN=100;rcDraw()};
  for(const b of document.querySelectorAll('#rcOrd button'))b.onclick=()=>{rcO=b.dataset.o;rcDraw()};
  for(const b of document.querySelectorAll('#rcPre button'))b.onclick=()=>{const u=RC.ultima,p=b.dataset.p;[rcA,rcB]=p==='temp'?[1,u]:p==='u4'?[Math.max(1,u-3),u]:p==='u3'?[Math.max(1,u-2),u]:p==='p4'?[u+1,Math.min(17,u+4)]:[u+1,17];A.value=rcA;B.value=rcB;rcN=100;rcDraw()};
- $('rcQ').oninput=()=>{rcN=100;rcDraw()};$('rcNos').onchange=()=>rcDraw();$('rcMore').onclick=()=>{rcN+=100;rcDraw()};
+ $('rcQ').oninput=()=>{rcN=100;rcDraw()};$('rcNos').onchange=()=>rcDraw();$('rcLiv').onchange=()=>{rcN=100;rcDraw()};$('rcMore').onclick=()=>{rcN+=100;rcDraw()};
  $('rcBody').onclick=e=>{const b=e.target.closest('.rc-add');if(!b)return;const id=b.dataset.id;const i=rcSel.indexOf(id);if(i>=0)rcSel.splice(i,1);else{if(rcSel.length>=4)rcSel.shift();rcSel.push(id)}rcDraw()};
  $('rcCmp').onclick=e=>{const b=e.target.closest('.x');if(!b)return;rcSel=rcSel.filter(x=>x!==b.dataset.id);rcDraw()}}
 function rcSpark(j){let h='';const vs=[];for(let w=rcA;w<=rcB;w++)vs.push(rcVal(j,w));const mx=Math.max(4,...vs.map(v=>v||0));
@@ -558,10 +599,10 @@ function rcDraw(){if(!RC)return;const fut=rcB>RC.ultima,pas=rcA<=RC.ultima;
  const all=Object.entries(RC.jogadores).map(([id,j])=>({id,j,...rcStats(j)}));
  const by={};for(const x of all)(by[x.j.g]=by[x.j.g]||[]).push(x);
  for(const g in by)by[g].sort((a,b)=>b.t-a.t).forEach((x,i)=>x.r=i+1);
- let L=all.filter(x=>(!rcG||x.j.g===rcG)&&(!nos||meus.has(x.id))&&(!q||x.j.n.toLowerCase().includes(q)||String(x.j.team||'').toLowerCase()===q));
+ let L=all.filter(x=>(!rcG||x.j.g===rcG)&&(!nos||meus.has(x.id))&&(!$('rcLiv').checked||!x.j.dono)&&(!q||x.j.n.toLowerCase().includes(q)||String(x.j.team||'').toLowerCase()===q));
  L.sort(rcO==='med'?(a,b)=>(b.g>=Math.min(2,rcB-rcA+1)?b.m:-1)-(a.g>=Math.min(2,rcB-rcA+1)?a.m:-1):(a,b)=>b.t-a.t);
  L=L.filter(x=>x.t>0||q||nos);
- $('rcBody').innerHTML=L.slice(0,rcN).map((x,i)=>`<tr class="${meus.has(x.id)?'me':''}"><td class="n">${i+1}</td><td><b>${esc(x.j.n)}</b> <span class="ctype">${esc(x.j.pos)}${x.j.fbb?' (FBB)':''} · ${esc(x.j.team||'FA')}${x.j.st?' · '+esc(x.j.st):''}</span><br><span class="ctype">${x.r}º ${x.j.g} no recorte</span></td><td class="n"><b>${fmt(x.t,1)}</b></td><td class="n">${x.m!=null?fmt(x.m,1):'—'}</td><td class="n">${x.g}</td><td class="n">${x.sn!=null?x.sn+'%':'—'}</td><td class="n">${RCSR[x.id]?RCSR[x.id]+'º '+x.j.g:'—'}</td><td>${rcSpark(x.j)}</td><td><button class="rc-add" data-id="${x.id}" aria-pressed="${rcSel.includes(x.id)}" title="Comparar">${rcSel.includes(x.id)?'✓':'+'}</button></td></tr>`).join('')||'<tr><td colspan="9">Ninguém com esse filtro.</td></tr>';
+ $('rcBody').innerHTML=L.slice(0,rcN).map((x,i)=>`<tr class="${meus.has(x.id)?'me':''}"><td class="n">${i+1}</td><td><b>${esc(x.j.n)}</b> <span class="ctype">${esc(x.j.pos)}${x.j.fbb?' (FBB)':''} · ${esc(x.j.team||'FA')}${x.j.st?' · '+esc(x.j.st):''}</span><br><span class="ctype">${x.r}º ${x.j.g} no recorte · ${x.j.dono?esc(x.j.dono):'<b style="color:var(--ok)">LIVRE</b>'}</span> <a class="ctype" href="#analise" data-an="${x.id}" style="color:var(--neon)">análise ›</a></td><td class="n"><b>${fmt(x.t,1)}</b></td><td class="n">${x.m!=null?fmt(x.m,1):'—'}</td><td class="n">${x.g}</td><td class="n">${x.sn!=null?x.sn+'%':'—'}</td><td class="n ctype">${x.uso}</td><td class="n">${RCSR[x.id]?RCSR[x.id]+'º '+x.j.g:'—'}</td><td>${rcSpark(x.j)}</td><td><button class="rc-add" data-id="${x.id}" aria-pressed="${rcSel.includes(x.id)}" title="Comparar">${rcSel.includes(x.id)?'✓':'+'}</button></td></tr>`).join('')||'<tr><td colspan="10">Ninguém com esse filtro.</td></tr>';
  $('rcMore').style.display=L.length>rcN?'':'none';
  try{localStorage.setItem('pf-rc',JSON.stringify({sel:rcSel}))}catch(e){}
  rcCmp(all)}
@@ -571,7 +612,7 @@ function rcCmp(all){const S=rcSel.map(id=>all.find(x=>x.id===id)).filter(Boolean
  const cards=S.map((x,i)=>`<div class="cmp-c" style="--c:${RCOR[i]}"><button class="x" data-id="${x.id}" aria-label="Remover">×</button><h4>${esc(x.j.n)}</h4><span class="ctype">${esc(x.j.pos)} · ${esc(x.j.team||'FA')}</span><dl>
  <dt>Total</dt><dd class="${x.t===best('t')&&S.length>1?'cmp-best':''}">${fmt(x.t,1)}</dd>
  <dt>Média</dt><dd class="${x.m===best('m')&&S.length>1?'cmp-best':''}">${x.m!=null?fmt(x.m,1):'—'}</dd>
- <dt>Jogos</dt><dd>${x.g}</dd><dt>Snaps</dt><dd>${x.sn!=null?x.sn+'%':'—'}</dd>
+ <dt>Jogos</dt><dd>${x.g}</dd><dt>Snaps</dt><dd>${x.sn!=null?x.sn+'%':'—'}</dd><dt>Uso/jogo</dt><dd style="font-size:12px">${x.uso}</dd><dt>Dono</dt><dd style="font-size:12px">${x.j.dono?esc(x.j.dono):'LIVRE'}</dd>
  <dt>Rank no recorte</dt><dd>${x.r}º ${x.j.g}</dd><dt>Rank na temporada</dt><dd>${RCSR[x.id]?RCSR[x.id]+'º '+x.j.g:'—'}</dd></dl></div>`).join('');
  // gráfico semana a semana
  const ws=[];for(let w=rcA;w<=rcB;w++)ws.push(w);const W=Math.max(320,ws.length*46),H=190,pb=34,pt=14,bw=Math.min(12,(40/S.length));
@@ -582,6 +623,75 @@ function rcCmp(all){const S=rcSel.map(id=>all.find(x=>x.id===id)).filter(Boolean
  svg+=`<text x="${cx}" y="${H-18}" fill="${w>RC.ultima?'#7fb6ff':'#8a96b8'}" font-size="11" text-anchor="middle">S${w}</text>`});
  svg+='</svg>';
  $('rcCmp').innerHTML=`<div class="card cmp"><div class="cmp-h"><b style="font:800 18px var(--h)">Comparação · ${rcA===rcB?'semana '+rcA:'semanas '+rcA+'–'+rcB}</b><span class="ctype">barras cheias = real · tracejadas = projeção</span></div><div class="cmp-g">${cards}</div><div style="overflow-x:auto">${svg}</div></div>`}
+
+let anId=null,anT='jog',calG='K',calB='temp',calAte=14;
+function anLoad(){return rcLoad().then(()=>{anInit();anDraw()})}
+let anOk=false;
+function anInit(){if(anOk)return;anOk=true;
+ for(const b of document.querySelectorAll('#anTab button'))b.onclick=()=>{anT=b.dataset.t;anDraw()};
+ $('anQ').oninput=()=>{const q=$('anQ').value.trim().toLowerCase();if(q.length<2){$('anSug').innerHTML='';return}
+  const L=Object.entries(RC.jogadores).filter(([id,j])=>j.n.toLowerCase().includes(q)).sort((a,b)=>b[1].pts.reduce((s,v)=>s+(v||0),0)-a[1].pts.reduce((s,v)=>s+(v||0),0)).slice(0,8);
+  $('anSug').innerHTML=L.map(([id,j])=>`<button data-id="${id}">${esc(j.n)} <span class="ctype">${esc(j.pos)} · ${esc(j.team||'FA')}</span></button>`).join('')};
+ $('anSug').onclick=e=>{const b=e.target.closest('button');if(!b)return;anId=b.dataset.id;$('anQ').value='';$('anSug').innerHTML='';anDraw()};
+ $('calPos').innerHTML=['QB','RB','WR','TE','K','DL','LB','DB'].map(g=>`<button data-g="${g}">${g}</button>`).join('');
+ for(const b of document.querySelectorAll('#calPos button'))b.onclick=()=>{calG=b.dataset.g;anDraw()};
+ for(const b of document.querySelectorAll('#calBase button'))b.onclick=()=>{calB=b.dataset.b;anDraw()};
+ for(const b of document.querySelectorAll('#calAte button'))b.onclick=()=>{calAte=+b.dataset.a;anDraw()};
+ if(!anId){const m=(D?.nos?.lineup||[])[0];anId=rcSel[0]||(m&&RC.jogadores[m.id]?m.id:Object.keys(RC.jogadores)[0])}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-an]');if(a){anId=a.dataset.an;anT='jog'}});
+function anDraw(){if(!RC)return;for(const b of document.querySelectorAll('#anTab button'))b.setAttribute('aria-pressed',b.dataset.t===anT);
+ for(const t of ['jog','cal','conf'])$('an-'+t).hidden=t!==anT;
+ if(anT==='jog')anJog();else if(anT==='cal')anCal();else anConf()}
+function anJog(){const j=RC.jogadores[anId];if(!j){$('anJog').innerHTML='<p class="note">Busque um jogador.</p>';return}
+ const U=RC.ultima,ks=rcUsoK(j),team=j.team;
+ // colegas relevantes: mesmo time, mesmo lado da bola, jogam bastante
+ const lado=g=>['DL','LB','DB'].includes(g)?'D':g==='K'?'K':'O';
+ const col=Object.entries(RC.jogadores).filter(([id,t])=>id!==anId&&t.team===team&&lado(t.g)===lado(j.g)).map(([id,t])=>{const sn=t.snap.filter((v,i)=>i<U&&v!=null&&t.tm[i]===team);const gp=sn.length;return{id,t,gp,sn:gp?sn.reduce((a,b)=>a+b,0)/gp:0,pt:t.pts.reduce((a,v)=>a+(v||0),0)}}).filter(c=>c.gp>=3&&c.sn>=45).sort((a,b)=>b.pt-a.pt).slice(0,8);
+ const joga=(t,w)=>t.pts[w-1]!=null&&t.tm[w-1]===team;
+ let rows='';const ws=[];
+ for(let w=1;w<=U;w++){if(j.pts[w-1]==null&&!j.opp[w-1])continue;const jogou=j.pts[w-1]!=null;const fora=jogou&&j.tm[w-1]===team?col.filter(c=>!joga(c.t,w)).map(c=>c.t.n.split(' ').slice(-1)[0]+' ('+c.t.pos+')'):[];
+  rows+=`<tr><td>${w}</td><td>${esc(j.opp[w-1]||'bye')}</td><td class="n"><b>${jogou?fmt(j.pts[w-1],1):'—'}</b></td><td class="n">${j.snap[w-1]!=null?j.snap[w-1]+'%':'—'}</td><td class="n">${jogou&&ks.length?usoTxt(j,ks,ks.map(k=>j[k][w-1])):'—'}</td><td class="fora">${jogou?(fora.join(', ')||'<span class="ctype">todos jogaram</span>'):'<span class="ctype">não jogou</span>'}</td></tr>`}
+ // com x sem
+ const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+ const cs=col.map(c=>{const com=[],sem=[],ucom=[],usem=[];for(let w=1;w<=U;w++){if(j.pts[w-1]==null||j.tm[w-1]!==team)continue;const u=ks.length?(j[ks[0]][w-1]||0):null;if(joga(c.t,w)){com.push(j.pts[w-1]);ucom.push(u)}else{sem.push(j.pts[w-1]);usem.push(u)}}return{c,com:avg(com),sem:avg(sem),nc:com.length,ns:sem.length,uc:avg(ucom),us:avg(usem)}}).filter(x=>x.nc&&x.ns);
+ cs.sort((a,b)=>Math.abs(b.sem-b.com)-Math.abs(a.sem-a.com));
+ const big=cs.find(x=>Math.abs(x.sem-x.com)>=3&&x.ns>=2);
+ const l4=[];for(let w=Math.max(1,U-3);w<=U;w++)if(j.pts[w-1]!=null)l4.push(j.pts[w-1]);const all=j.pts.filter(v=>v!=null);
+ const ver=big?`<b>Maior influência:</b> sem <b>${esc(big.c.t.n)}</b> (${esc(big.c.t.pos)}) em campo, ${esc(j.n)} fez <b>${fmt(big.sem,1)}</b> por jogo (${big.ns} jogo${big.ns>1?'s':''}); com ele, <b>${fmt(big.com,1)}</b> (${big.nc}). ${big.sem>big.com?'Parte dos pontos veio da ausência dele — se ele está de volta, conte com menos.':'Ele rende mais quando esse colega joga.'}`:`Nenhum colega muda muito a pontuação dele (diferença menor que 3 pontos, ou poucos jogos para comparar).`;
+ $('anJog').innerHTML=`<div class="card" style="padding:16px"><div class="an-head"><b>${esc(j.n)}</b><span class="ctype">${esc(j.pos)}${j.fbb?' (FBB)':''} · ${esc(team||'FA')} · ${j.dono?esc(j.dono):'<b style="color:var(--ok)">LIVRE</b>'}${j.st?' · '+esc(j.st):''}</span></div>
+ <div class="conf-u"><div><b>MÉDIA NA TEMPORADA</b><span>${all.length?fmt(avg(all),1):'—'}</span></div><div><b>MÉDIA ÚLTIMAS 4</b><span class="${avg(l4)>avg(all)?'up':'dn'}">${l4.length?fmt(avg(l4),1):'—'}</span></div><div><b>JOGOS</b><span>${all.length}</span></div><div><b>PROJ. SEMANA ${U+1}</b><span>${j.proj[U]!=null?fmt(j.proj[U],1):'bye'}</span></div></div>
+ <div class="an-v">${ver}</div>
+ <h3 style="font-size:20px;margin:14px 0 6px">Semana a semana</h3>
+ <div style="overflow:auto"><table class="an-tb"><thead><tr><th>Sem</th><th>Adv</th><th class="n">Pts</th><th class="n">Snaps</th><th class="n">Uso</th><th>Colegas importantes fora</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <h3 style="font-size:20px;margin:18px 0 6px">Com × sem colega</h3>
+ <p class="ctype" style="margin:0 0 6px">Colegas do ${esc(team||'')} do mesmo lado da bola que jogam 45%+ dos snaps. Média de ${esc(j.n.split(' ').slice(-1)[0])} nos jogos em que o colega jogou e nos que ele ficou fora.</p>
+ <div style="overflow:auto"><table class="an-tb"><thead><tr><th>Colega</th><th class="n">Com ele</th><th class="n">Sem ele</th><th class="n">Diferença</th>${ks.length?`<th class="n">${ks[0]==='tgt'&&j.g==='QB'?'Passes':USOL[ks[0]][0].toUpperCase()+USOL[ks[0]].slice(1)} com / sem</th>`:''}</tr></thead><tbody>${cs.map(x=>{const d=x.sem-x.com;return `<tr><td>${esc(x.c.t.n)} <span class="ctype">${esc(x.c.t.pos)}</span></td><td class="n">${fmt(x.com,1)} <span class="ctype">(${x.nc}j)</span></td><td class="n">${fmt(x.sem,1)} <span class="ctype">(${x.ns}j)</span></td><td class="n ${d>=3?'up':d<=-3?'dn':''}">${d>0?'+':''}${fmt(d,1)}</td>${ks.length?`<td class="n">${fmt(x.uc,1)} / ${fmt(x.us,1)}</td>`:''}</tr>`}).join('')||'<tr><td colspan="5" class="ctype">Todos os colegas importantes jogaram todos os jogos dele — não há como comparar.</td></tr>'}</tbody></table></div></div>`}
+function calVal(t,w0,w1){const c=RC.cede[t]||{};const v=[];for(let w=w0;w<=w1;w++){const x=c[w]?.[calG];if(x!=null)v.push(x)}return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+function anCal(){for(const b of document.querySelectorAll('#calPos button'))b.setAttribute('aria-pressed',b.dataset.g===calG);
+ for(const b of document.querySelectorAll('#calBase button'))b.setAttribute('aria-pressed',b.dataset.b===calB);
+ for(const b of document.querySelectorAll('#calAte button'))b.setAttribute('aria-pressed',+b.dataset.a===calAte);
+ const U=RC.ultima,w0=calB==='u4'?Math.max(1,U-3):1,teams=Object.keys(RC.calendario).sort();
+ const val={};for(const t of teams)val[t]=calVal(t,w0,U);
+ const ord=teams.filter(t=>val[t]!=null).sort((a,b)=>val[b]-val[a]),rk={};ord.forEach((t,i)=>rk[t]=i+1);const N=ord.length;
+ const cor=r=>{const x=(r-1)/(N-1);const h=Math.round(120-120*x);return `hsl(${h} 70% 55%)`};
+ const fw=[];for(let w=U+1;w<=calAte;w++)fw.push(w);
+ const meus=new Set((D?.elenco||[]).filter(x=>x.onde==='Titular'||x.onde==='Banco').filter(x=>{const g={DE:'DL',DT:'DL',CB:'DB',S:'DB'}[String(x.pos).split('/')[0]]||String(x.pos).split('/')[0];return g===calG}).map(x=>x.team));
+ const lin=teams.map(t=>{const ops=fw.map(w=>(RC.calendario[t]||[])[w-1]);const rs=ops.map(o=>o?rk[o.replace('@','')]:null);const vs=rs.filter(Boolean);const m=vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:99;return{t,ops,rs,m}}).sort((a,b)=>a.m-b.m);
+ $('calTb').innerHTML=`<thead><tr><th>Time</th><th title="Média do ranking dos adversários: 1º = defesa que mais cede">Calendário (rank médio)</th>${fw.map(w=>`<th>Sem ${w}</th>`).join('')}</tr></thead><tbody>${lin.map(l=>`<tr><td><b>${esc(l.t)}</b>${meus.has(l.t)?' <span style="color:var(--acc2)">★</span>':''}</td><td><span class="cal-c" style="background:${l.m<99?cor(Math.round(l.m)):'#444'}">${l.m<99?fmt(l.m,1)+'º':'—'}</span></td>${l.ops.map((o,i)=>o?`<td><span class="cal-c" style="background:${cor(l.rs[i])}" title="${esc(o)} cede ${fmt(val[o.replace('@','')],1)} por ${calG} titular (${l.rs[i]}º que mais cede)">${esc(o)}</span></td>`:'<td class="ctype">bye</td>').join('')}</tr>`).join('')}</tbody>`;
+}
+function anConf(){const C=RC.confronto;if(!C){$('confBox').innerHTML='<p class="note">Sem confronto nesta semana.</p>';return}
+ const W=C.semana,J=RC.jogadores,cur=W<=RC.ultima;
+ const v=id=>{const j=J[id];if(!j)return 0;return (j.pts[W-1]!=null&&cur)?j.pts[W-1]:(j.proj[W-1]||0)};
+ const grp=s=>['QB','RB','WR','TE','FLEX','SUPER_FLEX','REC_FLEX','WRRB_FLEX'].includes(s)?'Ataque':s==='K'?'K':s==='DL'?'DL':s==='LB'?'LB':s==='DB'?'DB':'IDP FLEX';
+ const U={};let tn=0,te=0;
+ const cell=id=>{const j=J[id];if(!j)return '<span class="ctype">vazio</span>';const g=D?.jogos?.[j.team]||'';return `<b>${esc(j.n)}</b> <span class="ctype">${esc(j.pos)} · ${esc(j.team||'')}${g?' · '+esc(g):''}${j.st?' · <span style="color:var(--mid)">'+esc(j.st)+'</span>':''}</span>`};
+ const rows=C.slots.map((s,i)=>{const a=C.nos[i],b=C.eles[i],va=v(a),vb=v(b),d=va-vb;tn+=va;te+=vb;const g=grp(s);U[g]=U[g]||[0,0];U[g][0]+=va;U[g][1]+=vb;
+  return `<tr><td class="ctype">${esc(s.replace('IDP_FLEX','IDP FLEX'))}</td><td>${cell(a)}</td><td class="n">${fmt(va,1)}</td><td class="n">${fmt(vb,1)}</td><td>${cell(b)}</td><td class="n ${d>=2?'up':d<=-2?'dn':''}">${d>0?'+':''}${fmt(d,1)}</td></tr>`}).join('');
+ const h=C.hist_eles||[],m=h.length?h.reduce((a,b)=>a+b,0)/h.length:0,l3=h.slice(-3),m3=l3.length?l3.reduce((a,b)=>a+b,0)/l3.length:0;
+ $('confBox').innerHTML=`<div class="card" style="padding:16px"><div class="an-head"><b>Nós ${fmt(tn,1)} × ${fmt(te,1)} ${esc(C.adv)}</b><span class="ctype">semana ${W} · ${cur?'pontos/projeção':'projeção do Sleeper'}${D?.chance!=null?' · chance de vitória '+D.chance+'%':''}</span></div>
+ <div class="conf-u">${Object.entries(U).map(([g,[a,b]])=>`<div><b>${esc(g.toUpperCase())}</b><span class="${a-b>=1?'up':a-b<=-1?'dn':''}">${a-b>0?'+':''}${fmt(a-b,1)}</span><div class="ctype">${fmt(a,1)} × ${fmt(b,1)}</div></div>`).join('')}</div>
+ <div class="an-v"><b>Forma do ${esc(C.adv)}:</b> média de ${fmt(m,1)} por semana na temporada; ${fmt(m3,1)} nas últimas 3 (${l3.map(x=>fmt(x,1)).join(', ')}). ${m3>m+10?'Vem em alta.':m3<m-10?'Vem em queda.':'Estável.'}</div>
+ <div style="overflow:auto"><table class="an-tb"><thead><tr><th>Vaga</th><th>Nosso</th><th class="n">Nós</th><th class="n">Eles</th><th>Deles</th><th class="n">Vantagem</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}
 function rec(rid){const t=D.classificacao.find(x=>x.rid===rid);return t?`${t.v}-${t.d}${t.e?'-'+t.e:''}`:'—'}
 function capa(){
  const live=(D.nos.pts||0)+(D.adv.pts||0)>0;
