@@ -225,6 +225,15 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 @keyframes sweep{0%,60%{background-position:150% 0}100%{background-position:-50% 0}}
 @media(max-width:520px){.mast{grid-template-columns:1fr;justify-items:center;text-align:center}.mast-sub{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.mast::before,.mast-logo,.mast-logo::after,.gold,.brand h1 em{animation:none}}
+
+.frow .rl{position:absolute;left:4px;top:12px;font:800 11px var(--m);color:var(--acc2);background:rgba(10,16,34,.75);border:1px solid rgba(217,164,65,.35);border-radius:6px;padding:2px 6px}
+.frow.lab{min-height:84px;padding-left:48px;padding-right:8px}
+.fsum{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 8px}
+.fsum span{font:700 12px var(--m);color:#fff;background:rgba(10,16,34,.7);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px 9px}
+.fsum span.tot{border-color:rgba(93,255,143,.5);color:var(--ok)}
+.tk.fx i{border-style:dashed}
+.tk .fxb{font:800 9px var(--m);letter-spacing:.5px;color:#0b1020;background:var(--acc2);border-radius:4px;padding:0 4px;margin-top:-8px;position:relative;z-index:1}
+.los.top{margin:10px 6px 4px}.los.top span{top:-16px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -269,7 +278,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <section id="v-escalacao" hidden>
 <div class="sh"><h2 id="escT">Escalação</h2><p>Escalação salva no Sleeper. Posições defensivas pelo Fantasy Black Belt, fonte oficial da liga: “DE/LB” e “CB/S” valem para as duas.</p></div>
 <div class="grid g2">
-<div class="rv"><div class="field" id="field"></div><div style="margin-top:12px" id="seal"></div></div>
+<div class="rv"><div class="field" id="field"></div><div style="margin-top:12px" id="seal"></div><div class="field" id="offField" style="margin-top:14px"></div></div>
 <div class="grid g2" id="ofe" style="align-content:start"></div>
 </div>
 </section>
@@ -298,7 +307,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <div id="avisos"></div>
 <div class="grid g2">
 <div class="card rv"><h3 style="font-size:24px">Escalação sugerida <span class="cert p">palpite</span></h3><p class="note" id="sugResumo" style="margin-top:6px"></p><div id="sugChg" style="margin-top:6px"></div><p class="note" id="sugNota"></p></div>
-<div class="card rv"><h3 style="font-size:24px;margin-bottom:8px">Formação sugerida</h3><div class="field" id="sugField"></div><div id="sugSeal" style="margin-top:10px"></div></div>
+<div class="card rv"><h3 style="font-size:24px;margin-bottom:8px">Formação sugerida</h3><div class="field" id="sugField"></div><div id="sugSeal" style="margin-top:10px"></div><div class="field" id="sugOff" style="margin-top:14px"></div></div>
 </div>
 <h3 style="font-size:28px;margin:26px 0 4px">Livres no radar</h3>
 <p class="note" style="margin:0 0 6px">Jogadores sem time na liga. A posição é a do Sleeper: confira no FBB antes do lance (posição errada pode invalidar a formação). Valor de lance fica para o grupo decidir.</p>
@@ -331,6 +340,28 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TAGS={nosso:'Nosso time',liga:'Liga/waiver',nfl:'NFL geral'};
 const FORMS={'4-3':{DT:2,DE:2,LB:3,CB:2,S:2},'4-4':{DT:2,DE:2,LB:4,CB:2,S:1},'3-4':{DT:1,DE:2,LB:4,CB:2,S:2},'3-3-5':{DT:1,DE:2,LB:3,CB:3,S:2}};
 const IDP=['DL','LB','DB','IDP_FLEX'];
+function lastN(s){const w=String(s).split(' ');return w.length>1&&/^(Jr\.?|Sr\.?|II|III|IV)$/.test(w[w.length-1])?w[w.length-2]:w[w.length-1]}
+function fTk(p,k,val,fx){return `<div class="tk ${stCls(p)}${fx?' fx':''}" title="${esc(p.n)} · ${esc(p.pos)}${fx?' · FLEX':''}"><i>${esc(k)}</i>${fx?'<span class="fxb">FLEX</span>':''}<b>${esc(lastN(p.n))}</b><small>${val(p)}</small></div>`}
+function defMap(g,nome,val,leg){const ord=['DT','DE','LB','CB','S'];const tot=ord.reduce((a,k)=>a+(g[k]||[]).length,0);
+ const row=(k,lst)=>`<div class="frow lab"><span class="rl">${k} ×${lst.length}</span>${lst.map(p=>fTk(p,k,val)).join('')}</div>`;
+ const dl=[...(g.DE||[]).slice(0,1).map(p=>[p,'DE']),...(g.DT||[]).map(p=>[p,'DT']),...(g.DE||[]).slice(1).map(p=>[p,'DE'])];
+ return `<div class="flegend"><span>DEFESA · ${esc(nome||'?')}</span><span>${leg}</span></div>
+ <div class="fsum">${ord.map(k=>`<span>${k} ${(g[k]||[]).length}</span>`).join('')}<span class="tot">= ${tot} titulares</span></div>
+ ${row('S',g.S||[])}${row('CB',g.CB||[])}${row('LB',g.LB||[])}
+ <div class="frow lab"><span class="rl">DL ×${dl.length}</span>${dl.map(([p,k])=>fTk(p,k,val)).join('')}</div>
+ <div class="los"><span>linha de scrimmage</span></div>`}
+function offMap(lst,val,leg){const by=k=>lst.filter(p=>p.slot===k);const fx=by('FLEX'),pos=p=>String(p.pos).split('/')[0];
+ const wr=[...by('WR'),...fx.filter(p=>pos(p)==='WR')],te=[...by('TE'),...fx.filter(p=>pos(p)==='TE')],rb=[...by('RB'),...fx.filter(p=>pos(p)==='RB')],qb=by('QB'),k=by('K');
+ const t=p=>fTk(p,pos(p),val,p.slot==='FLEX');
+ const line=[...wr.slice(0,1),...te,...wr.slice(1)];
+ return `<div class="flegend"><span>ATAQUE · ${lst.length} titulares</span><span>${leg}</span></div>
+ <div class="fsum"><span>QB ${qb.length}</span><span>RB ${by('RB').length}</span><span>WR ${by('WR').length}</span><span>TE ${by('TE').length}</span><span>FLEX ${fx.length}${fx.length?' ('+fx.map(pos).join(', ')+')':''}</span><span>K ${k.length}</span></div>
+ <div class="los top"><span>linha de scrimmage</span></div>
+ <div class="frow lab"><span class="rl">linha</span>${line.map(t).join('')}</div>
+ <div class="frow lab"><span class="rl">QB</span>${qb.map(t).join('')}</div>
+ <div class="frow lab"><span class="rl">RB</span>${rb.map(t).join('')}</div>
+ <div class="frow lab"><span class="rl">K</span>${k.map(t).join('')}</div>`}
+
 const SL={QB:'QB',RB:'RB',WR:'WR',TE:'TE',FLEX:'FLEX',K:'K'};
 let D=null,news=[],filt='todas';
 function stCls(p){if(p.jogo==='bye')return'bye';const s=p.st;if(!s)return'ok';if(/Out|IR|PUP|Sus|Doubtful/.test(s))return'out';return'q'}
@@ -379,13 +410,9 @@ function escalacao(){
  def.forEach((p,i)=>{const k=f?f.asg[i]:String(p.pos).split('/')[0];(g[k]||(g[k]=[])).push(p)});
  let n=0;const last=s=>{const w=String(s).split(' ');return w.length>1&&/^(Jr\.?|Sr\.?|II|III|IV)$/.test(w[w.length-1])?w[w.length-2]:w[w.length-1]};
  const tk=(p,k)=>`<div class="tk ${stCls(p)}" style="animation-delay:${(n++)*70}ms" title="${esc(p.n)} · ${esc(p.pos)}"><i>${esc(k)}</i><b>${esc(last(p.n))}</b><small>${p.pts?fmt(p.pts,1):fmt(p.proj)}</small></div>`;
- const cbs=g.CB.slice(),cbL=cbs.shift(),cbR=cbs.shift();
- const dl=[...g.DE.slice(0,1),...g.DT,...g.DE.slice(1)];
- $('field').innerHTML=`<div class="flegend"><span>DEFESA · ${esc(f?f.nome:'?')}</span><span>pontos / projeção</span></div>
- <div class="frow">${g.S.map(p=>tk(p,'S')).join('')}</div>
- <div class="frow">${g.LB.map(p=>tk(p,'LB')).join('')}${cbs.map(p=>tk(p,'CB')).join('')}</div>
- <div class="frow dl"><div>${cbL?tk(cbL,'CB'):''}</div><div class="mid">${dl.map(p=>tk(p,g.DT.includes(p)?'DT':'DE')).join('')}</div><div>${cbR?tk(cbR,'CB'):''}</div></div>
- <div class="los"><span>linha de scrimmage</span></div>`;
+ const vAt=p=>p.pts?fmt(p.pts,1):fmt(p.proj);
+ $('field').innerHTML=defMap(g,f&&f.nome,vAt,'pontos / projeção');
+ $('offField').innerHTML=offMap(of,vAt,'pontos / projeção');
  $('seal').innerHTML=f?`<span class="seal ok">✓ Formação ${esc(f.nome)} válida</span>`:`<span class="seal bad">✕ Formação inválida</span> <span class="note">Nenhuma das formações 4-3, 4-4, 3-4 e 3-3-5 fecha com estes jogadores.</span>`;
  $('ofe').innerHTML=of.map(p=>`<div class="card pc glow ${stCls(p)} rv"><div class="top"><span class="slot">${esc(SL[p.slot]||p.slot)}</span><span class="stp ${stCls(p)}">${esc(stTxt(p))}</span></div>
  <div class="pn">${esc(p.n)}</div><div class="gm">${esc(p.team||'')}${p.opp?' x '+esc(p.opp):''}${p.jogo&&p.jogo!=='bye'?' · '+esc(p.jogo):''}</div>
@@ -434,8 +461,9 @@ function mercado(){
  const g={DT:[],DE:[],LB:[],CB:[],S:[]};for(const x of E.defesa||[])(g[x.slot]||(g[x.slot]=[])).push(x);
  const last=s=>{const w=String(s).split(' ');return w.length>1&&/^(Jr\.?|Sr\.?|II|III|IV)$/.test(w[w.length-1])?w[w.length-2]:w[w.length-1]};
  const tk=(p,k)=>`<div class="tk ${stCls(p)}"><i>${esc(k)}</i><b>${esc(last(p.n))}</b><small>${fmt(p.proj)}</small></div>`;
- const cbs=g.CB.slice(),cl=cbs.shift(),cr=cbs.shift();const dl=[...g.DE.slice(0,1),...g.DT,...g.DE.slice(1)];
- $('sugField').innerHTML=`<div class="flegend"><span>DEFESA · ${esc(E.formacao||'?')}</span><span>projeção</span></div><div class="frow">${g.S.map(p=>tk(p,'S')).join('')}</div><div class="frow">${g.LB.map(p=>tk(p,'LB')).join('')}${cbs.map(p=>tk(p,'CB')).join('')}</div><div class="frow dl"><div>${cl?tk(cl,'CB'):''}</div><div class="mid">${dl.map(p=>tk(p,g.DT.includes(p)?'DT':'DE')).join('')}</div><div>${cr?tk(cr,'CB'):''}</div></div><div class="los"><span>linha de scrimmage</span></div>`;
+ const vP=p=>fmt(p.proj);
+ $('sugField').innerHTML=defMap(g,E.formacao,vP,'projeção');
+ $('sugOff').innerHTML=offMap(E.ataque||[],vP,'projeção');
  const f=formation((E.defesa||[]).map(x=>({pos:x.slot})));
  $('sugSeal').innerHTML=f?`<span class="seal ok">✓ Formação ${esc(f.nome)} válida</span>`:`<span class="seal bad">✕ Formação inválida</span>`;
  const G=Object.keys(M.alvos||{});if(!gsel){let b=-1e9;for(const k of G)for(const x of M.alvos[k]||[])if(x.melhora&&x.vs){const d=(x.ult3??x.ppg??0)-(x.vs.v||0)+((x.snap||0)>=60?3:0);if(d>b){b=d;gsel=k}}gsel=gsel||G[0]}
