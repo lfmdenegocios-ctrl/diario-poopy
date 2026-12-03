@@ -280,6 +280,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <div class="grid g2">
 <div class="rv"><div class="field" id="field"></div><div style="margin-top:12px" id="seal"></div><div class="field" id="offField" style="margin-top:14px"></div></div>
 <div class="grid g2" id="ofe" style="align-content:start"></div>
+<div class="sh" style="grid-column:1/-1;margin-top:18px"><h2>Defesa</h2></div><div class="grid g4" id="dfe" style="grid-column:1/-1"></div>
 </div>
 </section>
 
@@ -414,9 +415,13 @@ function escalacao(){
  $('field').innerHTML=defMap(g,f&&f.nome,vAt,'pontos / projeção');
  $('offField').innerHTML=offMap(of,vAt,'pontos / projeção');
  $('seal').innerHTML=f?`<span class="seal ok">✓ Formação ${esc(f.nome)} válida</span>`:`<span class="seal bad">✕ Formação inválida</span> <span class="note">Nenhuma das formações 4-3, 4-4, 3-4 e 3-3-5 fecha com estes jogadores.</span>`;
- $('ofe').innerHTML=of.map(p=>`<div class="card pc glow ${stCls(p)} rv"><div class="top"><span class="slot">${esc(SL[p.slot]||p.slot)}</span><span class="stp ${stCls(p)}">${esc(stTxt(p))}</span></div>
+ const pcard=(p,lab)=>`<div class="card pc glow ${stCls(p)} rv"><div class="top"><span class="slot">${lab}</span><span class="stp ${stCls(p)}">${esc(stTxt(p))}</span></div>
  <div class="pn">${esc(p.n)}</div><div class="gm">${esc(p.team||'')}${p.opp?' x '+esc(p.opp):''}${p.jogo&&p.jogo!=='bye'?' · '+esc(p.jogo):''}</div>
- <div class="pj">${p.pts?fmt(p.pts,2):fmt(p.proj)}<small>${p.pts?'pontos':'projeção'}</small></div><div class="gm">média ${fmt(p.ppg)} · últ. 3 ${fmt(p.ult3)} · snaps ${p.snap!=null?p.snap+'%':'—'} ${spark(p.ult)}</div></div>`).join('');
+ <div class="pj">${p.pts?fmt(p.pts,2):fmt(p.proj)}<small>${p.pts?'pontos':'projeção'}</small></div><div class="gm">média ${fmt(p.ppg)} · últ. 3 ${fmt(p.ult3)} · snaps ${p.snap!=null?p.snap+'%':'—'} ${spark(p.ult)}</div></div>`;
+ $('ofe').innerHTML=of.map(p=>pcard(p,SL[p.slot]||p.slot)).join('');
+ const asg=new Map(def.map((p,i)=>[p,f?f.asg[i]:String(p.pos).split('/')[0]]));
+ const ordD=['DT','DE','LB','CB','S'];
+ $('dfe').innerHTML=def.slice().sort((a,b)=>ordD.indexOf(asg.get(a))-ordD.indexOf(asg.get(b))).map(p=>pcard(p,asg.get(p)+(p.slot==='IDP_FLEX'?' · IDP FLEX':''))).join('');
 }
 function elenco(){
  const c=D.cap||{},up=String(D.fbb_atualizado||'');
