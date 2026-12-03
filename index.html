@@ -317,6 +317,10 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <h3 style="font-size:28px;margin:26px 0 4px">Candidatos a corte</h3>
 <p class="note" style="margin:0 0 12px">Drop na temporada: o salário de 2026 continua contando 100% no cap; contratos de 2+ anos geram multa em 2027 (40%, 60% ou 80% conforme os anos restantes — base de cálculo estimada).</p>
 <div class="grid g3" id="cortes"></div>
+<h3 style="font-size:28px;margin:26px 0 4px">Cortados na liga</h3>
+<p class="note" style="margin:0 0 10px">Quem os outros times cortaram nas últimas 3 rodadas e ainda está livre, do maior para o menor em média de pontos. Atenção ao "jogador de uma semana": média alta com poucos jogos, poucos snaps ou últimos 3 bem abaixo da média. Posição do Sleeper: confira no FBB.</p>
+<div class="filters" id="cfSort" role="group" aria-label="Ordenar"><button data-k="ppg" aria-pressed="true">Média</button><button data-k="ult3">Últimos 3</button><button data-k="proj">Projeção da semana</button><button data-k="snap">Snaps</button></div>
+<div class="card" style="padding:0;overflow:auto;margin-top:10px"><table class="stack"><thead><tr><th>Jogador</th><th class="n">Média</th><th class="n">Últ. 3</th><th class="n">Snaps</th><th class="n">Proj.</th><th>Depth</th><th>Cortado por</th><th>Alerta</th></tr></thead><tbody id="cortados"></tbody></table></div>
 </section>
 <section id="v-noticias" hidden>
 <div class="sh"><h2>Notícias</h2><p>Só o que importa para nós e para a liga, com fonte e horário de Brasília. Mais recente no topo.</p></div>
@@ -365,6 +369,19 @@ function offMap(lst,val,leg){const by=k=>lst.filter(p=>p.slot===k);const fx=by('
 
 const SL={QB:'QB',RB:'RB',WR:'WR',TE:'TE',FLEX:'FLEX',K:'K'};
 let D=null,news=[],filt='todas';
+function rCortados(k){const M=D.mercado||{};const L=(M.cortados_liga||[]).slice().sort((a,b)=>(b[k]??-1)-(a[k]??-1));
+ $('cortados').innerHTML=L.length?L.map(x=>{const al=[];
+  if(x.melhora)al.push('<span class="sw" style="background:rgba(93,255,143,.15);color:var(--ok)">MELHORA</span>');
+  if(['QB','K'].includes(x.pos))al.push('<span class="sw" style="background:rgba(255,200,61,.15);color:var(--mid)">regra QB/K</span>');
+  if(x.st)al.push(`<span class="sw" style="background:rgba(255,77,99,.15);color:var(--bad)">${esc(x.st)}</span>`);
+  if((x.gp||0)<=5&&x.ppg)al.push('<span class="sw" style="background:rgba(127,182,255,.12);color:var(--neon)">poucos jogos</span>');
+  if(x.ppg&&x.ult3!=null&&x.ult3<x.ppg*0.6)al.push('<span class="sw" style="background:rgba(127,182,255,.12);color:var(--neon)">caindo</span>');
+  if(x.snap!=null&&x.snap<35)al.push('<span class="sw" style="background:rgba(127,182,255,.12);color:var(--neon)">poucos snaps</span>');
+  if(!x.proj)al.push('<span class="sw" style="background:rgba(255,255,255,.06);color:var(--ink3)">sem jogo/projeção</span>');
+  return `<tr${x.nosso?' class="me"':''}><td><b>${esc(x.n)}</b> <span class="ctype">${esc(x.pos)} · ${esc(x.team||'—')}${x.opp?' x '+esc(x.opp):''}</span></td><td class="n">${fmt(x.ppg)} <span class="ctype">(${x.gp||0}j)</span></td><td class="n">${fmt(x.ult3)}</td><td class="n">${x.snap!=null?x.snap+'%':'—'}</td><td class="n">${fmt(x.proj)}</td><td>${esc(x.dc||'—')}</td><td>${esc(x.por||'—')}<br><span class="ctype">${esc(x.quando||'')}</span></td><td>${al.join(' ')||'—'}</td></tr>`}).join(''):'<tr><td colspan="8">Nenhum corte recente livre.</td></tr>';
+ document.querySelectorAll('#cfSort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+document.addEventListener('click',e=>{const b=e.target.closest('#cfSort button');if(b)rCortados(b.dataset.k)});
+
 function stCls(p){if(p.jogo==='bye')return'bye';const s=p.st;if(!s)return'ok';if(/Out|IR|PUP|Sus|Doubtful/.test(s))return'out';return'q'}
 function stTxt(p){if(p.jogo==='bye')return'Bye';return{ok:'OK',q:'Dúvida',out:'Fora'}[stCls(p)]+(p.st&&stCls(p)!=='ok'?' · '+({Questionable:'Q',Doubtful:'D',Out:'Out',IR:'IR',PUP:'PUP',Sus:'Susp'}[p.st]||p.st):'')}
 function count(el,to,d=0,suf=''){if(!el)return;if(reduce||to==null||isNaN(to)){el.textContent=fmt(to,d)+suf;return}const t0=performance.now(),dur=1300;const f=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e,d)+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -480,6 +497,7 @@ function mercado(){
  <div class="stats"><div><b>${fmt(x.proj)}</b><span>proj.</span></div><div><b>${fmt(x.ult3)}</b><span>últ. 3</span></div><div><b>${fmt(x.ppg)}</b><span>média</span></div><div><b>${x.snap!=null?x.snap+'%':'—'}</b><span>snaps</span></div></div>
  <div class="chips">${x.dc?`<span class="chip">depth: ${esc(x.dc)}</span>`:''}${(x.sinais||[]).map(s=>`<span class="chip ${/herda/.test(s)?'hot':''}">${esc(s)}</span>`).join('')}</div>
  ${x.vs?`<div class="cmp">Nosso pior ${esc(gsel)}: ${esc(x.vs.n)} (${fmt(x.vs.v)} nas últ. 3)${x.melhora?' — <b>este rende mais</b>':''}</div>`:''}</div>`).join(''):'<p class="empty">Nenhum livre relevante nesta posição agora.</p>';
+ rCortados('ppg');
  $('cortes').innerHTML=(M.cortes||[]).map(c=>`<div class="card fa"><div class="top"><div><div class="pn">${esc(c.n)}</div><div class="meta">${esc(c.pos)} · ${esc(c.team||'—')}</div></div>${c.motivo.some(m=>/grupo/.test(m))?'<span class="badge-up" style="background:var(--mid)">COMBINADO</span>':''}</div>
  <div class="stats"><div><b>${fmt(c.ult3)}</b><span>últ. 3</span></div><div><b>${c.snap!=null?c.snap+'%':'—'}</b><span>snaps</span></div><div><b>$${fmt(c.sal)}M</b><span>salário 26</span></div><div><b>${c.multa_2027?'$'+fmt(c.multa_2027)+'M':'zero'}</b><span>multa 27</span></div></div>
  <div class="chips">${(c.motivo||[]).map(m=>`<span class="chip">${esc(m)}</span>`).join('')}${c.anos?`<span class="chip">${c.anos} ano(s) de contrato</span>`:''}</div></div>`).join('')||'<p class="empty">Ninguém para cortar agora.</p>';

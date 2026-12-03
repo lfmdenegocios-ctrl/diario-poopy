@@ -255,10 +255,36 @@ for x in ativos:
                    'anos': x.get('anos'), 'multa_pct': pct, 'multa_2027': m, 'motivo': motivo, 'v': v, 'prio': (x['n'].lower() in excl, -v - m * 3)})
 cortes.sort(key=lambda c: c['prio'], reverse=True)
 for c in cortes: c.pop('prio')
+
+# cortes da liga (últimas 3 rodadas) que estão livres agora, por média de pontos
+cortados = {}
+for w in range(max(1, W - 2), W + 1):
+    try: TX = get(f'https://api.sleeper.app/v1/league/{LG}/transactions/{w}', f'tx{w}.json') or []
+    except Exception: TX = []
+    for t in TX:
+        if t.get('status') != 'complete': continue
+        for pid, rid in (t.get('drops') or {}).items():
+            if pid in rostered: continue
+            quando = t.get('status_updated') or t.get('created') or 0
+            if pid in cortados and cortados[pid]['ts'] >= quando: continue
+            p = P.get(pid) or {}
+            if not p.get('team') or p.get('position') in (None, 'DEF'): continue
+            pj, opp = proj.get(pid, (None, None))
+            ppg = (ST.get(pid) or {}).get('ppg'); gp = (ST.get(pid) or {}).get('gp')
+            g = g_of(p.get('position'))
+            u3 = ult(pid); base = u3 if u3 is not None else (ppg or 0)
+            cortados[pid] = {'n': nm(pid), 'pos': p.get('position'), 'team': p.get('team'), 'opp': opp, 'jogo': kick.get(p.get('team') or ''),
+                             'proj': pj, 'ppg': ppg, 'gp': gp, 'ult3': u3, 'snap': snap(pid), 'st': p.get('injury_status'),
+                             'dc': f"{p.get('depth_chart_position') or ''}{p.get('depth_chart_order') or ''}" or None,
+                             'por': rown.get(rid), 'nosso': rid == ME, 'ts': quando,
+                             'quando': datetime.datetime.fromtimestamp(quando / 1000, BRT).strftime('%d/%m %Hh%M') if quando else None,
+                             'melhora': bool(p.get('position') not in ('QB', 'K') and (pj or 0) >= 3 and g in nosso_pior and base > (nosso_pior[g][1] or 0) + 1 and not (p.get('injury_status') and BAD.search(p['injury_status'])))}
+cortados = sorted(cortados.values(), key=lambda x: -(x['ppg'] or 0))[:30]
+for x in cortados: x.pop('ts')
 mercado = {'escalacao': {'formacao': best[1] if best else None, 'proj': sug_proj, 'proj_atual': atual_proj, 'ataque': of, 'defesa': sug_def,
                          'entra': [{'n': x['n'], 'slot': x['slot'], 'proj': x['proj'], 'valor': x['valor'], 'ult3': x['ult3'], 'snap': x['snap']} for x in entra], 'sai': sai,
                          'nota': plano.get('nota_escalacao')},
-           'alvos': alvos, 'cortes': cortes[:6], 'plano': plano.get('avisos', []),
+           'alvos': alvos, 'cortes': cortes[:6], 'cortados_liga': cortados, 'plano': plano.get('avisos', []),
            'elenco_ocupado': len(ativos), 'elenco_max': 34}
 
 now = datetime.datetime.now(BRT)
