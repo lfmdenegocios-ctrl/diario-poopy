@@ -506,7 +506,7 @@ function mercado(){
 function isNew(n){const t=Date.parse(n.ts||'');return t&&Date.now()-t<6*3600e3}
 function feed(){
  const list=news.filter(n=>filt==='todas'||n.tag===filt);
- $('feed').innerHTML=list.length?list.map(n=>`<article class="card post glow"><span class="etq ${esc(n.tag)}">${esc(TAGS[n.tag]||n.tag)}</span>${isNew(n)?'<span class="novo">NOVO</span>':''}<h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p><div class="pmeta"><span>${esc(n.quando)}</span><span>Fonte: <a href="${esc(/^https?:\/\//.test(n.url)?n.url:'#')}" rel="noopener">${esc(n.fonte)}</a></span></div></article>`).join(''):'<p class="empty">Nenhuma notícia nesta etiqueta por enquanto.</p>';
+ $('feed').innerHTML=list.length?list.map(n=>`<article class="card post glow"><span class="etq ${esc(n.tag)}">${esc(TAGS[n.tag]||n.tag)}</span>${isNew(n)?'<span class="novo">NOVO</span>':''}<h3>${esc(n.titulo)}</h3><p>${esc(n.texto)}</p><div class="pmeta"><span>${esc(n.quando)}</span>${n.pt?`<span title="${esc(n.titulo_en||'')}">traduzido do inglês</span>`:''}<span>Fonte: <a href="${esc(/^https?:\/\//.test(n.url)?n.url:'#')}" rel="noopener">${esc(n.fonte)}</a></span></div></article>`).join(''):'<p class="empty">Nenhuma notícia nesta etiqueta por enquanto.</p>';
  $('ult').innerHTML=news.slice(0,3).map(n=>`<div class="vsrow"><span class="t"><span class="etq ${esc(n.tag)}" style="margin-right:6px">${esc(TAGS[n.tag]||n.tag)}</span>${esc(n.titulo)}${isNew(n)?'<span class="novo">NOVO</span>':''}</span></div>`).join('')||'<p class="empty">Sem notícias ainda.</p>';
  const items=news.slice(0,8).map(n=>`<span><b>${esc((TAGS[n.tag]||'').toUpperCase())}</b>${esc(n.titulo)}</span>`).join('');
  $('tk1').innerHTML=items;$('tk2').innerHTML=items;

@@ -1,7 +1,7 @@
 # Busca notícias em feeds RSS confiáveis e publica no news.json só o que cita
 # jogadores do nosso elenco, do adversário da semana ou livres do radar (Mercado).
 # Uso: python3 -I news_rss.py data.json news.json
-import json, sys, re, html, datetime, urllib.request, xml.etree.ElementTree as ET
+import urllib.parse, json, sys, re, html, datetime, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 DATA, NEWS = sys.argv[1], sys.argv[2]
@@ -41,6 +41,29 @@ def fetch(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (DiarioPF RSS reader)'})
     return urllib.request.urlopen(req, timeout=25).read()
 
+
+# ---- tradução para português (Google Translate gratuito; se falhar, fica em inglês) ----
+TIMES = ['Cardinals','Falcons','Ravens','Bills','Panthers','Bears','Bengals','Browns','Cowboys','Broncos','Lions','Packers','Texans','Colts','Jaguars','Chiefs','Raiders','Chargers','Rams','Dolphins','Vikings','Patriots','Saints','Giants','Jets','Eagles','Steelers','49ers','Niners','Seahawks','Buccaneers','Bucs','Titans','Commanders']
+TERMOS = ['tight end','wide receiver','running back','quarterback','linebacker','cornerback','safety','edge rusher','defensive end','defensive tackle','kicker','practice squad','injured reserve','Thursday Night Football','Sunday Night Football','Monday Night Football','TNF','SNF','MNF','Pro Bowl','All-Pro','snap','snaps','IR','PUP']
+CORRIGE = [(r'\bfinal apertado\b', 'tight end'), (r'\bextremidade apertada\b', 'tight end'), (r'\bcostas correndo\b', 'running back'), (r'\bzagueiro\b', 'quarterback'), (r'\bchutador\b', 'kicker')]
+def traduz(txt, nomes=()):
+    if not txt: return txt
+    prot = {}
+    def guarda(m):
+        k = f'QX{len(prot)}Z'; prot[k] = m.group(0); return k
+    t = txt
+    for n in sorted(set(nomes) | set(TIMES) | set(TERMOS), key=len, reverse=True):
+        t = re.sub(r'\b' + re.escape(n) + r'\b', guarda, t)
+    try:
+        q = urllib.parse.quote(t)
+        raw = fetch(f'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=pt&dt=t&q={q}')
+        out = ''.join(seg[0] for seg in json.loads(raw)[0] if seg and seg[0])
+    except Exception:
+        return txt
+    for k, v in prot.items(): out = re.sub(re.escape(k), v, out, flags=re.I)
+    if re.search(r'QX\d+Z', out, re.I): return txt
+    for a, b in CORRIGE: out = re.sub(a, b, out, flags=re.I)
+    return out
 novas = []
 seen = {n.get('url') for n in news}
 def recente(jog, dt):
@@ -74,14 +97,24 @@ for fonte, url in FEEDS:
         if recente(hit, dt or datetime.datetime.now(BRT)): continue
         tag, impacto = alvo[hit]
         resumo = first_sentence(desc) if clean(desc) and clean(desc) != tit else ''
+        tit_en, resumo_en = tit, resumo
+        tit = traduz(tit, alvo.keys()); resumo = traduz(resumo, alvo.keys())
         novas.append({'id': (dt or datetime.datetime.now(BRT)).strftime('%Y-%m-%d') + '-' + re.sub(r'\W+', '-', hit.lower())[:30],
                       'tag': tag, 'titulo': tit, 'texto': (resumo + ' ' if resumo else '') + impacto,
                       'quando': dt.strftime('%d/%m/%Y %H:%M') if dt else 'hora não informada na fonte',
                       'ts': dt.isoformat(timespec='minutes') if dt else datetime.datetime.now(BRT).isoformat(timespec='minutes'),
-                      'fonte': fonte, 'url': link, 'auto': True, 'jogador': hit})
+                      'fonte': fonte, 'url': link, 'auto': True, 'jogador': hit, 'titulo_en': tit_en, 'pt': tit != tit_en})
         seen.add(link)
     status.append(f'{fonte}: ok ({k} itens)')
 
+k2 = 0
+for n in news:
+    if n.get('auto') and 'titulo_en' not in n and k2 < 20:
+        k2 += 1; en = n['titulo']; pt = traduz(en, alvo.keys())
+        if pt == en: continue
+        n['titulo_en'] = en; n['titulo'] = pt; n['pt'] = True
+        partes = n.get('texto', '').split(' Impacto:', 1)
+        if len(partes) == 2 and partes[0].strip(): n['texto'] = traduz(partes[0].strip(), alvo.keys()) + ' Impacto:' + partes[1]
 news = sorted(novas + news, key=lambda n: n.get('ts', ''), reverse=True)[:60]
 json.dump(news, open(NEWS, 'w'), ensure_ascii=False, indent=0)
 print('novas:', len(novas)); print(' | '.join(status))
