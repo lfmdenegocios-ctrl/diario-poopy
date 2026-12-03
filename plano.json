@@ -1,3 +1,13 @@
-{"excluir_escalacao":["Justin Tucker"],
- "nota_escalacao":"Tucker fora da conta: a sugestão do grupo é cortá-lo antes de qui 03/12 22h15 (regra QB/K 7.3.1).",
- "avisos":[{"tipo":"prazo","texto":"Cortar Justin Tucker (K) antes de qui 03/12 22h15: com Szmyt e Tucker titulares saudáveis, a regra 7.3.1 é violada. Custo: só o $1M deste ano, sem multa em 2027.","certeza":"certo"}]}
+{
+ "excluir_escalacao": [
+  "Andre Szmyt"
+ ],
+ "nota_escalacao": "Szmyt fora da conta: o grupo escolheu manter o Tucker (regra QB/K 7.3.1).",
+ "avisos": [
+  {
+   "tipo": "prazo",
+   "texto": "Cortar Andre Szmyt (K) já: o grupo decidiu manter o Tucker e a regra 7.3.1 só permite 1 K titular saudável. Custo: $1M deste ano, sem multa em 2027.",
+   "certeza": "certo"
+  }
+ ]
+}

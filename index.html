@@ -474,7 +474,7 @@ function spark(a){a=a||[];const mx=Math.max(1,...a.map(v=>v||0));return '<span c
 let gsel=null;
 function mercado(){
  const M=D.mercado;if(!M)return;
- $('avisos').innerHTML=(M.plano||[]).map(a=>`<div class="alert"><b>${a.tipo==='prazo'?'PRAZO':'AVISO'}</b><span>${esc(a.texto)}<span class="cert ${a.certeza==='certo'?'c':'p'}">${a.certeza==='certo'?'certeza':'palpite'}</span></span></div>`).join('')+`<div class="alert" style="background:rgba(127,182,255,.06);border-color:rgba(127,182,255,.35)"><b style="color:var(--neon)">ELENCO</b><span>${M.elenco_ocupado}/${M.elenco_max} vagas ocupadas (sem IR e taxi). Cap disponível: $${fmt(D.cap?.disponivel)}M — cada FAAB de lance sai daqui.</span></div>`;
+ $('avisos').innerHTML=(M.plano||[]).map(a=>`<div class="alert"><b${a.tipo==='regra'?' style="color:var(--bad)"':''}>${a.tipo==='prazo'?'PRAZO':a.tipo==='regra'?'REGRA':'AVISO'}</b><span>${esc(a.texto)}<span class="cert ${a.certeza==='certo'?'c':'p'}">${a.certeza==='certo'?'certeza':'palpite'}</span></span></div>`).join('')+`<div class="alert" style="background:rgba(127,182,255,.06);border-color:rgba(127,182,255,.35)"><b style="color:var(--neon)">ELENCO</b><span>${M.elenco_ocupado}/${M.elenco_max} vagas ocupadas (sem IR e taxi). Cap disponível: $${fmt(D.cap?.disponivel)}M — cada FAAB de lance sai daqui.</span></div>`;
  const E=M.escalacao;
  $('sugResumo').innerHTML=`Projeção da sugerida <b class="mono">${fmt(E.proj)}</b> contra <b class="mono">${fmt(E.proj_atual)}</b> da escalação salva no Sleeper.`;
  const ent=E.entra||[],sai=E.sai||[];

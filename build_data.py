@@ -281,10 +281,17 @@ for w in range(max(1, W - 2), W + 1):
                              'melhora': bool(p.get('position') not in ('QB', 'K') and (pj or 0) >= 3 and g in nosso_pior and base > (nosso_pior[g][1] or 0) + 1 and not (p.get('injury_status') and BAD.search(p['injury_status'])))}
 cortados = sorted(cortados.values(), key=lambda x: -(x['ppg'] or 0))[:30]
 for x in cortados: x.pop('ts')
+
+# regra 7.3.1: só 1 QB e 1 K titulares saudáveis no roster principal
+regra_qbk = []
+for posq in ('QB', 'K'):
+    tit = [x for x in ativos if x['pos'] == posq and x.get('team') and (posq == 'K' or str(x.get('dc') or '').endswith(posq + '1')) and not (x.get('st') and BAD.search(x['st']))]
+    if len(tit) > 1:
+        regra_qbk.append({'tipo': 'regra', 'certeza': 'certo', 'texto': f"REGRA 7.3.1 — temos {len(tit)} {posq}s titulares saudáveis no elenco ({', '.join(x['n'] + ' ' + (x.get('team') or '') for x in tit)}). Só pode 1: cortar um já, senão é multa e infração."})
 mercado = {'escalacao': {'formacao': best[1] if best else None, 'proj': sug_proj, 'proj_atual': atual_proj, 'ataque': of, 'defesa': sug_def,
                          'entra': [{'n': x['n'], 'slot': x['slot'], 'proj': x['proj'], 'valor': x['valor'], 'ult3': x['ult3'], 'snap': x['snap']} for x in entra], 'sai': sai,
                          'nota': plano.get('nota_escalacao')},
-           'alvos': alvos, 'cortes': cortes[:6], 'cortados_liga': cortados, 'plano': plano.get('avisos', []),
+           'alvos': alvos, 'cortes': cortes[:6], 'cortados_liga': cortados, 'plano': regra_qbk + plano.get('avisos', []),
            'elenco_ocupado': len(ativos), 'elenco_max': 34}
 
 now = datetime.datetime.now(BRT)
