@@ -1,4 +1,4 @@
-name: Diario - dados e publicacao
+name: Diario - dados e publicacao (auto)
 on:
   schedule:
     - cron: '17 10-23 * * *'   # 7h17-20h17 Brasilia
