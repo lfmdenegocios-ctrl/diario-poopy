@@ -44,8 +44,8 @@ def fetch(url):
 
 # ---- tradução para português (Google Translate gratuito; se falhar, fica em inglês) ----
 TIMES = ['Cardinals','Falcons','Ravens','Bills','Panthers','Bears','Bengals','Browns','Cowboys','Broncos','Lions','Packers','Texans','Colts','Jaguars','Chiefs','Raiders','Chargers','Rams','Dolphins','Vikings','Patriots','Saints','Giants','Jets','Eagles','Steelers','49ers','Niners','Seahawks','Buccaneers','Bucs','Titans','Commanders']
-TERMOS = ['tight end','wide receiver','running back','quarterback','linebacker','cornerback','safety','edge rusher','defensive end','defensive tackle','kicker','practice squad','injured reserve','Thursday Night Football','Sunday Night Football','Monday Night Football','TNF','SNF','MNF','Pro Bowl','All-Pro','snap','snaps','IR','PUP']
-CORRIGE = [(r'\bfinal apertado\b', 'tight end'), (r'\bextremidade apertada\b', 'tight end'), (r'\bcostas correndo\b', 'running back'), (r'\bzagueiro\b', 'quarterback'), (r'\bchutador\b', 'kicker')]
+TERMOS = ['tight ends','wide receivers','running backs','quarterbacks','linebackers','cornerbacks','safeties','edge rushers','defensive ends','defensive tackles','kickers','tight end','wide receiver','running back','quarterback','linebacker','cornerback','safety','edge rusher','defensive end','defensive tackle','kicker','practice squad','injured reserve','Thursday Night Football','Sunday Night Football','Monday Night Football','TNF','SNF','MNF','Pro Bowl','All-Pro','snap','snaps','IR','PUP']
+CORRIGE = [(r'\bfinal apertado\b', 'tight end'), (r'\bextremidade apertada\b', 'tight end'), (r'\bcostas correndo\b', 'running back'), (r'\bzagueiros\b', 'quarterbacks'), (r'\bzagueiro\b', 'quarterback'), (r'\bchutador\b', 'kicker')]
 def traduz(txt, nomes=()):
     if not txt: return txt
     prot = {}
