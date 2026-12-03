@@ -408,24 +408,22 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <div class="card" style="padding:0;overflow:auto;margin-top:10px"><table class="stack"><thead><tr><th>Jogador</th><th class="n">Média</th><th class="n">Últ. 3</th><th class="n">Snaps</th><th class="n">Proj.</th><th>Depth</th><th>Cortado por</th><th>Alerta</th></tr></thead><tbody id="cortados"></tbody></table></div>
 </section>
 <section id="v-recorte" hidden>
-<div class="sh"><h2>Recorte de rodadas</h2><p>Quem está rendendo <b>agora</b>, e não só na média da temporada.</p></div>
+<div class="sh"><h2>Recorte de rodadas</h2><p>Pontos de cada jogador num intervalo de semanas, na pontuação da nossa liga. Semanas já jogadas = pontos reais; semanas futuras = projeção do Sleeper (bom para streaming de K, QB e defesa). Posição do nosso elenco pelo FBB; dos demais, pelo depth chart do Sleeper.</p></div>
 <div class="card rc-ctl">
- <div class="rc-step"><span>1</span>Período</div>
- <div class="chips big" id="rcPre"><button data-p="u3">Últimas 3</button><button data-p="u4">Últimas 4</button><button data-p="temp">Temporada</button><button data-p="p4">Próximas 4</button></div>
  <div class="rc-top"><b id="rcLbl">—</b><span id="rcTipo" class="ctype"></span></div>
- <details class="rc-adj"><summary>Ajustar semanas na mão</summary>
  <div class="rc-sl"><div class="rc-tr"><div id="rcFill"></div><div id="rcNow"></div></div><input type="range" id="rcA" min="1" max="17" value="1" aria-label="Semana inicial"><input type="range" id="rcB" min="1" max="17" value="12" aria-label="Semana final"></div>
- <div class="rc-wk" id="rcWk"></div></details>
- <div class="rc-step"><span>2</span>Posição</div>
- <div class="chips" id="rcPos"><button data-g="">Todas</button><button data-g="QB">QB</button><button data-g="RB">RB</button><button data-g="WR">WR</button><button data-g="TE">TE</button><button data-g="K">K</button><button data-g="DL">DL</button><button data-g="LB">LB</button><button data-g="DB">DB</button></div>
- <div class="rc-step"><span>3</span>Quem mostrar</div>
- <div class="chips" id="rcQuem"><button data-q="todos">Todos</button><button data-q="liv">Só livres (waiver)</button><button data-q="nos">Só o nosso time</button></div>
- <input id="rcQ" type="search" placeholder="…ou busque um nome (ex.: Tre Tucker)" autocomplete="off" style="margin-top:12px;width:100%">
- <div hidden><input type="checkbox" id="rcNos"><input type="checkbox" id="rcLiv"><div id="rcOrd"><button data-o="tot"></button></div></div>
+ <div class="rc-wk" id="rcWk"></div>
+ <div class="chips" id="rcPre"><button data-p="temp">Temporada</button><button data-p="u4">Últimas 4</button><button data-p="u3">Últimas 3</button><button data-p="p4">Próximas 4 (proj.)</button><button data-p="rf">Até o fim (proj.)</button></div>
 </div>
 <div id="rcCmp"></div>
-<p class="ctype rc-leg"><b>Pontos</b> = soma no período · <b>Por jogo</b> = média · <b>Uso</b> = alvos, carregadas ou tackles por jogo · <b>Tendência</b> = posição no período comparada com a temporada (▲ subiu, ▼ caiu) · barras tracejadas = projeção</p>
-<div class="card" style="padding:0;overflow:auto"><table class="stack rc-tb"><thead><tr><th>#</th><th>Jogador</th><th class="n">Pontos</th><th class="n">Por jogo</th><th class="n">Snaps</th><th class="n">Uso</th><th class="n">Tendência</th><th>Semanas</th><th></th></tr></thead><tbody id="rcBody"><tr><td colspan="9">Carregando…</td></tr></tbody></table></div>
+<div class="rc-bar">
+ <div class="chips" id="rcPos"><button data-g="">Todos</button><button data-g="QB">QB</button><button data-g="RB">RB</button><button data-g="WR">WR</button><button data-g="TE">TE</button><button data-g="K">K</button><button data-g="DL">DL</button><button data-g="LB">LB</button><button data-g="DB">DB</button></div>
+ <input id="rcQ" type="search" placeholder="Buscar jogador ou time (ex.: Tre Tucker, LV)" autocomplete="off">
+ <div class="chips" id="rcOrd"><button data-o="tot">Total</button><button data-o="med">Média</button></div>
+ <label class="ctype rc-chk"><input type="checkbox" id="rcNos"> só nosso elenco</label>
+ <label class="ctype rc-chk"><input type="checkbox" id="rcLiv"> só livres (waiver)</label>
+</div>
+<div class="card" style="padding:0;overflow:auto"><table class="stack rc-tb"><thead><tr><th>#</th><th>Jogador</th><th class="n">Total</th><th class="n">Média</th><th class="n">Jogos</th><th class="n">Snaps</th><th class="n">Uso/jogo</th><th class="n">Rank temp.</th><th>Semana a semana</th><th></th></tr></thead><tbody id="rcBody"><tr><td colspan="10">Carregando…</td></tr></tbody></table></div>
 <div style="text-align:center;margin:12px 0"><button class="rc-more" id="rcMore">Mostrar mais</button></div>
 </section>
 <section id="v-analise" hidden>
@@ -614,7 +612,7 @@ function rcInit(){const A=$('rcA'),B=$('rcB');A.value=rcA;B.value=rcB;
  for(const b of document.querySelectorAll('#rcPos button'))b.onclick=()=>{rcG=b.dataset.g;rcN=100;rcDraw()};
  for(const b of document.querySelectorAll('#rcOrd button'))b.onclick=()=>{rcO=b.dataset.o;rcDraw()};
  for(const b of document.querySelectorAll('#rcPre button'))b.onclick=()=>{const u=RC.ultima,p=b.dataset.p;[rcA,rcB]=p==='temp'?[1,u]:p==='u4'?[Math.max(1,u-3),u]:p==='u3'?[Math.max(1,u-2),u]:p==='p4'?[u+1,Math.min(17,u+4)]:[u+1,17];A.value=rcA;B.value=rcB;rcN=100;rcDraw()};
- for(const b of document.querySelectorAll('#rcQuem button'))b.onclick=()=>{$('rcLiv').checked=b.dataset.q==='liv';$('rcNos').checked=b.dataset.q==='nos';rcN=100;rcDraw()};$('rcQ').oninput=()=>{rcN=100;rcDraw()};$('rcNos').onchange=()=>rcDraw();$('rcLiv').onchange=()=>{rcN=100;rcDraw()};$('rcMore').onclick=()=>{rcN+=100;rcDraw()};
+ $('rcQ').oninput=()=>{rcN=100;rcDraw()};$('rcNos').onchange=()=>rcDraw();$('rcLiv').onchange=()=>{rcN=100;rcDraw()};$('rcMore').onclick=()=>{rcN+=100;rcDraw()};
  $('rcBody').onclick=e=>{const b=e.target.closest('.rc-add');if(!b)return;const id=b.dataset.id;const i=rcSel.indexOf(id);if(i>=0)rcSel.splice(i,1);else{if(rcSel.length>=4)rcSel.shift();rcSel.push(id)}rcDraw()};
  $('rcCmp').onclick=e=>{const b=e.target.closest('.x');if(!b)return;rcSel=rcSel.filter(x=>x!==b.dataset.id);rcDraw()}}
 function rcSpark(j){let h='';const vs=[];for(let w=rcA;w<=rcB;w++)vs.push(rcVal(j,w));const mx=Math.max(4,...vs.map(v=>v||0));
@@ -624,7 +622,7 @@ function rcDraw(){if(!RC)return;const fut=rcB>RC.ultima,pas=rcA<=RC.ultima;
  $('rcTipo').textContent=fut&&pas?`pontos reais até a sem. ${RC.ultima} + projeção depois`:fut?'só projeção (semanas futuras)':'pontos reais';
  $('rcFill').style.left=((rcA-1)/16*100)+'%';$('rcFill').style.width=((rcB-rcA)/16*100)+'%';
  for(const b of document.querySelectorAll('#rcPos button'))b.setAttribute('aria-pressed',b.dataset.g===rcG);
- for(const b of document.querySelectorAll('#rcOrd button'))b.setAttribute('aria-pressed',b.dataset.o===rcO);for(const b of document.querySelectorAll('#rcQuem button'))b.setAttribute('aria-pressed',b.dataset.q===($('rcLiv').checked?'liv':$('rcNos').checked?'nos':'todos'));{const u=RC.ultima,P={u3:[Math.max(1,u-2),u],u4:[Math.max(1,u-3),u],temp:[1,u],p4:[u+1,Math.min(17,u+4)]};for(const b of document.querySelectorAll('#rcPre button')){const p=P[b.dataset.p];b.setAttribute('aria-pressed',!!p&&p[0]===rcA&&p[1]===rcB)}}
+ for(const b of document.querySelectorAll('#rcOrd button'))b.setAttribute('aria-pressed',b.dataset.o===rcO);
  const q=$('rcQ').value.trim().toLowerCase(),nos=$('rcNos').checked,meus=new Set((D?.elenco||[]).map(x=>x.id));
  // rank do recorte por grupo
  const all=Object.entries(RC.jogadores).map(([id,j])=>({id,j,...rcStats(j)}));
@@ -633,13 +631,12 @@ function rcDraw(){if(!RC)return;const fut=rcB>RC.ultima,pas=rcA<=RC.ultima;
  let L=all.filter(x=>(!rcG||x.j.g===rcG)&&(!nos||meus.has(x.id))&&(!$('rcLiv').checked||!x.j.dono)&&(!q||x.j.n.toLowerCase().includes(q)||String(x.j.team||'').toLowerCase()===q));
  L.sort(rcO==='med'?(a,b)=>(b.g>=Math.min(2,rcB-rcA+1)?b.m:-1)-(a.g>=Math.min(2,rcB-rcA+1)?a.m:-1):(a,b)=>b.t-a.t);
  L=L.filter(x=>x.t>0||q||nos);
- $('rcBody').innerHTML=L.slice(0,rcN).map((x,i)=>{const sr=RCSR[x.id],dv=sr&&!(rcA===1&&rcB===RC.ultima)?sr-x.r:0;const td=!sr||rcA>RC.ultima?'—':(rcA===1&&rcB===RC.ultima)?`${sr}º ${x.j.g}`:`<span class="tend ${dv>=5?'up':dv<=-5?'dn':''}">${x.r}º ${dv>=5?'▲':dv<=-5?'▼':'='}</span><br><span class="ctype">temp.: ${sr}º</span>`;
- return `<tr class="${meus.has(x.id)?'me':''}"><td class="n">${i+1}</td><td><b>${esc(x.j.n)}</b> <span class="ctype">${esc(x.j.pos)} · ${esc(x.j.team||'FA')}${x.j.st?' · '+esc(x.j.st):''}</span><br><span class="ctype">${x.j.dono?esc(x.j.dono):'<b style="color:var(--ok)">LIVRE</b>'}</span> · <a class="ctype" href="#analise" data-an="${x.id}" style="color:var(--neon)">por que pontuou? ›</a></td><td class="n"><b>${fmt(x.t,1)}</b></td><td class="n">${x.m!=null?fmt(x.m,1):'—'} <span class="ctype">(${x.g}j)</span></td><td class="n">${x.sn!=null?x.sn+'%':'—'}</td><td class="n ctype">${x.uso}</td><td class="n">${td}</td><td>${rcSpark(x.j)}</td><td><button class="rc-add" data-id="${x.id}" aria-pressed="${rcSel.includes(x.id)}" title="Comparar">${rcSel.includes(x.id)?'✓':'+'}</button></td></tr>`}).join('')||'<tr><td colspan="9">Ninguém com esse filtro.</td></tr>';
+ $('rcBody').innerHTML=L.slice(0,rcN).map((x,i)=>`<tr class="${meus.has(x.id)?'me':''}"><td class="n">${i+1}</td><td><b>${esc(x.j.n)}</b> <span class="ctype">${esc(x.j.pos)}${x.j.fbb?' (FBB)':''} · ${esc(x.j.team||'FA')}${x.j.st?' · '+esc(x.j.st):''}</span><br><span class="ctype">${x.r}º ${x.j.g} no recorte · ${x.j.dono?esc(x.j.dono):'<b style="color:var(--ok)">LIVRE</b>'}</span> <a class="ctype" href="#analise" data-an="${x.id}" style="color:var(--neon)">análise ›</a></td><td class="n"><b>${fmt(x.t,1)}</b></td><td class="n">${x.m!=null?fmt(x.m,1):'—'}</td><td class="n">${x.g}</td><td class="n">${x.sn!=null?x.sn+'%':'—'}</td><td class="n ctype">${x.uso}</td><td class="n">${RCSR[x.id]?RCSR[x.id]+'º '+x.j.g:'—'}</td><td>${rcSpark(x.j)}</td><td><button class="rc-add" data-id="${x.id}" aria-pressed="${rcSel.includes(x.id)}" title="Comparar">${rcSel.includes(x.id)?'✓':'+'}</button></td></tr>`).join('')||'<tr><td colspan="9">Ninguém com esse filtro.</td></tr>';
  $('rcMore').style.display=L.length>rcN?'':'none';
  try{localStorage.setItem('pf-rc',JSON.stringify({sel:rcSel}))}catch(e){}
  rcCmp(all)}
 function rcCmp(all){const S=rcSel.map(id=>all.find(x=>x.id===id)).filter(Boolean);
- if(!S.length){$('rcCmp').innerHTML='<p class="note">Quer comparar? Toque no <b>+</b> ao lado de até 4 jogadores.</p>';return}
+ if(!S.length){$('rcCmp').innerHTML='<p class="note">Toque no <b>+</b> de até 4 jogadores para comparar lado a lado no mesmo recorte.</p>';return}
  const best=k=>Math.max(...S.map(x=>x[k]??-1));
  const cards=S.map((x,i)=>`<div class="cmp-c" style="--c:${RCOR[i]}"><button class="x" data-id="${x.id}" aria-label="Remover">×</button><h4>${esc(x.j.n)}</h4><span class="ctype">${esc(x.j.pos)} · ${esc(x.j.team||'FA')}</span><dl>
  <dt>Total</dt><dd class="${x.t===best('t')&&S.length>1?'cmp-best':''}">${fmt(x.t,1)}</dd>
