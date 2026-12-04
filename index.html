@@ -323,6 +323,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 .pl-t>div{display:flex;flex-direction:column}.pl-t b{font:900 clamp(30px,6vw,46px)/1 var(--m)}
 .pl-x{font:800 22px var(--m);color:var(--ink3)}
 .pl-s{margin-top:8px}
+.tk small b{display:inline;font:800 1.15em var(--m)}.tk small b.up{color:var(--ok)!important}.tk small b.dn{color:var(--bad)!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -498,7 +499,7 @@ function lastN(s){const w=String(s).split(' ');return w.length>1&&/^(Jr\.?|Sr\.?
 function kick(p){const m=/(\d{2})\/(\d{2}) (\d{1,2})h(\d{2})/.exec(p.jogo||'');if(!m)return null;const y=+(String(D.atualizado||'').slice(6,10))||new Date().getFullYear();return new Date(Date.UTC(y,+m[2]-1,+m[1],+m[3]+3,+m[4]))}
 function fase(p){if(p.jogo==='bye')return 'bye';const k=kick(p);if(!k)return (p.pts?'final':'pre');const t=Date.now()-k;return t<0?'pre':t<4*3600e3?'vivo':'final'}
 function ptsCls(p){const d=(p.pts||0)-(p.proj||0);return d>=0.05?'up':d<=-0.05?'dn':''}
-function vLive(p){const f=fase(p);if(f==='pre'||f==='bye')return `<span class="pg">${fmt(p.proj)}</span>`;return `<span class="${ptsCls(p)}">${fmt(p.pts||0,1)}</span> <span class="pg">${fmt(p.proj)}</span>`}
+function vLive(p){const f=fase(p);if(f==='pre'||f==='bye')return `<span class="pg">${fmt(p.proj)}</span>`;return `<span class="pg">${fmt(p.proj)}</span><br><b class="${ptsCls(p)}" style="font-size:1.15em">${fmt(p.pts||0,1)}</b>`}
 function fTk(p,k,val,fx){return `<div class="tk ${stCls(p)}${fx?' fx':''}" title="${esc(p.n)} · ${esc(p.pos)}${fx?' · FLEX':''}"><i>${esc(k)}</i>${fx?'<span class="fxb">FLEX</span>':''}<b>${esc(lastN(p.n))}</b><small>${val(p)}</small></div>`}
 function defMap(g,nome,val,leg){const ord=['DT','DE','LB','CB','S'];const tot=ord.reduce((a,k)=>a+(g[k]||[]).length,0);
  const row=(k,lst)=>`<div class="frow lab"><span class="rl">${k} ×${lst.length}</span>${lst.map(p=>fTk(p,k,val)).join('')}</div>`;
@@ -811,8 +812,8 @@ function escalacao(){
  let n=0;const last=s=>{const w=String(s).split(' ');return w.length>1&&/^(Jr\.?|Sr\.?|II|III|IV)$/.test(w[w.length-1])?w[w.length-2]:w[w.length-1]};
  const tk=(p,k)=>`<div class="tk ${stCls(p)}" style="animation-delay:${(n++)*70}ms" title="${esc(p.n)} · ${esc(p.pos)}"><i>${esc(k)}</i><b>${esc(last(p.n))}</b><small>${p.pts?fmt(p.pts,1):fmt(p.proj)}</small></div>`;
  const vAt=vLive;
- $('field').innerHTML=defMap(g,f&&f.nome,vAt,'pontos / projeção');
- $('offField').innerHTML=offMap(of,vAt,'pontos / projeção');
+ $('field').innerHTML=defMap(g,f&&f.nome,vAt,'cinza = projeção · embaixo = pontos');
+ $('offField').innerHTML=offMap(of,vAt,'cinza = projeção · embaixo = pontos');
  $('seal').innerHTML=f?`<span class="seal ok">✓ Formação ${esc(f.nome)} válida</span>`:`<span class="seal bad">✕ Formação inválida</span> <span class="note">Nenhuma das formações 4-3, 4-4, 3-4 e 3-3-5 fecha com estes jogadores.</span>`;
  const pcard=(p,lab)=>`<div class="card pc glow ${stCls(p)} rv"><div class="top"><span class="slot">${lab}</span><span class="stp ${stCls(p)}">${esc(stTxt(p))}</span></div>
  <div class="pn">${esc(p.n)}</div><div class="gm">${esc(p.team||'')}${p.opp?' x '+esc(p.opp):''}${p.jogo&&p.jogo!=='bye'?' · '+esc(p.jogo):''}</div>
