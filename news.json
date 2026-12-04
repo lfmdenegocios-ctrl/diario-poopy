@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-04-emmett-johnson",
+"tag": "liga",
+"titulo": "Relatório de novato do Fantasy Football de 2026: Emmett Johnson tira vantagem, Josh Cameron entra na cena da fantasia",
+"texto": "Aditya Fuldeore analisa as principais tendências e perspectivas de fantasia dos novatos da NFL em 2026 a cada trimestre da temporada. Impacto: Emmett Johnson é titular do Wild Roosters, nosso adversário da semana.",
+"quando": "04/12/2026 10:06",
+"ts": "2026-12-04T10:06-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/fantasy/articles/2026-fantasy-football-rookie-report-130638511.html",
+"auto": true,
+"jogador": "Emmett Johnson",
+"titulo_en": "2026 Fantasy Football Rookie Report: Emmett Johnson takes advantage, Josh Cameron enters the fantasy scene",
+"pt": true
+},
+{
+"id": "2026-12-04-jalen-coker",
+"tag": "liga",
+"titulo": "Mala postal dos fãs Carolina Panthers 2026: Todd Wash, Jalen Coker, perguntas sobre lesões e muito mais!",
+"texto": "Respondendo a todas as suas perguntas na mala postal desta semana! Impacto: Jalen Coker é titular do Wild Roosters, nosso adversário da semana.",
+"quando": "04/12/2026 10:00",
+"ts": "2026-12-04T10:00-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/carolina-panthers-2026-fan-mailbag-130000843.html",
+"auto": true,
+"jogador": "Jalen Coker",
+"titulo_en": "Carolina Panthers 2026 fan mailbag: Todd Wash, Jalen Coker, injury questions and more!",
+"pt": true
+},
+{
 "id": "2026-12-04-kyle-mccord",
 "tag": "liga",
 "titulo": "Resumo de notícias do Miami Dolphins: mudanças na escalação, crescimento do Kyle McCord e Jon-Eric Sullivan fala sobre o rascunho",
