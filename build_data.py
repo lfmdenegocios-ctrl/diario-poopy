@@ -294,11 +294,20 @@ mercado = {'escalacao': {'formacao': best[1] if best else None, 'proj': sug_proj
            'alvos': alvos, 'cortes': cortes[:6], 'cortados_liga': cortados, 'plano': regra_qbk + plano.get('avisos', []),
            'elenco_ocupado': len(ativos), 'elenco_max': 34}
 
+def pos_sleeper(x):
+    p = P.get(x['id'], {}); dc = (p.get('depth_chart_position') or '').upper(); pos = p.get('position')
+    if pos == 'DL': return 'DT' if dc in ('DT', 'NT', 'LDT', 'RDT') else 'DE'
+    if pos == 'DB': return 'S' if dc in ('FS', 'SS', 'S') else 'CB'
+    return pos
+advlin = []
+if op:
+    for x in lineup(op):
+        advlin.append({k: x[k] for k in ('id', 'n', 'team', 'st', 'proj', 'opp', 'jogo', 'pts', 'slot')} | {'pos': pos_sleeper(x), 'fbb': False})
 now = datetime.datetime.now(BRT)
 data = {'atualizado': now.strftime('%d/%m/%Y %H:%M'), 'atualizado_iso': now.isoformat(timespec='minutes'), 'semana': W,
         'nos': {'nome': 'Poopy Fictioneers', 'pts': me['points'] if me else 0, 'proj': round(sum(x['proj'] for x in lin), 1), 'esperado': eme, 'lineup': lin},
         'adv': {'nome': rown.get(op['roster_id']) if op else '—', 'rid': op['roster_id'] if op else None, 'pts': op['points'] if op else 0,
-                'proj': round(sum(proj.get(i, (0,))[0] for i in op['starters']), 1) if op else 0, 'esperado': eop},
+                'proj': round(sum(proj.get(i, (0,))[0] for i in op['starters']), 1) if op else 0, 'esperado': eop, 'lineup': advlin},
         'chance': wp, 'chance_nota': 'Estimativa: projeção do Sleeper (ou pontos já feitos) com desvio de 40 pontos no placar.',
         'divpos': divpos, 'jogos': kick, 'elenco': ros, 'cap': cap, 'contagem': cont, 'fbb_atualizado': fbup,
         'classificacao': st, 'vagas': L['settings'].get('playoff_teams', 8), 'inicio_playoffs': L['settings'].get('playoff_week_start', 15),

@@ -324,6 +324,10 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 .pl-x{font:800 22px var(--m);color:var(--ink3)}
 .pl-s{margin-top:8px}
 .tk small b{display:inline;font:800 1.15em var(--m)}.tk small b.up{color:var(--ok)!important}.tk small b.dn{color:var(--bad)!important}
+
+.dl-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:800 18px var(--h);margin:0 0 8px;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.dl-h.nos{border-color:rgba(217,164,65,.5)}.dl-h b{font:800 15px var(--m)}
+.duelo .adv .field{opacity:.92}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -372,11 +376,12 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <section id="v-escalacao" hidden>
 <div class="sh"><h2 id="escT">Escalação</h2><p>Escalação salva no Sleeper. Posições defensivas pelo Fantasy Black Belt, fonte oficial da liga: “DE/LB” e “CB/S” valem para as duas.</p></div>
 <div class="card placar rv" id="placar"></div>
-<div class="grid g2">
-<div class="rv"><div class="field" id="offField"></div><div class="field" id="field" style="margin-top:14px"></div><div style="margin-top:12px" id="seal"></div></div>
-<div class="grid g2" id="ofe" style="align-content:start"></div>
-<div class="sh" style="grid-column:1/-1;margin-top:18px"><h2>Defesa</h2></div><div class="grid g4" id="dfe" style="grid-column:1/-1"></div>
+<div class="grid g2 duelo">
+<div class="rv"><div class="dl-h nos">Poopy Fictioneers <b id="dlNos"></b></div><div class="field" id="offField"></div><div class="field" id="field" style="margin-top:14px"></div><div style="margin-top:12px" id="seal"></div></div>
+<div class="rv adv"><div class="dl-h"><span id="dlAdvN">Adversário</span> <b id="dlAdv"></b></div><div class="field" id="advOff"></div><div class="field" id="advDef" style="margin-top:14px"></div><p class="ctype" style="margin-top:8px">Posições do adversário pelo Sleeper (podem diferir do FBB).</p></div>
 </div>
+<div class="sh" style="margin-top:22px"><h2>Ataque</h2></div><div class="grid g4" id="ofe"></div>
+<div class="sh" style="margin-top:18px"><h2>Defesa</h2></div><div class="grid g4" id="dfe"></div>
 </section>
 
 <section id="v-elenco" hidden>
@@ -782,6 +787,15 @@ function placar(){const N=D.nos||{},A=D.adv||{},L=N.lineup||[];const jog=L.filte
  const fe=L.filter(p=>fase(p)!=='pre'),pf=fe.reduce((s,p)=>s+(p.proj||0),0),rf=fe.reduce((s,p)=>s+(p.pts||0),0);
  $('placar').innerHTML=`<div class="pl-t"><div><span class="ctype">NÓS</span><b class="${(N.pts||0)>=(A.pts||0)?'up':'dn'}">${fmt(N.pts||0,2)}</b><span class="pg">proj. ${fmt(N.proj)}</span></div><span class="pl-x">×</span><div style="text-align:right"><span class="ctype">${esc(A.nome||'Adversário')}</span><b>${fmt(A.pts||0,2)}</b><span class="pg">proj. ${fmt(A.proj)}</span></div></div>
  <div class="ctype pl-s">Semana ${D.semana||''} · ${jog} de ${L.length} nossos já jogaram${viv?` (${viv} ao vivo)`:''}${fe.length?` · quem jogou fez <b class="${rf>=pf?'up':'dn'}">${fmt(rf,1)}</b> contra ${fmt(pf,1)} projetados`:''}${D.chance!=null?` · chance de vitória ${D.chance}%`:''}</div>`}
+
+function advMaps(){const A=D.adv||{},L=A.lineup||[];if(!L.length){$('advOff').innerHTML='';$('advDef').innerHTML='';return}
+ $('dlAdvN').textContent=A.nome||'Adversário';
+ const s=l=>{const pt=l.reduce((a,p)=>a+(p.pts||0),0),pj=l.reduce((a,p)=>a+(p.proj||0),0);return `${fmt(pt,1)} <span class="pg">/ ${fmt(pj,1)} proj.</span>`};
+ $('dlAdv').innerHTML=s(L);$('dlNos').innerHTML=s(D.nos.lineup||[]);
+ const IDPS=['DL','LB','DB','IDP_FLEX'],of=L.filter(p=>!IDPS.includes(p.slot)),df=L.filter(p=>IDPS.includes(p.slot));
+ const g={DT:[],DE:[],LB:[],CB:[],S:[]};for(const p of df){let k=p.slot==='DL'?(['DT','DE'].includes(p.pos)?p.pos:'DE'):p.slot==='LB'?'LB':p.slot==='DB'?(['CB','S'].includes(p.pos)?p.pos:'CB'):(g[p.pos]?p.pos:'LB');g[k].push(p)}
+ const nome=`${g.DT.length+g.DE.length}-${g.LB.length}-${g.CB.length+g.S.length}`;
+ $('advOff').innerHTML=offMap(of,vLive,'cinza = projeção · embaixo = pontos');$('advDef').innerHTML=defMap(g,nome,vLive,'cinza = projeção · embaixo = pontos')}
 function rec(rid){const t=D.classificacao.find(x=>x.rid===rid);return t?`${t.v}-${t.d}${t.e?'-'+t.e:''}`:'—'}
 function capa(){
  const live=(D.nos.pts||0)+(D.adv.pts||0)>0;
@@ -898,7 +912,7 @@ for(const b of document.querySelectorAll('#v-noticias .filters button'))b.addEve
 try{const s=localStorage.getItem('pf-filt');if(s&&(s==='todas'||TAGS[s])){filt=s;for(const x of document.querySelectorAll('#v-noticias .filters button'))x.setAttribute('aria-pressed',String(x.dataset.f===s))}}catch(e){}
 addEventListener('hashchange',views);
 const pd=fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;$('upd').textContent='Atualizado às '+String(d.atualizado).slice(11);
- for(const f of [capa,escalacao,mercado,elenco,classif,calendario,alertas,campanha,placar]){try{f()}catch(e){console.error(e)}}}).catch(e=>{$('upd').textContent='sem dados agora';console.error(e)});
+ for(const f of [capa,escalacao,mercado,elenco,classif,calendario,alertas,campanha,placar,advMaps]){try{f()}catch(e){console.error(e)}}}).catch(e=>{$('upd').textContent='sem dados agora';console.error(e)});
 const pn=fetch('news.json',{cache:'no-store'}).then(r=>r.json()).then(n=>{news=Array.isArray(n)?n.slice().sort((a,b)=>String(b.ts||'').localeCompare(String(a.ts||''))):[];feed()}).catch(()=>{$('feed').innerHTML='<p class="empty">Não consegui carregar as notícias agora.</p>'});
 Promise.allSettled([pd,pn]).then(views);
 }
