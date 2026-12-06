@@ -158,5 +158,15 @@
   "dados_ok": true,
   "alerta": false,
   "erro": null
+ },
+ {
+  "inicio": "2026-12-06T14:25-03:00",
+  "fim": "2026-12-06T14:27-03:00",
+  "minutos": 2,
+  "buscas_web": 6,
+  "noticias_novas": 2,
+  "dados_ok": true,
+  "alerta": false,
+  "erro": null
  }
 ]

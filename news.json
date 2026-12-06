@@ -1,5 +1,25 @@
 [
 {
+"id": "2026-12-06-bengals-higgins-inativo",
+"tag": "liga",
+"titulo": "Bengals: Tee Higgins inativo contra os Browns",
+"texto": "Tee Higgins está na lista de inativos dos Bengals (sem motivo informado); Jordan Battle não aparece na lista e joga. Impacto: Ja'Marr Chase e Dohnte Meyers, titulares do Wild Roosters (nosso adversário), devem receber mais alvos — sobe um pouco a projeção deles. Battle segue escalado por nós.",
+"quando": "06/12/2026 13:41",
+"ts": "2026-12-06T13:41-03:00",
+"fonte": "WLWT (lista oficial de inativos)",
+"url": "https://www.wlwt.com/article/cincinnati-bengals-cleveland-browns-week-13-inactives/74615523"
+},
+{
+"id": "2026-12-06-lac-tb-inativos",
+"tag": "nosso",
+"titulo": "Chargers x Bucs: Hampton, Cam Hart e Keionte Scott ativos; Herbert joga",
+"texto": "Inativos oficiais: pelos Chargers saem Kimani Vidal, Jaleel McLaughlin, Daiyan Henley e Bud Dupree; pelos Bucs, Antoine Winfield Jr. Justin Herbert está ativo. Impacto: nossos Omarion Hampton, Cam Hart e Keionte Scott jogam; sem Vidal e McLaughlin, Hampton deve concentrar o backfield, e sem Winfield o Scott pode ganhar mais snaps na secundária (palpite).",
+"quando": "06/12/2026 13:32",
+"ts": "2026-12-06T13:32-03:00",
+"fonte": "Chargers.com (oficial)",
+"url": "https://www.chargers.com/news/buccaneers-justin-herbert-inactives-week-13-2026"
+},
+{
 "id": "2026-12-06-caleb-williams",
 "tag": "liga",
 "titulo": "Atualizações ao vivo de Jaguars x Bears, inativos, onde assistir: Trevor Lawrence, ex-nº 1, se encontram na semana 13",
@@ -504,35 +524,5 @@
 "fonte": "Eagles Wire / Yahoo Sports",
 "url": "https://sports.yahoo.com/nfl/articles/eagles-release-initial-depth-chart-231944215.html",
 "ts": "2026-12-01T20:00-03:00"
-},
-{
-"id": "2026-12-01-byes",
-"tag": "nfl",
-"titulo": "Semana 13 tem quatro times de folga",
-"texto": "Ravens, Colts, Raiders e Jets folgam nesta semana. Impacto: Trey Hendrickson e Mike Green (BAL) não jogam e ficam no banco; pela regra anti-tank, ninguém de bye pode ser escalado havendo alternativa.",
-"quando": "01/12/2026",
-"fonte": "Fantasy Alarm (relatório de lesões semana 13)",
-"url": "https://www.fantasyalarm.com/articles/nfl/injury-report/nfl-injury-report-2026-fantasy-football-week-13-deshaun-watson-tee-higgins/199531",
-"ts": "2026-12-01T12:00-03:00"
-},
-{
-"id": "2026-11-30-goedert",
-"tag": "nosso",
-"titulo": "Goedert (ombro) em dúvida para a semana 13",
-"texto": "Dallas Goedert machucou o ombro direito no 1º tempo do jogo de Ação de Graças contra os Cowboys e não voltou; depois foi visto de tipoia. O status para domingo segue incerto e o primeiro relatório oficial de lesões sai na quarta. Impacto: nosso TE titular pode desfalcar; Hockenson está no elenco.",
-"quando": "30/11/2026 (hora não informada na fonte)",
-"fonte": "Fox Sports (nota de lesão, via PhillyVoice)",
-"url": "https://www.foxsports.com/nfl/dallas-goedert-player",
-"ts": "2026-11-30T17:00-03:00"
-},
-{
-"id": "2026-11-30-tucker-kc",
-"tag": "nosso",
-"titulo": "Justin Tucker será o kicker do Chiefs na quinta",
-"texto": "Andy Reid anunciou que o KC vai subir Justin Tucker do practice squad para chutar contra os Rams no Thursday Night Football (quinta 03/12), com Harrison Butker no banco. Impacto: Tucker, que está no nosso elenco, tem jogo garantido nesta semana; ainda não se sabe se a troca vale além da semana 13.",
-"quando": "30/11/2026 16:45",
-"fonte": "Arrowhead Pride (fala do técnico Andy Reid)",
-"url": "https://www.arrowheadpride.com/kansas-city-chiefs-news/218004/chiefs-took-harrison-butkers-struggles-far-could-take",
-"ts": "2026-11-30T16:45-03:00"
 }
 ]
