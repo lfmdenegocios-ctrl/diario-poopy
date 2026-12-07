@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-07-justin-tucker",
+"tag": "nosso",
+"titulo": "Andy Reid: \"Boa chance\" Justin Tucker continua chutando esta semana",
+"texto": "O Chiefs não está planejando trocar o kickers novamente na semana 14. Impacto: Justin Tucker (K) está no nosso elenco — titular.",
+"quando": "07/12/2026 15:55",
+"ts": "2026-12-07T15:55-03:00",
+"fonte": "ProFootballTalk",
+"url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/andy-reid-good-chance-justin-tucker-continues-to-kick-this-week",
+"auto": true,
+"jogador": "Justin Tucker",
+"titulo_en": "Andy Reid: \"Good chance\" Justin Tucker continues to kick this week",
+"pt": true
+},
+{
+"id": "2026-12-07-jamel-dean",
+"tag": "liga",
+"titulo": "Steelers 'Darnell Washington silenciosamente se tornando um dos principais TE da NFL",
+"texto": "Enquanto isso, o cornerback Jamel Dean continua contrariando a tendência de aquisições de veteranos que lutam por sua posição. Impacto: Jamel Dean é titular do Wild Roosters, nosso adversário da semana.",
+"quando": "07/12/2026 15:35",
+"ts": "2026-12-07T15:35-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/steelers-darnell-washington-quietly-becoming-183536273.html",
+"auto": true,
+"jogador": "Jamel Dean",
+"titulo_en": "Steelers' Darnell Washington quietly becoming a top NFL TE",
+"pt": true
+},
+{
 "id": "2026-12-07-semana13-placar",
 "tag": "liga",
 "titulo": "Semana 13: fechamos com 177,95; Wild Roosters já têm 178,38 e ainda jogam no MNF",
