@@ -1,5 +1,15 @@
 [
 {
+"id": "2026-12-04-r-mason-thomas-tornozelo",
+"tag": "nosso",
+"titulo": "Chiefs: R Mason Thomas machucou o tornozelo contra os Rams; questionável para a semana 14",
+"texto": "Andy Reid disse no pós-jogo que R Mason Thomas foi o único lesionado (tornozelo); ele saiu no 2º quarto e não voltou. Sem prazo de retorno informado; Sleeper o lista como Questionable. Impacto: é titular nosso na DL salva; a escalação sugerida já o troca (por Mike Green/Hendrickson). Acompanhar treinos de quarta a sexta antes de KC x CIN (dom 13/12 15h00).",
+"quando": "04/12/2026 02:41",
+"ts": "2026-12-04T02:41-03:00",
+"fonte": "A to Z Sports (citando Andy Reid, pós-jogo)",
+"url": "https://atozsports.com/?p=520297"
+},
+{
 "id": "2026-12-08-brock-purdy",
 "tag": "liga",
 "titulo": "Apostas da Semana 14 da NFL: 5 maiores histórias, incluindo 49ers e Brock Purdy fazendo movimentos",
@@ -516,61 +526,5 @@
 "ts": "2026-12-04T15:10-03:00",
 "fonte": "Vikings.com (relatório oficial)",
 "url": "https://www.vikings.com/news/panthers-injury-report-week-13-2026-nfl-season"
-},
-{
-"id": "2026-12-04-omarion-hampton",
-"tag": "nosso",
-"titulo": "Semana 13 Fantasy Football Fades & Busts: Dak Prescott, Omarion Hampton entre os jogadores a serem evitados",
-"texto": "Matt Okada mostra os jogadores que ele está evitando no futebol fantasia na Semana 13. Impacto: Omarion Hampton (RB) está no nosso elenco — titular.",
-"quando": "04/12/2026 12:06",
-"ts": "2026-12-04T12:06-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/fantasy/article/week-13-fantasy-football-fades--busts-dak-prescott-omarion-hampton-among-players-to-avoid-150613180.html",
-"auto": true,
-"jogador": "Omarion Hampton",
-"titulo_en": "Week 13 Fantasy Football Fades & Busts: Dak Prescott, Omarion Hampton among players to avoid",
-"pt": true
-},
-{
-"id": "2026-12-04-emmett-johnson",
-"tag": "liga",
-"titulo": "Relatório de novato do Fantasy Football de 2026: Emmett Johnson tira vantagem, Josh Cameron entra na cena da fantasia",
-"texto": "Aditya Fuldeore analisa as principais tendências e perspectivas de fantasia dos novatos da NFL em 2026 a cada trimestre da temporada. Impacto: Emmett Johnson é titular do Wild Roosters, nosso adversário da semana.",
-"quando": "04/12/2026 10:06",
-"ts": "2026-12-04T10:06-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/fantasy/articles/2026-fantasy-football-rookie-report-130638511.html",
-"auto": true,
-"jogador": "Emmett Johnson",
-"titulo_en": "2026 Fantasy Football Rookie Report: Emmett Johnson takes advantage, Josh Cameron enters the fantasy scene",
-"pt": true
-},
-{
-"id": "2026-12-04-jalen-coker",
-"tag": "liga",
-"titulo": "Mala postal dos fãs Carolina Panthers 2026: Todd Wash, Jalen Coker, perguntas sobre lesões e muito mais!",
-"texto": "Respondendo a todas as suas perguntas na mala postal desta semana! Impacto: Jalen Coker é titular do Wild Roosters, nosso adversário da semana.",
-"quando": "04/12/2026 10:00",
-"ts": "2026-12-04T10:00-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/articles/carolina-panthers-2026-fan-mailbag-130000843.html",
-"auto": true,
-"jogador": "Jalen Coker",
-"titulo_en": "Carolina Panthers 2026 fan mailbag: Todd Wash, Jalen Coker, injury questions and more!",
-"pt": true
-},
-{
-"id": "2026-12-04-kyle-mccord",
-"tag": "liga",
-"titulo": "Resumo de notícias do Miami Dolphins: mudanças na escalação, crescimento do Kyle McCord e Jon-Eric Sullivan fala sobre o rascunho",
-"texto": "Uma coleção de notícias do Miami Dolphins de toda a web, incluindo o crescimento do Kyle McCord, mudanças na escalação sendo feitas e a aparição do GM Jon-Eric Sullivan no podcast. Impacto: Kyle McCord (QB, MIA) está livre na liga e aparece no radar do Mercado.",
-"quando": "04/12/2026 09:30",
-"ts": "2026-12-04T09:30-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/articles/miami-dolphins-news-roundup-roster-123000120.html",
-"auto": true,
-"jogador": "Kyle McCord",
-"titulo_en": "Miami Dolphins news roundup: Roster moves, Kyle McCord growing, and Jon-Eric Sullivan talks draft",
-"pt": true
 }
 ]
