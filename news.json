@@ -10,6 +10,34 @@
 "url": "https://sleeper.com/leagues/1387891760289550336/matchup"
 },
 {
+"id": "2026-12-08-dallas-goedert",
+"tag": "nosso",
+"titulo": "Contagens de Eagles snap: O uso de TE sem Dallas Goedert vs.",
+"texto": "Aqui está uma visão completa das contagens snap do Eagles desde a derrota por 39-38 para o Cardinals no domingo. Impacto: Dallas Goedert (TE) está no nosso elenco — banco.",
+"quando": "08/12/2026 04:00",
+"ts": "2026-12-08T04:00-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/eagles-snap-counts-te-usage-070000262.html",
+"auto": true,
+"jogador": "Dallas Goedert",
+"titulo_en": "Eagles snap counts: The TE usage without Dallas Goedert vs. Cardinals",
+"pt": true
+},
+{
+"id": "2026-12-08-devonta-smith",
+"tag": "nosso",
+"titulo": "Em Roob Stats: um pouco de Jalen Carter, um pouco de Saquon e muitos 'Você está brincando comigo?'",
+"texto": "Estatísticas sobre Jalen Carter, Saquon Barkley, DeVonta Smith e mais da derrota do Eagles para o Cardinals. Impacto: DeVonta Smith (WR) está no nosso elenco — titular.",
+"quando": "08/12/2026 04:00",
+"ts": "2026-12-08T04:00-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/roob-stats-jalen-carter-saquon-070000014.html",
+"auto": true,
+"jogador": "DeVonta Smith",
+"titulo_en": "In Roob Stats: Some Jalen Carter, some Saquon and lots of ‘Are you kidding me?'",
+"pt": true
+},
+{
 "id": "2026-12-08-mason-rudolph",
 "tag": "liga",
 "titulo": "Seis lições aprendidas, Semana 13 da NFL: Brock Purdy é MVP, Broncos encontra WR1, Bengals tem problemas defensivos gritantes",
