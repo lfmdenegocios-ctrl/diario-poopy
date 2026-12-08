@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-08-mason-rudolph",
+"tag": "liga",
+"titulo": "Seis lições aprendidas, Semana 13 da NFL: Brock Purdy é MVP, Broncos encontra WR1, Bengals tem problemas defensivos gritantes",
+"texto": "Além disso, por que o Mason Rudolph pode realmente ser mais adequado para o Steelers do que Aaron Rodgers Impacto: Mason Rudolph (QB, PIT) está livre na liga e aparece no radar do Mercado.",
+"quando": "08/12/2026 01:46",
+"ts": "2026-12-08T01:46-03:00",
+"fonte": "CBS Sports",
+"url": "https://www.cbssports.com/nfl/news/six-lessons-learned-nfl-week-13-brock-purdy-mvp-broncos-find-wr1/",
+"auto": true,
+"jogador": "Mason Rudolph",
+"titulo_en": "Six lessons learned, NFL Week 13: Brock Purdy is MVP, Broncos find WR1, Bengals have glaring defensive problem",
+"pt": true
+},
+{
+"id": "2026-12-07-carson-schwesinger",
+"tag": "liga",
+"titulo": "Todd Monken sobre a substituição de Carson Schwesinger: “Você não”",
+"texto": "O Browns perdeu linebacker Carson Schwesinger, o estreante defensivo do ano da NFL em 2025, no restante da temporada devido a uma fratura na tíbia e na fíbula. Impacto: Carson Schwesinger é titular do Holy Cows, nosso adversário da semana.",
+"quando": "07/12/2026 22:52",
+"ts": "2026-12-07T22:52-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/todd-monken-replacing-carson-schwesinger-015257478.html",
+"auto": true,
+"jogador": "Carson Schwesinger",
+"titulo_en": "Todd Monken on replacing Carson Schwesinger: \"You don't\"",
+"pt": true
+},
+{
 "id": "2026-12-07-kedon-slovis",
 "tag": "liga",
 "titulo": "Kedon Slovis se junta a um pequeno grupo com grandes números na primeira partida na NFL",
@@ -39,6 +67,20 @@
 "auto": true,
 "jogador": "Jamel Dean",
 "titulo_en": "Steelers' Darnell Washington quietly becoming a top NFL TE",
+"pt": true
+},
+{
+"id": "2026-12-07-andy-dalton",
+"tag": "liga",
+"titulo": "perderá a semana 14 devido a uma lesão no ombro enquanto os problemas do Falcons com quarterback se intensificam",
+"texto": "Andy Dalton assumiu o centro depois que o titular sofreu uma forte rebatida lateral na primeira jogada de Atlanta na derrota de domingo para o Detroit Lions Impacto: Andy Dalton (QB, ATL) está livre na liga e aparece no radar do Mercado.",
+"quando": "07/12/2026 14:47",
+"ts": "2026-12-07T14:47-03:00",
+"fonte": "CBS Sports",
+"url": "https://www.cbssports.com/nfl/news/michael-penix-jr-ruled-out-for-week-13-matchup-vs-lions-with-shoulder-injury/",
+"auto": true,
+"jogador": "Andy Dalton",
+"titulo_en": "Michael Penix Jr. to miss Week 14 with shoulder injury as Falcons' quarterback woes intensify",
 "pt": true
 },
 {
