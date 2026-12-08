@@ -1,15 +1,5 @@
 [
 {
-"id": "2026-12-04-r-mason-thomas-tornozelo",
-"tag": "nosso",
-"titulo": "Chiefs: R Mason Thomas machucou o tornozelo contra os Rams; questionável para a semana 14",
-"texto": "Andy Reid disse no pós-jogo que R Mason Thomas foi o único lesionado (tornozelo); ele saiu no 2º quarto e não voltou. Sem prazo de retorno informado; Sleeper o lista como Questionable. Impacto: é titular nosso na DL salva; a escalação sugerida já o troca (por Mike Green/Hendrickson). Acompanhar treinos de quarta a sexta antes de KC x CIN (dom 13/12 15h00).",
-"quando": "04/12/2026 02:41",
-"ts": "2026-12-04T02:41-03:00",
-"fonte": "A to Z Sports (citando Andy Reid, pós-jogo)",
-"url": "https://atozsports.com/?p=520297"
-},
-{
 "id": "2026-12-08-brock-purdy",
 "tag": "liga",
 "titulo": "Apostas da Semana 14 da NFL: 5 maiores histórias, incluindo 49ers e Brock Purdy fazendo movimentos",
@@ -526,5 +516,15 @@
 "ts": "2026-12-04T15:10-03:00",
 "fonte": "Vikings.com (relatório oficial)",
 "url": "https://www.vikings.com/news/panthers-injury-report-week-13-2026-nfl-season"
+},
+{
+"id": "2026-12-04-r-mason-thomas-tornozelo",
+"tag": "nosso",
+"titulo": "Chiefs: R Mason Thomas machucou o tornozelo contra os Rams; questionável para a semana 14",
+"texto": "Andy Reid disse no pós-jogo que R Mason Thomas foi o único lesionado (tornozelo); ele saiu no 2º quarto e não voltou. Sem prazo de retorno informado; Sleeper o lista como Questionable. Impacto: é titular nosso na DL salva; a escalação sugerida já o troca (por Mike Green/Hendrickson). Acompanhar treinos de quarta a sexta antes de KC x CIN (dom 13/12 15h00).",
+"quando": "04/12/2026 02:41",
+"ts": "2026-12-04T02:41-03:00",
+"fonte": "A to Z Sports (citando Andy Reid, pós-jogo)",
+"url": "https://atozsports.com/?p=520297"
 }
 ]
