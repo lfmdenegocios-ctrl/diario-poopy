@@ -1,5 +1,19 @@
 [
 {
+"id": "2026-12-09-mason-rudolph",
+"tag": "liga",
+"titulo": "Análise estatística Broncos após a vitória surpreendente contra Dolphins",
+"texto": "Pela segunda semana consecutiva, o Denver Broncos enfrentou um quarterback reserva. Impacto: Mason Rudolph (QB, PIT) está livre na liga e aparece no radar do Mercado.",
+"quando": "09/12/2026 13:14",
+"ts": "2026-12-09T13:14-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/broncos-stat-analysis-blowout-win-161442737.html",
+"auto": true,
+"jogador": "Mason Rudolph",
+"titulo_en": "Broncos stat analysis after the blowout win vs. Dolphins",
+"pt": true
+},
+{
 "id": "2026-12-09-brock-purdy",
 "tag": "liga",
 "titulo": "NFL Week 14 QB Power Rankings: Brock Purdy is No. 1, but how far should Josh Allen fall?",
@@ -12,6 +26,20 @@
 "jogador": "Brock Purdy",
 "titulo_en": "NFL Week 14 QB Power Rankings: Brock Purdy is No. 1, but how far should Josh Allen fall?",
 "pt": false
+},
+{
+"id": "2026-12-09-jaylen-waddle",
+"tag": "nosso",
+"titulo": "Fatos x sentimentos: seis jogadores que podem ajudá-lo a vencer esta semana e dois que não",
+"texto": "Fernando Mendoza, Carnell Tate e Kyle Monangai estão em ascensão, Jonathan Taylor pode estar de volta, Bijan Robinson é uma preocupação e ninguém deveria confiar em Jaylen Waddle… Impacto: Jaylen Waddle (WR) está no nosso elenco — titular.",
+"quando": "09/12/2026 11:45",
+"ts": "2026-12-09T11:45-03:00",
+"fonte": "ESPN",
+"url": "https://www.espn.com/fantasy/football/story/_/id/50731224/facts-feelings-fantasy-advice-week-14",
+"auto": true,
+"jogador": "Jaylen Waddle",
+"titulo_en": "Facts vs. Feelings: Six players who can help you win this week and two that won't",
+"pt": true
 },
 {
 "id": "2026-12-09-tommy-devito",
