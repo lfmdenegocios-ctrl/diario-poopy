@@ -1,13 +1,17 @@
 [
 {
-"id": "2026-12-09-tnf-relatorio-final",
-"tag": "nosso",
-"titulo": "Relatório final Patriots x Vikings (TNF): Drake Maye fora; Hockenson sem restrição",
-"texto": "Patriots descartaram o QB Drake Maye (fíbula); Tommy DeVito (treinou completo) deve começar. Vikings sem OLB Andrew Van Ginkel, CB Isaiah Rodgers e WR Myles Price; LB Blake Cashman questionável. Impacto: Hockenson, Byard, Bartholomew e Doubs (nossos) fora do relatório, liberados para hoje 22h15. DeVito é livre em mercado.alvos, mas não supera Bryce Young.",
-"quando": "09/12/2026 17:37",
-"ts": "2026-12-09T17:37-03:00",
-"fonte": "New England Patriots (relatório oficial)",
-"url": "https://www.patriots.com/news/week-14-injury-report-patriots-vs-vikings"
+"id": "2026-12-10-tommy-devito",
+"tag": "liga",
+"titulo": "What channel is Thursday Night Football on today? Time, schedule to watch Patriots vs Vikings",
+"texto": "Tommy DeVito is 2-0 since Drake Maye broke his leg. Impacto: Tommy DeVito (QB, NE) está livre na liga e aparece no radar do Mercado.",
+"quando": "10/12/2026 08:30",
+"ts": "2026-12-10T08:30-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/channel-thursday-night-football-today-113025243.html",
+"auto": true,
+"jogador": "Tommy DeVito",
+"titulo_en": "What channel is Thursday Night Football on today? Time, schedule to watch Patriots vs Vikings",
+"pt": false
 },
 {
 "id": "2026-12-09-barion-brown",
@@ -36,6 +40,16 @@
 "jogador": "Dallas Goedert",
 "titulo_en": "Eagles list Riq Woolen, Dallas Goedert as out of practice",
 "pt": true
+},
+{
+"id": "2026-12-09-tnf-relatorio-final",
+"tag": "nosso",
+"titulo": "Relatório final Patriots x Vikings (TNF): Drake Maye fora; Hockenson sem restrição",
+"texto": "Patriots descartaram o QB Drake Maye (fíbula); Tommy DeVito (treinou completo) deve começar. Vikings sem OLB Andrew Van Ginkel, CB Isaiah Rodgers e WR Myles Price; LB Blake Cashman questionável. Impacto: Hockenson, Byard, Bartholomew e Doubs (nossos) fora do relatório, liberados para hoje 22h15. DeVito é livre em mercado.alvos, mas não supera Bryce Young.",
+"quando": "09/12/2026 17:37",
+"ts": "2026-12-09T17:37-03:00",
+"fonte": "New England Patriots (relatório oficial)",
+"url": "https://www.patriots.com/news/week-14-injury-report-patriots-vs-vikings"
 },
 {
 "id": "2026-12-09-trey-hendrickson",
