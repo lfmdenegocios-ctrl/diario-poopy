@@ -1,5 +1,15 @@
 [
 {
+"id": "2026-12-09-tnf-relatorio-final",
+"tag": "nosso",
+"titulo": "Relatório final Patriots x Vikings (TNF): Drake Maye fora; Hockenson sem restrição",
+"texto": "Patriots descartaram o QB Drake Maye (fíbula); Tommy DeVito (treinou completo) deve começar. Vikings sem OLB Andrew Van Ginkel, CB Isaiah Rodgers e WR Myles Price; LB Blake Cashman questionável. Impacto: Hockenson, Byard, Bartholomew e Doubs (nossos) fora do relatório, liberados para hoje 22h15. DeVito é livre em mercado.alvos, mas não supera Bryce Young.",
+"quando": "09/12/2026 17:37",
+"ts": "2026-12-09T17:37-03:00",
+"fonte": "New England Patriots (relatório oficial)",
+"url": "https://www.patriots.com/news/week-14-injury-report-patriots-vs-vikings"
+},
+{
 "id": "2026-12-09-barion-brown",
 "tag": "nosso",
 "titulo": "Relatório de lesão Saints vs. Panthers de quarta-feira: WR Barion Brown não praticou",
@@ -531,34 +541,6 @@
 "auto": true,
 "jogador": "DeVonta Smith",
 "titulo_en": "Eagles injury update: DeVonta Smith returns to practice",
-"pt": false
-},
-{
-"id": "2026-12-05-tony-pollard",
-"tag": "nosso",
-"titulo": "NFL week 13 anytime TD best bets: Tony Pollard will score during Tennessee's tornado watch",
-"texto": "Plus-money value on Kyle Monangai and Nico Collins headlines a five-pick slate featuring stormy weather angles and red-zone workhorses Impacto: Tony Pollard (RB) está no nosso elenco — titular.",
-"quando": "05/12/2026 17:30",
-"ts": "2026-12-05T17:30-03:00",
-"fonte": "CBS Sports",
-"url": "https://www.cbssports.com/nfl/news/nfl-week-13-anytime-td-best-bets-tony-pollard-will-score-during-tennessees-tornado-watch/",
-"auto": true,
-"jogador": "Tony Pollard",
-"titulo_en": "NFL week 13 anytime TD best bets: Tony Pollard will score during Tennessee's tornado watch",
-"pt": false
-},
-{
-"id": "2026-12-05-trey-hendrickson",
-"tag": "nosso",
-"titulo": "Ex-Ravens DC Wink Martindale: The Ravens stink because of guys like Trey Hendrickson",
-"texto": "Longtime former Ravens defensive assistant coach Don \"Wink\" Martindale ripped defensive end Trey Hendrickson in assessing what has gone wrong in Baltimore this year. Impacto: Trey Hendrickson (DE/LB) está no nosso elenco — banco.",
-"quando": "05/12/2026 16:46",
-"ts": "2026-12-05T16:46-03:00",
-"fonte": "ProFootballTalk",
-"url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/ex-ravens-dc-wink-martindale-the-ravens-stink-because-of-guys-like-trey-hendrickson",
-"auto": true,
-"jogador": "Trey Hendrickson",
-"titulo_en": "Ex-Ravens DC Wink Martindale: The Ravens stink because of guys like Trey Hendrickson",
 "pt": false
 }
 ]
