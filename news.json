@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-10-bryce-young",
+"tag": "nosso",
+"titulo": "NFL revela os vencedores dos times do prêmio Walter Payton de Homem do Ano de 2026",
+"texto": "Os quarterbacks Jordan Love, Caleb Williams e Bryce Young estão entre os vencedores representando suas equipes Impacto: Bryce Young (QB) está no nosso elenco — titular.",
+"quando": "10/12/2026 13:54",
+"ts": "2026-12-10T13:54-03:00",
+"fonte": "CBS Sports",
+"url": "https://www.cbssports.com/nfl/news/nfl-team-winners-2026-walter-payton-nfl-man-of-the-year-award/",
+"auto": true,
+"jogador": "Bryce Young",
+"titulo_en": "NFL reveals team winners for 2026 Walter Payton Man of the Year Award",
+"pt": true
+},
+{
+"id": "2026-12-10-brock-purdy",
+"tag": "liga",
+"titulo": "Brock Purdy é o favorito para vencer o MVP da NFL, mas talvez esta seja a temporada para considerar não-quarterbacks",
+"texto": "A última vez que um jogador não-quarterback ganhou o MVP da NFL foi em 2012. Impacto: Brock Purdy é titular do Holy Cows, nosso adversário da semana.",
+"quando": "10/12/2026 13:37",
+"ts": "2026-12-10T13:37-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/article/brock-purdy-is-favored-to-win-nfl-mvp-but-maybe-this-is-the-season-to-consider-non-quarterbacks-163756267.html",
+"auto": true,
+"jogador": "Brock Purdy",
+"titulo_en": "Brock Purdy is favored to win NFL MVP, but maybe this is the season to consider non-quarterbacks",
+"pt": true
+},
+{
 "id": "2026-12-10-mason-rudolph",
 "tag": "liga",
 "titulo": "Mason Rudolph ou outro quarterback liderará o Steelers em 2027?",
