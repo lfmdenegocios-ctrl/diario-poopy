@@ -1,5 +1,19 @@
 [
 {
+"id": "2026-12-11-gavin-bartholomew",
+"tag": "nosso",
+"titulo": "Vikings TE Gavin Bartholomew descartado devido a lesão no joelho",
+"texto": "Vikings tight end Gavin Bartholomew se machucou na corrida de 12 jardas de Jordan Mason na terceira para 1 faltando 3:33 para o final do terceiro quarto. Impacto: Gavin Bartholomew (TE) está no nosso elenco — banco.",
+"quando": "11/12/2026 00:33",
+"ts": "2026-12-11T00:33-03:00",
+"fonte": "ProFootballTalk",
+"url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/vikings-te-gavin-bartholomew-ruled-out-with-knee-injury",
+"auto": true,
+"jogador": "Gavin Bartholomew",
+"titulo_en": "Vikings TE Gavin Bartholomew ruled out with knee injury",
+"pt": true
+},
+{
 "id": "2026-12-11-trey-hendrickson",
 "tag": "nosso",
 "titulo": "Ravens RG Vega Ioane atualizado no segundo relatório de lesão da semana 14",
@@ -158,6 +172,20 @@
 "jogador": "Tommy DeVito",
 "titulo_en": "What channel is Thursday Night Football on today? Time, schedule to watch Patriots vs Vikings",
 "pt": false
+},
+{
+"id": "2026-12-10-romeo-doubs",
+"tag": "nosso",
+"titulo": "Romeo Doubs: Leva os apanhadores de passes em derrota",
+"texto": "Doubs acertou quatro dos sete alvos para 54 jardas na derrota do Patriots por 10-9 para o Vikings na quinta-feira. Impacto: Romeo Doubs (WR) está no nosso elenco — banco.",
+"quando": "10/12/2026 06:02",
+"ts": "2026-12-10T06:02-03:00",
+"fonte": "RotoWire",
+"url": "https://www.rotowire.com//football/player/romeo-doubs-16027",
+"auto": true,
+"jogador": "Romeo Doubs",
+"titulo_en": "Romeo Doubs: Leads pass catchers in loss",
+"pt": true
 },
 {
 "id": "2026-12-10-cooper-dejean",
