@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-12-andre-szmyt",
+"tag": "liga",
+"titulo": "AFC Pro Bowl: Browns que tem a melhor chance de ganhar uma vaga no elenco",
+"texto": "Os fãs do Cleveland Browns podem votar uma vez por dia em Harold Fannin, Denzel Ward, Andre Szmyt e no resto da lista do Pro Bowl Impacto: Andre Szmyt (K, CLE) está livre na liga e aparece no radar do Mercado.",
+"quando": "12/12/2026 09:24",
+"ts": "2026-12-12T09:24-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/afc-pro-bowl-browns-best-122430731.html",
+"auto": true,
+"jogador": "Andre Szmyt",
+"titulo_en": "AFC Pro Bowl: Browns that have the best chance to earn a roster spot",
+"pt": true
+},
+{
+"id": "2026-12-12-zach-ertz",
+"tag": "liga",
+"titulo": "Observações de Roob: Quão diferente será a linha ofensiva do Eagles em 2027?",
+"texto": "Quão confusa é a situação do Zach Ertz, a maior decepção do Eagles e muito mais nesta edição das Observações Aleatórias de Roob. Impacto: Zach Ertz (TE, PHI) está livre na liga e aparece no radar do Mercado.",
+"quando": "12/12/2026 04:00",
+"ts": "2026-12-12T04:00-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/roobs-observations-different-eagles-offensive-070000823.html",
+"auto": true,
+"jogador": "Zach Ertz",
+"titulo_en": "Roob's Observations: How different will Eagles' offensive line look in 2027?",
+"pt": true
+},
+{
 "id": "2026-12-11-gavin-bartholomew",
 "tag": "nosso",
 "titulo": "Vikings TE Gavin Bartholomew tem uma lesão no ligamento colateral medial",
