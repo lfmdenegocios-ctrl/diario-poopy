@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-13-tony-pollard",
+"tag": "nosso",
+"titulo": "Tony Pollard contabiliza dois touchdowns na semana 14",
+"texto": "Titans RB Tony Pollard registra um touchdown acelerado e um touchdown recebido na Semana 14 Impacto: Tony Pollard (RB) está no nosso elenco — titular.",
+"quando": "13/12/2026 18:37",
+"ts": "2026-12-13T18:37-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/tony-pollard-accounts-two-touchdowns-213707968.html",
+"auto": true,
+"jogador": "Tony Pollard",
+"titulo_en": "Tony Pollard accounts for two touchdowns in Week 14",
+"pt": true
+},
+{
+"id": "2026-12-13-bryce-young",
+"tag": "nosso",
+"titulo": "Panthers ultrapassou Saints 52-35",
+"texto": "Chuba Hubbard teve um total de 195 jardas e três touchdowns corridos e Bryce Young lançou quatro touchdowns enquanto o Panthers ultrapassava o Saints por 52-35. Impacto: Bryce Young (QB) está no nosso elenco — titular.",
+"quando": "13/12/2026 18:31",
+"ts": "2026-12-13T18:31-03:00",
+"fonte": "ProFootballTalk",
+"url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/panthers-blast-past-saints-52-35",
+"auto": true,
+"jogador": "Bryce Young",
+"titulo_en": "Panthers blast past Saints 52-35",
+"pt": true
+},
+{
 "id": "2026-12-13-tommy-devito",
 "tag": "liga",
 "titulo": "Patriots quarterback Tommy DeVito corre o risco de perder a Semana 15 devido a lesão na costela",
