@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-13-devonta-smith",
+"tag": "nosso",
+"titulo": "Notícias Eagles: DeVonta Smith é o terceiro wide receiver com melhor classificação da PFF",
+"texto": "Notícias e links do Philadelphia Eagles para 13/12/26. Impacto: DeVonta Smith (WR) está no nosso elenco — titular.",
+"quando": "13/12/2026 10:19",
+"ts": "2026-12-13T10:19-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/eagles-news-devonta-smith-pff-131928395.html",
+"auto": true,
+"jogador": "DeVonta Smith",
+"titulo_en": "Eagles News: DeVonta Smith is PFF’s third-highest graded wide receiver",
+"pt": true
+},
+{
+"id": "2026-12-13-brock-purdy",
+"tag": "liga",
+"titulo": "Brock Purdy está dificultando a vida do público do ‘sistema QB’. Ele pode piorar",
+"texto": "Mesmo sendo o favorito do MVP, o prêmio não definirá o legado do Brock Purdy. Impacto: Brock Purdy é titular do Holy Cows, nosso adversário da semana.",
+"quando": "13/12/2026 10:00",
+"ts": "2026-12-13T10:00-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/brock-purdy-making-life-hard-130000821.html",
+"auto": true,
+"jogador": "Brock Purdy",
+"titulo_en": "Brock Purdy is making life hard for the ‘system QB’ crowd. He can make it worse",
+"pt": true
+},
+{
 "id": "2026-12-12-spencer-rattler",
 "tag": "liga",
 "titulo": "Spencer Rattler está prestes a ser o quarto QB desde 1950 a começar de 1 a 15",
