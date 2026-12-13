@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-13-tommy-devito",
+"tag": "liga",
+"titulo": "Patriots quarterback Tommy DeVito corre o risco de perder a Semana 15 devido a lesão na costela",
+"texto": "Tommy DeVito terá 11 dias para se recuperar antes do próximo jogo do Patriots. Impacto: Tommy DeVito (QB, NE) está livre na liga e aparece no radar do Mercado.",
+"quando": "13/12/2026 13:45",
+"ts": "2026-12-13T13:45-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/breaking-news/article/patriots-quarterback-tommy-devito-in-jeopardy-of-missing-week-15-due-to-rib-injury-164513584.html",
+"auto": true,
+"jogador": "Tommy DeVito",
+"titulo_en": "Patriots quarterback Tommy DeVito in jeopardy of missing Week 15 due to rib injury",
+"pt": true
+},
+{
+"id": "2026-12-13-barion-brown",
+"tag": "nosso",
+"titulo": "New Orleans Saints vs. Carolina Panthers Game Day Inativos: Barion Brown de WR e Bryce Lance descartados",
+"texto": "7 jogadores estão inativos hoje para o Saints. Impacto: Barion Brown (WR) está no nosso elenco — banco.",
+"quando": "13/12/2026 13:37",
+"ts": "2026-12-13T13:37-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/orleans-saints-vs-carolina-panthers-163755769.html",
+"auto": true,
+"jogador": "Barion Brown",
+"titulo_en": "New Orleans Saints vs. Carolina Panthers Game Day Inactives: WR’s Barion Brown and Bryce Lance ruled out",
+"pt": true
+},
+{
 "id": "2026-12-13-devonta-smith",
 "tag": "nosso",
 "titulo": "Notícias Eagles: DeVonta Smith é o terceiro wide receiver com melhor classificação da PFF",
