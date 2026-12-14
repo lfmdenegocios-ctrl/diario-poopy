@@ -1,5 +1,15 @@
 [
 {
+"id": "2026-12-13-devonta-smith-zerado",
+"tag": "nosso",
+"titulo": "DeVonta Smith zerado (0 recepções em 4 alvos) na derrota de 27-0 do Eagles para o Colts",
+"texto": "Com Joe Milton como QB, o Eagles foi blanqueado em casa e Smith passou em branco; ele chamou o jogo de 'vergonhoso'. Impacto: 0,0 ponto no nosso WR titular, mas a vitória da semana 14 segue praticamente garantida (205,6 x 159,9, adversário já encerrado). Para a semana 15, acompanhar quem será o QB do Eagles antes de escalar Smith e Darius Cooper.",
+"quando": "13/12/2026 17:21",
+"ts": "2026-12-13T17:21-03:00",
+"fonte": "Philadelphia Eagles (site oficial)",
+"url": "https://www.philadelphiaeagles.com/news/game-recap-colts-vs-eagles-2026-nfl-week-14-joe-milton-saquon-barkley-jonathan-taylor-anthony-richardson"
+},
+{
 "id": "2026-12-14-spencer-rattler",
 "tag": "liga",
 "titulo": "Saints descarta Tyler Shough para a semana 15",
@@ -532,61 +542,5 @@
 "ts": "2026-12-10T19:20-03:00",
 "fonte": "Baltimore Ravens (relatório oficial de lesões)",
 "url": "https://www.baltimoreravens.com/team/injury-report/index"
-},
-{
-"id": "2026-12-10-justin-tucker",
-"tag": "nosso",
-"titulo": "Justin Tucker liderará a situação de dois kicker do Chiefs novamente esta semana",
-"texto": "Kansas City tem uma situação única de chute semanal em suas mãos Impacto: Justin Tucker (K) está no nosso elenco — titular.",
-"quando": "10/12/2026 16:00",
-"ts": "2026-12-10T16:00-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/articles/justin-tucker-head-chiefs-two-190000045.html",
-"auto": true,
-"jogador": "Justin Tucker",
-"titulo_en": "Justin Tucker will head the Chiefs’ two-kicker situation again this week",
-"pt": true
-},
-{
-"id": "2026-12-10-bryce-young",
-"tag": "nosso",
-"titulo": "NFL revela os vencedores dos times do prêmio Walter Payton de Homem do Ano de 2026",
-"texto": "Os quarterbacks Jordan Love, Caleb Williams e Bryce Young estão entre os vencedores representando suas equipes Impacto: Bryce Young (QB) está no nosso elenco — titular.",
-"quando": "10/12/2026 13:54",
-"ts": "2026-12-10T13:54-03:00",
-"fonte": "CBS Sports",
-"url": "https://www.cbssports.com/nfl/news/nfl-team-winners-2026-walter-payton-nfl-man-of-the-year-award/",
-"auto": true,
-"jogador": "Bryce Young",
-"titulo_en": "NFL reveals team winners for 2026 Walter Payton Man of the Year Award",
-"pt": true
-},
-{
-"id": "2026-12-10-brock-purdy",
-"tag": "liga",
-"titulo": "Brock Purdy é o favorito para vencer o MVP da NFL, mas talvez esta seja a temporada para considerar não-quarterbacks",
-"texto": "A última vez que um jogador não-quarterback ganhou o MVP da NFL foi em 2012. Impacto: Brock Purdy é titular do Holy Cows, nosso adversário da semana.",
-"quando": "10/12/2026 13:37",
-"ts": "2026-12-10T13:37-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/article/brock-purdy-is-favored-to-win-nfl-mvp-but-maybe-this-is-the-season-to-consider-non-quarterbacks-163756267.html",
-"auto": true,
-"jogador": "Brock Purdy",
-"titulo_en": "Brock Purdy is favored to win NFL MVP, but maybe this is the season to consider non-quarterbacks",
-"pt": true
-},
-{
-"id": "2026-12-10-mason-rudolph",
-"tag": "liga",
-"titulo": "Mason Rudolph ou outro quarterback liderará o Steelers em 2027?",
-"texto": "Rudolph levou o Steelers a duas vitórias consecutivas, mas será ele a melhor opção para a equipe além desta temporada? Impacto: Mason Rudolph (QB, PIT) está livre na liga e aparece no radar do Mercado.",
-"quando": "10/12/2026 12:00",
-"ts": "2026-12-10T12:00-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/articles/mason-rudolph-another-quarterback-lead-150000864.html",
-"auto": true,
-"jogador": "Mason Rudolph",
-"titulo_en": "Will Mason Rudolph or another quarterback lead the Steelers in 2027?",
-"pt": true
 }
 ]
