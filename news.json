@@ -1,15 +1,5 @@
 [
 {
-"id": "2026-12-13-devonta-smith-zerado",
-"tag": "nosso",
-"titulo": "DeVonta Smith zerado (0 recepções em 4 alvos) na derrota de 27-0 do Eagles para o Colts",
-"texto": "Com Joe Milton como QB, o Eagles foi blanqueado em casa e Smith passou em branco; ele chamou o jogo de 'vergonhoso'. Impacto: 0,0 ponto no nosso WR titular, mas a vitória da semana 14 segue praticamente garantida (205,6 x 159,9, adversário já encerrado). Para a semana 15, acompanhar quem será o QB do Eagles antes de escalar Smith e Darius Cooper.",
-"quando": "13/12/2026 17:21",
-"ts": "2026-12-13T17:21-03:00",
-"fonte": "Philadelphia Eagles (site oficial)",
-"url": "https://www.philadelphiaeagles.com/news/game-recap-colts-vs-eagles-2026-nfl-week-14-joe-milton-saquon-barkley-jonathan-taylor-anthony-richardson"
-},
-{
 "id": "2026-12-14-spencer-rattler",
 "tag": "liga",
 "titulo": "Saints descarta Tyler Shough para a semana 15",
@@ -120,6 +110,16 @@
 "jogador": "Bryce Young",
 "titulo_en": "Panthers blast past Saints 52-35",
 "pt": true
+},
+{
+"id": "2026-12-13-devonta-smith-zerado",
+"tag": "nosso",
+"titulo": "DeVonta Smith zerado (0 recepções em 4 alvos) na derrota de 27-0 do Eagles para o Colts",
+"texto": "Com Joe Milton como QB, o Eagles foi blanqueado em casa e Smith passou em branco; ele chamou o jogo de 'vergonhoso'. Impacto: 0,0 ponto no nosso WR titular, mas a vitória da semana 14 segue praticamente garantida (205,6 x 159,9, adversário já encerrado). Para a semana 15, acompanhar quem será o QB do Eagles antes de escalar Smith e Darius Cooper.",
+"quando": "13/12/2026 17:21",
+"ts": "2026-12-13T17:21-03:00",
+"fonte": "Philadelphia Eagles (site oficial)",
+"url": "https://www.philadelphiaeagles.com/news/game-recap-colts-vs-eagles-2026-nfl-week-14-joe-milton-saquon-barkley-jonathan-taylor-anthony-richardson"
 },
 {
 "id": "2026-12-13-tommy-devito",
