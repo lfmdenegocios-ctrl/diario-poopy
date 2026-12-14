@@ -1,15 +1,5 @@
 [
 {
-"id": "2026-12-14-daylen-everette",
-"tag": "nosso",
-"titulo": "Daylen Everette fora do relatório de lesões; Steelers sem Echols e Sawyer no MNF",
-"texto": "Relatório final dos Steelers para o jogo de segunda contra Jacksonville não lista Daylen Everette (titular nos últimos 3 jogos). Fora: CB Brandin Echols, LB Jack Sawyer e CB Donte Kent; RB Rico Dowdle questionável. Impacto: Everette joga hoje às 22h15 no nosso IDP flex, com mais snaps garantidos sem Echols; vencemos o Holy Cows por 205,6 a 159,9 com só ele em campo.",
-"quando": "12/12/2026 16:35",
-"ts": "2026-12-12T16:35-03:00",
-"fonte": "Steelers.com (relatório oficial de lesões)",
-"url": "https://www.steelers.com/news/week-14-injury-report-jaguars"
-},
-{
 "id": "2026-12-14-tommy-devito",
 "tag": "liga",
 "titulo": "Opiniões de Vikes: Jacob Thomas deveria ver o campo mais contra Detroit?",
@@ -232,6 +222,16 @@
 "jogador": "Kyle McCord",
 "titulo_en": "Malik Willis injury update: Kyle McCord to start vs. Bears as Willis remains on IR",
 "pt": true
+},
+{
+"id": "2026-12-14-daylen-everette",
+"tag": "nosso",
+"titulo": "Daylen Everette fora do relatório de lesões; Steelers sem Echols e Sawyer no MNF",
+"texto": "Relatório final dos Steelers para o jogo de segunda contra Jacksonville não lista Daylen Everette (titular nos últimos 3 jogos). Fora: CB Brandin Echols, LB Jack Sawyer e CB Donte Kent; RB Rico Dowdle questionável. Impacto: Everette joga hoje às 22h15 no nosso IDP flex, com mais snaps garantidos sem Echols; vencemos o Holy Cows por 205,6 a 159,9 com só ele em campo.",
+"quando": "12/12/2026 16:35",
+"ts": "2026-12-12T16:35-03:00",
+"fonte": "Steelers.com (relatório oficial de lesões)",
+"url": "https://www.steelers.com/news/week-14-injury-report-jaguars"
 },
 {
 "id": "2026-12-12-brock-purdy",
