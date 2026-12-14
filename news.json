@@ -1,5 +1,15 @@
 [
 {
+"id": "2026-12-14-daylen-everette",
+"tag": "nosso",
+"titulo": "Daylen Everette fora do relatório de lesões; Steelers sem Echols e Sawyer no MNF",
+"texto": "Relatório final dos Steelers para o jogo de segunda contra Jacksonville não lista Daylen Everette (titular nos últimos 3 jogos). Fora: CB Brandin Echols, LB Jack Sawyer e CB Donte Kent; RB Rico Dowdle questionável. Impacto: Everette joga hoje às 22h15 no nosso IDP flex, com mais snaps garantidos sem Echols; vencemos o Holy Cows por 205,6 a 159,9 com só ele em campo.",
+"quando": "12/12/2026 16:35",
+"ts": "2026-12-12T16:35-03:00",
+"fonte": "Steelers.com (relatório oficial de lesões)",
+"url": "https://www.steelers.com/news/week-14-injury-report-jaguars"
+},
+{
 "id": "2026-12-14-tommy-devito",
 "tag": "liga",
 "titulo": "Opiniões de Vikes: Jacob Thomas deveria ver o campo mais contra Detroit?",
@@ -535,34 +545,6 @@
 "auto": true,
 "jogador": "Mason Rudolph",
 "titulo_en": "Will Mason Rudolph or another quarterback lead the Steelers in 2027?",
-"pt": true
-},
-{
-"id": "2026-12-10-andy-dalton",
-"tag": "liga",
-"titulo": "Andy Dalton: Chance de começar de novo é o que você faz",
-"texto": "O Falcons não tinha Andy Dalton em sua escalação no início da temporada de 2026, então eles certamente não esperavam se encontrar nas últimas cinco semanas… Impacto: Andy Dalton (QB, ATL) está livre na liga e aparece no radar do Mercado.",
-"quando": "10/12/2026 11:26",
-"ts": "2026-12-10T11:26-03:00",
-"fonte": "ProFootballTalk",
-"url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/andy-dalton-chance-to-start-again-is-what-you-do-it-for",
-"auto": true,
-"jogador": "Andy Dalton",
-"titulo_en": "Andy Dalton: Chance to start again is what you do it for",
-"pt": true
-},
-{
-"id": "2026-12-10-t-j-hockenson",
-"tag": "nosso",
-"titulo": "Como Vikings desbloqueou T.J. Hockenson antes mesmo da chegada de Kirk Cousins",
-"texto": "Hockenson não era o mesmo desde uma lesão no joelho em 2023, mas ele renasceu nesta temporada. Impacto: T.J. Hockenson (TE) está no nosso elenco — titular.",
-"quando": "10/12/2026 10:18",
-"ts": "2026-12-10T10:18-03:00",
-"fonte": "ESPN",
-"url": "https://www.espn.com/nfl/story/_/id/50731339/vikings-tj-hockenson-kirk-cousins-free-agency",
-"auto": true,
-"jogador": "T.J. Hockenson",
-"titulo_en": "How Vikings unlocked T.J. Hockenson even before Kirk Cousins arrived",
 "pt": true
 }
 ]
