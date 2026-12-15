@@ -508,5 +508,15 @@
   "dados_ok": true,
   "alerta": false,
   "erro": "build_data.py ajustado: semana 15 (playoffs) não carregava matchups; agora busca a semana atual e o adversário pela chave"
+ },
+ {
+  "inicio": "2026-12-15T10:25-03:00",
+  "fim": "2026-12-15T10:26-03:00",
+  "minutos": 1,
+  "buscas_web": 4,
+  "noticias_novas": 0,
+  "dados_ok": true,
+  "alerta": false,
+  "erro": null
  }
 ]
