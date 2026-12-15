@@ -32,6 +32,9 @@ MS = {}
 for w in range(1, last_reg + 1):
     try: MS[w] = get(f'https://api.sleeper.app/v1/league/{LG}/matchups/{w}', f'm{w}.json') or []
     except Exception: MS[w] = []
+if W > last_reg:
+    try: MS[W] = get(f'https://api.sleeper.app/v1/league/{LG}/matchups/{W}', f'm{W}.json') or []
+    except Exception: MS[W] = []
 prev = json.load(open(a.prev)) if a.prev and os.path.exists(a.prev) else {}
 sc = L['scoring_settings']
 proj = {}
@@ -88,6 +91,18 @@ M = MS.get(W, [])
 def mrow(rid): return next((x for x in M if x['roster_id'] == rid), None)
 me = mrow(ME)
 op = next((x for x in M if x['matchup_id'] == me['matchup_id'] and x['roster_id'] != ME), None) if me else None
+if me and W >= int(L['settings'].get('playoff_week_start', 15)):
+    # playoffs: o matchup_id do Sleeper não indica o adversário; usa a chave (winners/losers bracket)
+    op = None
+    rnd = W - int(L['settings'].get('playoff_week_start', 15)) + 1
+    for bk in ('winners_bracket', 'losers_bracket'):
+        try: B = get(f'https://api.sleeper.app/v1/league/{LG}/{bk}', f'{bk}.json') or []
+        except Exception: B = []
+        g = next((b for b in B if b.get('r') == rnd and ME in (b.get('t1'), b.get('t2'))), None)
+        if g:
+            oid = g['t2'] if g.get('t1') == ME else g['t1']
+            op = mrow(oid) if oid else None
+            break
 def lineup(m):
     out = []
     for i, slot in zip(m['starters'], L['roster_positions']):

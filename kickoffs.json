@@ -1,9 +1,10 @@
-{"semana":14,"fonte":"CBS Sports (horário ET convertido para Brasília, +2h)","jogos":{
-"MIN":"qui 10/12 22h15","NE":"qui 10/12 22h15",
-"CHI":"dom 13/12 15h00","MIA":"dom 13/12 15h00","ATL":"dom 13/12 15h00","CLE":"dom 13/12 15h00","DEN":"dom 13/12 15h00","NYJ":"dom 13/12 15h00",
-"HOU":"dom 13/12 15h00","WAS":"dom 13/12 15h00","IND":"dom 13/12 15h00","PHI":"dom 13/12 15h00","KC":"dom 13/12 15h00","CIN":"dom 13/12 15h00",
-"NO":"dom 13/12 15h00","CAR":"dom 13/12 15h00","TB":"dom 13/12 15h00","BAL":"dom 13/12 15h00","TEN":"dom 13/12 15h00","DET":"dom 13/12 15h00",
-"LAC":"dom 13/12 18h05","LV":"dom 13/12 18h05",
-"LAR":"dom 13/12 18h25","SF":"dom 13/12 18h25","NYG":"dom 13/12 18h25","SEA":"dom 13/12 18h25",
-"BUF":"dom 13/12 22h20","GB":"dom 13/12 22h20","PIT":"seg 14/12 22h15","JAX":"seg 14/12 22h15",
-"ARI":"bye","DAL":"bye"}}
+{"semana":15,"fonte":"Pro Football Reference (horário ET convertido para Brasília, +2h)","jogos":{
+"SF":"qui 17/12 22h15","LAC":"qui 17/12 22h15",
+"SEA":"sáb 19/12 19h00","PHI":"sáb 19/12 19h00","CHI":"sáb 19/12 22h20","BUF":"sáb 19/12 22h20",
+"CIN":"dom 20/12 15h00","CAR":"dom 20/12 15h00","MIA":"dom 20/12 15h00","GB":"dom 20/12 15h00",
+"JAX":"dom 20/12 15h00","HOU":"dom 20/12 15h00","CLE":"dom 20/12 15h00","NYG":"dom 20/12 15h00",
+"IND":"dom 20/12 15h00","TEN":"dom 20/12 15h00","BAL":"dom 20/12 15h00","PIT":"dom 20/12 15h00",
+"NO":"dom 20/12 15h00","TB":"dom 20/12 15h00","ATL":"dom 20/12 15h00","WAS":"dom 20/12 15h00",
+"NYJ":"dom 20/12 18h05","ARI":"dom 20/12 18h05",
+"DEN":"dom 20/12 18h25","LV":"dom 20/12 18h25","DAL":"dom 20/12 18h25","LAR":"dom 20/12 18h25",
+"DET":"dom 20/12 22h20","MIN":"dom 20/12 22h20","NE":"seg 21/12 22h15","KC":"seg 21/12 22h15"}}
