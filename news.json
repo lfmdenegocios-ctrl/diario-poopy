@@ -1,5 +1,19 @@
 [
 {
+"id": "2026-12-15-devonta-smith",
+"tag": "nosso",
+"titulo": "DeVonta Smith listado como completo no relatório estimado",
+"texto": "DeVonta Smith foi listado como participante integral na terça-feira. Impacto: DeVonta Smith (WR) está no nosso elenco — titular.",
+"quando": "15/12/2026 22:38",
+"ts": "2026-12-15T22:38-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/devonta-smith-listed-full-estimated-013842493.html",
+"auto": true,
+"jogador": "DeVonta Smith",
+"titulo_en": "DeVonta Smith listed as full on estimated report",
+"pt": true
+},
+{
 "id": "2026-12-15-gavin-bartholomew",
 "tag": "nosso",
 "titulo": "Vikings coloca Andrew Van Ginkel, Gavin Bartholomew em IR",
@@ -68,6 +82,20 @@
 "jogador": "Tommy DeVito",
 "titulo_en": "Tommy DeVito: Not practicing Tuesday",
 "pt": false
+},
+{
+"id": "2026-12-15-dallas-goedert",
+"tag": "nosso",
+"titulo": "Dallas Goedert: listado como limitado no passo a passo de terça-feira",
+"texto": "Goedert (ombro) foi considerado um participante limitado no treino de terça-feira. Impacto: Dallas Goedert (TE) está no nosso elenco — banco.",
+"quando": "15/12/2026 02:10",
+"ts": "2026-12-15T02:10-03:00",
+"fonte": "RotoWire",
+"url": "https://www.rotowire.com//football/player/dallas-goedert-12860",
+"auto": true,
+"jogador": "Dallas Goedert",
+"titulo_en": "Dallas Goedert: Listed as limited in Tuesday's walkthrough",
+"pt": true
 },
 {
 "id": "2026-12-15-jaguars-steelers-mnf",
