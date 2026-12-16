@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-16-tony-pollard",
+"tag": "nosso",
+"titulo": "Cam Ward, Carnell Tate e Tony Polard se aproximando dos marcos do Titans",
+"texto": "Tennessee Titans QB Cam Ward, RB Tony Pollard e WR Carnell Tate estão se aproximando dos seguintes marcos. Impacto: Tony Pollard (RB) está no nosso elenco — titular.",
+"quando": "16/12/2026 11:30",
+"ts": "2026-12-16T11:30-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/cam-ward-carnell-tate-tony-143000244.html",
+"auto": true,
+"jogador": "Tony Pollard",
+"titulo_en": "Cam Ward, Carnell Tate, Tony Polard closing in on Titans milestones",
+"pt": true
+},
+{
+"id": "2026-12-16-boye-mafe",
+"tag": "liga",
+"titulo": "Bengals Film Room: Boye Mafe defende o prêmio de Jogador Defensivo do Ano",
+"texto": "Mafe aterroriza Patrick Mahomes e o Chiefs para se colocar firmemente na disputa por alguns prêmios da pós-temporada. Impacto: Boye Mafe é titular do The Golden Sheriffs, nosso adversário da semana.",
+"quando": "16/12/2026 11:05",
+"ts": "2026-12-16T11:05-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/bengals-film-room-boye-mafe-140500616.html",
+"auto": true,
+"jogador": "Boye Mafe",
+"titulo_en": "Bengals Film Room: Boye Mafe makes his case for Defensive Player of the Year",
+"pt": true
+},
+{
 "id": "2026-12-16-dallas-goedert",
 "tag": "nosso",
 "titulo": "Dallas Goedert listado como limitado enquanto busca retornar de lesão no ombro",
