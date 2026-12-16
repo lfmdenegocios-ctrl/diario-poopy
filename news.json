@@ -1,5 +1,19 @@
 [
 {
+"id": "2026-12-16-chuck-clark",
+"tag": "liga",
+"titulo": "A suspensão de um jogo do Chuck Clark é mantida em recurso",
+"texto": "O Lions ficará oficialmente sem safety Chuck Clark para o jogo de domingo contra o Vikings. Impacto: Chuck Clark é titular do Iron Vipers, nosso adversário da semana.",
+"quando": "16/12/2026 15:29",
+"ts": "2026-12-16T15:29-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/chuck-clark-one-game-suspension-182927887.html",
+"auto": true,
+"jogador": "Chuck Clark",
+"titulo_en": "Chuck Clark one-game suspension is upheld on appeal",
+"pt": true
+},
+{
 "id": "2026-12-16-malik-nabers",
 "tag": "liga",
 "titulo": "Quentin Johnston e Malik Nabers destacam os arquivos de regressão da semana 15",
@@ -203,6 +217,20 @@
 "auto": true,
 "jogador": "Spencer Rattler",
 "titulo_en": "Saints rule out Tyler Shough for Week 15",
+"pt": true
+},
+{
+"id": "2026-12-14-chuck-clark",
+"tag": "liga",
+"titulo": "Chuck Clark suspendeu 1 jogo pela NFL após luta, expulsão vs. Titans",
+"texto": "Chuck Clark foi expulso após socar JC Latham durante o jogo da Semana 14. Impacto: Chuck Clark é titular do Iron Vipers, nosso adversário da semana.",
+"quando": "14/12/2026 17:33",
+"ts": "2026-12-14T17:33-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/breaking-news/article/chuck-clark-suspended-1-game-by-nfl-after-fight-ejection-vs-titans-203307595.html",
+"auto": true,
+"jogador": "Chuck Clark",
+"titulo_en": "Chuck Clark suspended 1 game by NFL after fight, ejection vs. Titans",
 "pt": true
 },
 {
