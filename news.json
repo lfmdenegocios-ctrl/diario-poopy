@@ -1,5 +1,25 @@
 [
 {
+"id": "2026-12-18-ravens-relatorio-final",
+"tag": "nosso",
+"titulo": "Ravens: Mike Green e Madubuike questionáveis contra os Steelers",
+"texto": "Mike Green (pé) e Nnamdi Madubuike (posterior da coxa) treinaram limitados na sexta e estão questionáveis; Steelers sem Jack Sawyer e Sean Murphy-Bunting. Impacto: Green é titular nosso (DE/LB) — conferir inativos dom 13h30; R Mason Thomas (DE, banco) mantém a formação se ele sair. Madubuike é titular do Iron Vipers, nosso adversário.",
+"quando": "18/12/2026 17:35",
+"ts": "2026-12-18T17:35-03:00",
+"fonte": "Russell Street Report (relatório oficial dos Ravens)",
+"url": "https://russellstreetreport.com/2026/12/18/injury-report/injury-report-ravens-steelers-game-status-friday-5/"
+},
+{
+"id": "2026-12-18-hendrickson-ir",
+"tag": "nosso",
+"titulo": "Trey Hendrickson fora e vai para a injured reserve",
+"texto": "Os Ravens declararam Hendrickson (cotovelo) fora contra os Steelers e informaram que ele será colocado na IR. Impacto: está no nosso banco com status IR no Sleeper — dá para movê-lo para a vaga de IR e liberar uma vaga no elenco (hoje 34/34).",
+"quando": "18/12/2026 17:35",
+"ts": "2026-12-18T17:35-03:00",
+"fonte": "Russell Street Report (relatório oficial dos Ravens)",
+"url": "https://russellstreetreport.com/2026/12/18/injury-report/injury-report-ravens-steelers-game-status-friday-5/"
+},
+{
 "id": "2026-12-18-tony-pollard",
 "tag": "nosso",
 "titulo": "Tony Pollard liberado para a semana 15",
@@ -12,6 +32,16 @@
 "jogador": "Tony Pollard",
 "titulo_en": "Tony Pollard cleared for Week 15",
 "pt": true
+},
+{
+"id": "2026-12-18-elliss-questionavel",
+"tag": "nosso",
+"titulo": "Kaden Elliss questionável contra os Bucs; Pete Werner fora",
+"texto": "Relatório final: Elliss (posterior da coxa) treinou limitado na sexta e está questionável; Pete Werner e Barion Brown estão fora pelos Saints. Pelos Bucs, Antoine Winfield Jr. está fora e Tykee Smith treinou completo. Impacto: Elliss é titular nosso (LB) — conferir inativos dom 13h30; Danny Stutsman (NO, banco) é o substituto natural e mantém a formação. Sem Winfield, Keionte Scott (TB) pode ganhar snaps.",
+"quando": "18/12/2026 16:45",
+"ts": "2026-12-18T16:45-03:00",
+"fonte": "Tampa Bay Buccaneers (site oficial)",
+"url": "https://www.buccaneers.com/news/buccaneers-saints-injury-report-dec-18-week-15-2026"
 },
 {
 "id": "2026-12-18-justin-tucker",
@@ -56,20 +86,6 @@
 "pt": true
 },
 {
-"id": "2026-12-18-trey-hendrickson",
-"tag": "nosso",
-"titulo": "Penas soltas: Trey Hendrickson pode pousar em injured reserve",
-"texto": "Resumindo as últimas notícias e análises sobre o Baltimore Ravens! Impacto: Trey Hendrickson (DE/LB) está no nosso elenco — banco.",
-"quando": "18/12/2026 08:00",
-"ts": "2026-12-18T08:00-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/articles/loose-feathers-trey-hendrickson-could-110000554.html",
-"auto": true,
-"jogador": "Trey Hendrickson",
-"titulo_en": "Loose Feathers: Trey Hendrickson could land on injured reserve",
-"pt": true
-},
-{
 "id": "2026-12-18-shedeur-sanders",
 "tag": "liga",
 "titulo": "6 equipes, 6 falhas: onde Shedeur Sanders 'Browns e os aspirantes a wild card da NFL podem ficar aquém",
@@ -81,20 +97,6 @@
 "auto": true,
 "jogador": "Shedeur Sanders",
 "titulo_en": "6 teams, 6 flaws: Where Shedeur Sanders' Browns and NFL's wild-card hopefuls could fall short",
-"pt": true
-},
-{
-"id": "2026-12-17-mike-green",
-"tag": "nosso",
-"titulo": "Ravens adiciona Mike Green ao relatório de lesões, rebaixa Nnamdi Madubuike",
-"texto": "O Ravens pode ficar sem seus três melhores pass rushers no domingo contra o Steelers. Impacto: Mike Green (DE/LB) está no nosso elenco — titular.",
-"quando": "17/12/2026 22:42",
-"ts": "2026-12-17T22:42-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/articles/ravens-add-mike-green-injury-014249683.html",
-"auto": true,
-"jogador": "Mike Green",
-"titulo_en": "Ravens add Mike Green to injury report, downgrade Nnamdi Madubuike",
 "pt": true
 },
 {
@@ -154,16 +156,6 @@
 "pt": true
 },
 {
-"id": "2026-12-18-bucs-safeties",
-"tag": "nosso",
-"titulo": "Bucs: Antoine Winfield fora dos treinos e Tykee Smith limitado",
-"texto": "No relatório oficial de quinta, o S Antoine Winfield (tornozelo) não treinou pelo 2º dia e Tykee Smith (tornozelo) foi limitado. Impacto: se Winfield ficar fora, Keionte Scott (nosso CB/S) tende a ganhar snaps contra os Saints.",
-"quando": "17/12/2026 (hora não informada na fonte)",
-"ts": "2026-12-17T18:02-03:00",
-"fonte": "New Orleans Saints (relatório oficial de lesões)",
-"url": "https://www.neworleanssaints.com/news/injury-report-tampa-bay-buccaneers-vs-new-orleans-saints-2026-nfl-week-15-thursday"
-},
-{
 "id": "2026-12-18-hockenson-lp",
 "tag": "nosso",
 "titulo": "T.J. Hockenson volta a treinar (limitado) na quinta",
@@ -174,16 +166,6 @@
 "url": "https://www.vikings.com/news/lions-injury-report-week-15-2026-nfl-season"
 },
 {
-"id": "2026-12-18-elliss-dnp",
-"tag": "nosso",
-"titulo": "Kaden Elliss (posterior da coxa) não treina na quinta; Pete Werner também fora",
-"texto": "Relatório oficial dos Saints: Elliss passou de treino limitado na quarta para ausência na quinta; o LB Pete Werner (posterior) também não treinou nos dois dias. Impacto: Elliss é nosso LB titular (dom 20/12 15h00) e vira dúvida séria — sem Werner, Danny Stutsman (nosso) tende a jogar mais; ter Stutsman/Perkins prontos como troca.",
-"quando": "17/12/2026 (hora não informada na fonte)",
-"ts": "2026-12-17T18:00-03:00",
-"fonte": "New Orleans Saints (relatório oficial de lesões)",
-"url": "https://www.neworleanssaints.com/news/injury-report-tampa-bay-buccaneers-vs-new-orleans-saints-2026-nfl-week-15-thursday"
-},
-{
 "id": "2026-12-17-darius-cooper-out",
 "tag": "nosso",
 "titulo": "Darius Cooper (joelho) descartado pelos Eagles para a semana 15",
@@ -192,16 +174,6 @@
 "ts": "2026-12-17T17:59-03:00",
 "fonte": "NBC Sports/Rotoworld, com base no relatório de lesões dos Eagles",
 "url": "https://nbcsports.com/fantasy/football/player-news/2026-12-17/eagles-rule-out-darius-cooper-for-week-15"
-},
-{
-"id": "2026-12-17-ravens-green-fora-treino",
-"tag": "nosso",
-"titulo": "Mike Green e Trey Hendrickson fora do início do treino de quinta dos Ravens; Madubuike também ausente",
-"texto": "Green (nosso DE titular) não apareceu no início do treino desta quinta; Hendrickson (cotovelo) segue fora e Nnamdi Madubuike (DT do Iron Vipers, treinou completo na quarta) também não estava presente. Impacto: Green vira dúvida real para Ravens x Steelers (dom 20/12 15h00); Hendrickson não deve entrar no lugar dele. Ver relatório de sexta.",
-"quando": "17/12/2026 16:34",
-"ts": "2026-12-17T16:34-03:00",
-"fonte": "Baltimore Ravens (Ryan Mink)",
-"url": "https://www.baltimoreravens.com/news/ravens-steelers-injury-report-nate-wiggins-nnamdi-madubuike-mike-green-2026"
 },
 {
 "id": "2026-12-17-shedeur-sanders",
@@ -554,33 +526,5 @@
 "ts": "2026-12-15T01:12-03:00",
 "fonte": "Steelers.com (oficial)",
 "url": "https://www.steelers.com/news/steelers-fall-to-jaguars-27-9"
-},
-{
-"id": "2026-12-14-spencer-rattler",
-"tag": "liga",
-"titulo": "Saints descarta Tyler Shough para a semana 15",
-"texto": "Spencer Rattler ficará atrás do centro do Saints por pelo menos mais uma semana. Impacto: Spencer Rattler (QB, NO) está livre na liga e aparece no radar do Mercado.",
-"quando": "14/12/2026 18:54",
-"ts": "2026-12-14T18:54-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/articles/saints-rule-tyler-shough-week-215408885.html",
-"auto": true,
-"jogador": "Spencer Rattler",
-"titulo_en": "Saints rule out Tyler Shough for Week 15",
-"pt": true
-},
-{
-"id": "2026-12-14-chuck-clark",
-"tag": "liga",
-"titulo": "Chuck Clark suspendeu 1 jogo pela NFL após luta, expulsão vs. Titans",
-"texto": "Chuck Clark foi expulso após socar JC Latham durante o jogo da Semana 14. Impacto: Chuck Clark é titular do Iron Vipers, nosso adversário da semana.",
-"quando": "14/12/2026 17:33",
-"ts": "2026-12-14T17:33-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/breaking-news/article/chuck-clark-suspended-1-game-by-nfl-after-fight-ejection-vs-titans-203307595.html",
-"auto": true,
-"jogador": "Chuck Clark",
-"titulo_en": "Chuck Clark suspended 1 game by NFL after fight, ejection vs. Titans",
-"pt": true
 }
 ]
