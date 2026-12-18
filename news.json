@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-18-justin-tucker",
+"tag": "nosso",
+"titulo": "O Chiefs ainda pode voltar para Harrison Butker se o Justin Tucker falhar",
+"texto": "As opções de Kansas City no kicker ainda incluem o homem que foi eliminado nesta temporada. Impacto: Justin Tucker (K) está no nosso elenco — titular.",
+"quando": "18/12/2026 16:30",
+"ts": "2026-12-18T16:30-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/chiefs-could-still-back-harrison-193000813.html",
+"auto": true,
+"jogador": "Justin Tucker",
+"titulo_en": "The Chiefs could still go back to Harrison Butker if Justin Tucker fails",
+"pt": true
+},
+{
+"id": "2026-12-18-t-j-hockenson",
+"tag": "nosso",
+"titulo": "Vikings lista T.J. Hockenson como questionável para domingo à noite",
+"texto": "O Vikings emitiu apenas uma designação de lesão para o jogo de domingo à noite contra o Lions. Impacto: T.J. Hockenson (TE) está no nosso elenco — titular.",
+"quando": "18/12/2026 16:23",
+"ts": "2026-12-18T16:23-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/vikings-list-t-j-hockenson-192328930.html",
+"auto": true,
+"jogador": "T.J. Hockenson",
+"titulo_en": "Vikings list T.J. Hockenson as questionable for Sunday night",
+"pt": true
+},
+{
 "id": "2026-12-18-mason-rudolph",
 "tag": "liga",
 "titulo": "DK Metcalf explica a explosão lateral com Mason Rudolph: ‘As coisas não estão sendo executadas’",
