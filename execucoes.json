@@ -1,622 +1,632 @@
 [
- {
-  "inicio": "2026-12-03T10:13-03:00",
-  "fim": "2026-12-03T10:19-03:00",
-  "minutos": 6,
-  "buscas_web": 9,
-  "noticias_novas": 1,
-  "dados_ok": true,
-  "alerta": true,
-  "erro": null
- },
- {
-  "inicio": "2026-12-03T10:25-03:00",
-  "fim": "2026-12-03T10:26-03:00",
-  "minutos": 1,
-  "buscas_web": 1,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-03T11:26-03:00",
-  "fim": "2026-12-03T11:26-03:00",
-  "minutos": 1,
-  "buscas_web": 1,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-03T12:25-03:00",
-  "fim": "2026-12-03T12:26-03:00",
-  "minutos": 1,
-  "buscas_web": 1,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-03T14:25-03:00",
-  "fim": "2026-12-03T14:26-03:00",
-  "minutos": 1,
-  "buscas_web": 1,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-03T19:25-03:00",
-  "fim": "2026-12-03T19:26-03:00",
-  "minutos": 1,
-  "buscas_web": 1,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-04T08:25-03:00",
-  "fim": "2026-12-04T08:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-04T10:25-03:00",
-  "fim": "2026-12-04T10:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-04T14:25-03:00",
-  "fim": "2026-12-04T14:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-04T19:25-03:00",
-  "fim": "2026-12-04T19:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-05T08:25-03:00",
-  "fim": "2026-12-05T08:27-03:00",
-  "minutos": 2,
-  "buscas_web": 8,
-  "noticias_novas": 3,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-05T10:25-03:00",
-  "fim": "2026-12-05T10:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-05T14:25-03:00",
-  "fim": "2026-12-05T14:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-05T19:25-03:00",
-  "fim": "2026-12-05T19:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-06T08:25-03:00",
-  "fim": "2026-12-06T08:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-06T10:25-03:00",
-  "fim": "2026-12-06T10:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-06T14:25-03:00",
-  "fim": "2026-12-06T14:27-03:00",
-  "minutos": 2,
-  "buscas_web": 6,
-  "noticias_novas": 2,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-06T19:25-03:00",
-  "fim": "2026-12-06T19:26-03:00",
-  "minutos": 1,
-  "buscas_web": 3,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-07T08:25-03:00",
-  "fim": "2026-12-07T08:26-03:00",
-  "minutos": 1,
-  "buscas_web": 5,
-  "noticias_novas": 1,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-07T10:25-03:00",
-  "fim": "2026-12-07T10:26-03:00",
-  "minutos": 1,
-  "buscas_web": 5,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-07T14:25-03:00",
-  "fim": "2026-12-07T14:26-03:00",
-  "minutos": 1,
-  "buscas_web": 3,
-  "noticias_novas": 1,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-07T19:25-03:00",
-  "fim": "2026-12-07T19:28-03:00",
-  "minutos": 3,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-08T08:25-03:00",
-  "fim": "2026-12-08T08:26-03:00",
-  "minutos": 1,
-  "buscas_web": 5,
-  "noticias_novas": 1,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-08T10:25-03:00",
-  "fim": "2026-12-08T10:26-03:00",
-  "minutos": 1,
-  "buscas_web": 3,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-08T14:25-03:00",
-  "fim": "2026-12-08T14:27-03:00",
-  "minutos": 2,
-  "buscas_web": 7,
-  "noticias_novas": 1,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-08T19:25-03:00",
-  "fim": "2026-12-08T19:26-03:00",
-  "minutos": 1,
-  "buscas_web": 5,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-09T08:25-03:00",
-  "fim": "2026-12-09T08:26-03:00",
-  "minutos": 1,
-  "buscas_web": 5,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-09T10:25-03:00",
-  "fim": "2026-12-09T10:26-03:00",
-  "minutos": 3,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-09T14:25-03:00",
-  "fim": "2026-12-09T14:26-03:00",
-  "minutos": 1,
-  "buscas_web": 3,
-  "noticias_novas": 1,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-09T19:25-03:00",
-  "fim": "2026-12-09T19:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-10T08:25-03:00",
-  "fim": "2026-12-10T08:27-03:00",
-  "minutos": 2,
-  "buscas_web": 3,
-  "noticias_novas": 1,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-10T10:25-03:00",
-  "fim": "2026-12-10T10:26-03:00",
-  "minutos": 1,
-  "buscas_web": 3,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-10T14:25-03:00",
-  "fim": "2026-12-10T14:27-03:00",
-  "minutos": 2,
-  "buscas_web": 8,
-  "noticias_novas": 2,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-10T19:25-03:00",
-  "fim": "2026-12-10T19:26-03:00",
-  "minutos": 1,
-  "buscas_web": 5,
-  "noticias_novas": 2,
-  "dados_ok": true,
-  "alerta": true,
-  "erro": null
- },
- {
-  "inicio": "2026-12-11T08:25-03:00",
-  "fim": "2026-12-11T08:26-03:00",
-  "minutos": 1,
-  "buscas_web": 3,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-11T10:25-03:00",
-  "fim": "2026-12-11T10:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-11T14:25-03:00",
-  "fim": "2026-12-11T14:26-03:00",
-  "minutos": 1,
-  "buscas_web": 3,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-11T19:25-03:00",
-  "fim": "2026-12-11T19:26-03:00",
-  "minutos": 1,
-  "buscas_web": 1,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": true,
-  "erro": null
- },
- {
-  "inicio": "2026-12-12T08:25-03:00",
-  "fim": "2026-12-12T08:26-03:00",
-  "minutos": 1,
-  "buscas_web": 1,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-12T10:25-03:00",
-  "fim": "2026-12-12T10:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-12T14:25-03:00",
-  "fim": "2026-12-12T14:26-03:00",
-  "minutos": 1,
-  "buscas_web": 1,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-12T19:25-03:00",
-  "fim": "2026-12-12T19:26-03:00",
-  "minutos": 1,
-  "buscas_web": 1,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": true,
-  "erro": null
- },
- {
-  "inicio": "2026-12-13T08:25-03:00",
-  "fim": "2026-12-13T08:26-03:00",
-  "minutos": 1,
-  "buscas_web": 1,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": true,
-  "erro": null
- },
- {
-  "inicio": "2026-12-13T10:25-03:00",
-  "fim": "2026-12-13T10:26-03:00",
-  "minutos": 1,
-  "buscas_web": 1,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": true,
-  "erro": null
- },
- {
-  "inicio": "2026-12-13T14:25-03:00",
-  "fim": "2026-12-13T14:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-13T19:25-03:00",
-  "fim": "2026-12-13T19:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-14T08:25-03:00",
-  "fim": "2026-12-14T08:26-03:00",
-  "minutos": 1,
-  "buscas_web": 1,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-14T10:25-03:00",
-  "fim": "2026-12-14T10:29-03:00",
-  "minutos": 4,
-  "buscas_web": 1,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-14T14:25-03:00",
-  "fim": "2026-12-14T14:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 1,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-14T19:25-03:00",
-  "fim": "2026-12-14T19:26-03:00",
-  "minutos": 2,
-  "buscas_web": 5,
-  "noticias_novas": 1,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-15T08:25-03:00",
-  "fim": "2026-12-15T08:28-03:00",
-  "minutos": 3,
-  "buscas_web": 6,
-  "noticias_novas": 1,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": "build_data.py ajustado: semana 15 (playoffs) não carregava matchups; agora busca a semana atual e o adversário pela chave"
- },
- {
-  "inicio": "2026-12-15T10:25-03:00",
-  "fim": "2026-12-15T10:26-03:00",
-  "minutos": 1,
-  "buscas_web": 4,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-15T14:25-03:00",
-  "fim": "2026-12-15T14:27-03:00",
-  "minutos": 2,
-  "buscas_web": 5,
-  "noticias_novas": 4,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-15T19:25-03:00",
-  "fim": "2026-12-15T19:26-03:00",
-  "minutos": 1,
-  "buscas_web": 3,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-16T08:25-03:00",
-  "fim": "2026-12-16T08:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-16T10:25-03:00",
-  "fim": "2026-12-16T10:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-16T14:25-03:00",
-  "fim": "2026-12-16T14:26-03:00",
-  "minutos": 1,
-  "buscas_web": 2,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-16T19:25-03:00",
-  "fim": "2026-12-16T19:27-03:00",
-  "minutos": 2,
-  "buscas_web": 14,
-  "noticias_novas": 3,
-  "dados_ok": true,
-  "alerta": true,
-  "erro": null
- },
- {
-  "inicio": "2026-12-17T08:25-03:00",
-  "fim": "2026-12-17T08:29-03:00",
-  "minutos": 4,
-  "buscas_web": 3,
-  "noticias_novas": 1,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-17T10:25-03:00",
-  "fim": "2026-12-17T10:26-03:00",
-  "minutos": 1,
-  "buscas_web": 5,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-17T14:25-03:00",
-  "fim": "2026-12-17T14:26-03:00",
-  "minutos": 1,
-  "buscas_web": 3,
-  "noticias_novas": 0,
-  "dados_ok": true,
-  "alerta": false,
-  "erro": null
- },
- {
-  "inicio": "2026-12-17T19:25-03:00",
-  "fim": "2026-12-17T19:26-03:00",
-  "minutos": 1,
-  "buscas_web": 9,
-  "noticias_novas": 2,
-  "dados_ok": true,
-  "alerta": true,
-  "erro": null
- }
+{
+"inicio": "2026-12-03T10:13-03:00",
+"fim": "2026-12-03T10:19-03:00",
+"minutos": 6,
+"buscas_web": 9,
+"noticias_novas": 1,
+"dados_ok": true,
+"alerta": true,
+"erro": null
+},
+{
+"inicio": "2026-12-03T10:25-03:00",
+"fim": "2026-12-03T10:26-03:00",
+"minutos": 1,
+"buscas_web": 1,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-03T11:26-03:00",
+"fim": "2026-12-03T11:26-03:00",
+"minutos": 1,
+"buscas_web": 1,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-03T12:25-03:00",
+"fim": "2026-12-03T12:26-03:00",
+"minutos": 1,
+"buscas_web": 1,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-03T14:25-03:00",
+"fim": "2026-12-03T14:26-03:00",
+"minutos": 1,
+"buscas_web": 1,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-03T19:25-03:00",
+"fim": "2026-12-03T19:26-03:00",
+"minutos": 1,
+"buscas_web": 1,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-04T08:25-03:00",
+"fim": "2026-12-04T08:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-04T10:25-03:00",
+"fim": "2026-12-04T10:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-04T14:25-03:00",
+"fim": "2026-12-04T14:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-04T19:25-03:00",
+"fim": "2026-12-04T19:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-05T08:25-03:00",
+"fim": "2026-12-05T08:27-03:00",
+"minutos": 2,
+"buscas_web": 8,
+"noticias_novas": 3,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-05T10:25-03:00",
+"fim": "2026-12-05T10:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-05T14:25-03:00",
+"fim": "2026-12-05T14:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-05T19:25-03:00",
+"fim": "2026-12-05T19:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-06T08:25-03:00",
+"fim": "2026-12-06T08:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-06T10:25-03:00",
+"fim": "2026-12-06T10:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-06T14:25-03:00",
+"fim": "2026-12-06T14:27-03:00",
+"minutos": 2,
+"buscas_web": 6,
+"noticias_novas": 2,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-06T19:25-03:00",
+"fim": "2026-12-06T19:26-03:00",
+"minutos": 1,
+"buscas_web": 3,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-07T08:25-03:00",
+"fim": "2026-12-07T08:26-03:00",
+"minutos": 1,
+"buscas_web": 5,
+"noticias_novas": 1,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-07T10:25-03:00",
+"fim": "2026-12-07T10:26-03:00",
+"minutos": 1,
+"buscas_web": 5,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-07T14:25-03:00",
+"fim": "2026-12-07T14:26-03:00",
+"minutos": 1,
+"buscas_web": 3,
+"noticias_novas": 1,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-07T19:25-03:00",
+"fim": "2026-12-07T19:28-03:00",
+"minutos": 3,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-08T08:25-03:00",
+"fim": "2026-12-08T08:26-03:00",
+"minutos": 1,
+"buscas_web": 5,
+"noticias_novas": 1,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-08T10:25-03:00",
+"fim": "2026-12-08T10:26-03:00",
+"minutos": 1,
+"buscas_web": 3,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-08T14:25-03:00",
+"fim": "2026-12-08T14:27-03:00",
+"minutos": 2,
+"buscas_web": 7,
+"noticias_novas": 1,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-08T19:25-03:00",
+"fim": "2026-12-08T19:26-03:00",
+"minutos": 1,
+"buscas_web": 5,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-09T08:25-03:00",
+"fim": "2026-12-09T08:26-03:00",
+"minutos": 1,
+"buscas_web": 5,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-09T10:25-03:00",
+"fim": "2026-12-09T10:26-03:00",
+"minutos": 3,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-09T14:25-03:00",
+"fim": "2026-12-09T14:26-03:00",
+"minutos": 1,
+"buscas_web": 3,
+"noticias_novas": 1,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-09T19:25-03:00",
+"fim": "2026-12-09T19:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-10T08:25-03:00",
+"fim": "2026-12-10T08:27-03:00",
+"minutos": 2,
+"buscas_web": 3,
+"noticias_novas": 1,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-10T10:25-03:00",
+"fim": "2026-12-10T10:26-03:00",
+"minutos": 1,
+"buscas_web": 3,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-10T14:25-03:00",
+"fim": "2026-12-10T14:27-03:00",
+"minutos": 2,
+"buscas_web": 8,
+"noticias_novas": 2,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-10T19:25-03:00",
+"fim": "2026-12-10T19:26-03:00",
+"minutos": 1,
+"buscas_web": 5,
+"noticias_novas": 2,
+"dados_ok": true,
+"alerta": true,
+"erro": null
+},
+{
+"inicio": "2026-12-11T08:25-03:00",
+"fim": "2026-12-11T08:26-03:00",
+"minutos": 1,
+"buscas_web": 3,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-11T10:25-03:00",
+"fim": "2026-12-11T10:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-11T14:25-03:00",
+"fim": "2026-12-11T14:26-03:00",
+"minutos": 1,
+"buscas_web": 3,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-11T19:25-03:00",
+"fim": "2026-12-11T19:26-03:00",
+"minutos": 1,
+"buscas_web": 1,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": true,
+"erro": null
+},
+{
+"inicio": "2026-12-12T08:25-03:00",
+"fim": "2026-12-12T08:26-03:00",
+"minutos": 1,
+"buscas_web": 1,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-12T10:25-03:00",
+"fim": "2026-12-12T10:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-12T14:25-03:00",
+"fim": "2026-12-12T14:26-03:00",
+"minutos": 1,
+"buscas_web": 1,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-12T19:25-03:00",
+"fim": "2026-12-12T19:26-03:00",
+"minutos": 1,
+"buscas_web": 1,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": true,
+"erro": null
+},
+{
+"inicio": "2026-12-13T08:25-03:00",
+"fim": "2026-12-13T08:26-03:00",
+"minutos": 1,
+"buscas_web": 1,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": true,
+"erro": null
+},
+{
+"inicio": "2026-12-13T10:25-03:00",
+"fim": "2026-12-13T10:26-03:00",
+"minutos": 1,
+"buscas_web": 1,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": true,
+"erro": null
+},
+{
+"inicio": "2026-12-13T14:25-03:00",
+"fim": "2026-12-13T14:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-13T19:25-03:00",
+"fim": "2026-12-13T19:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-14T08:25-03:00",
+"fim": "2026-12-14T08:26-03:00",
+"minutos": 1,
+"buscas_web": 1,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-14T10:25-03:00",
+"fim": "2026-12-14T10:29-03:00",
+"minutos": 4,
+"buscas_web": 1,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-14T14:25-03:00",
+"fim": "2026-12-14T14:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 1,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-14T19:25-03:00",
+"fim": "2026-12-14T19:26-03:00",
+"minutos": 2,
+"buscas_web": 5,
+"noticias_novas": 1,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-15T08:25-03:00",
+"fim": "2026-12-15T08:28-03:00",
+"minutos": 3,
+"buscas_web": 6,
+"noticias_novas": 1,
+"dados_ok": true,
+"alerta": false,
+"erro": "build_data.py ajustado: semana 15 (playoffs) não carregava matchups; agora busca a semana atual e o adversário pela chave"
+},
+{
+"inicio": "2026-12-15T10:25-03:00",
+"fim": "2026-12-15T10:26-03:00",
+"minutos": 1,
+"buscas_web": 4,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-15T14:25-03:00",
+"fim": "2026-12-15T14:27-03:00",
+"minutos": 2,
+"buscas_web": 5,
+"noticias_novas": 4,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-15T19:25-03:00",
+"fim": "2026-12-15T19:26-03:00",
+"minutos": 1,
+"buscas_web": 3,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-16T08:25-03:00",
+"fim": "2026-12-16T08:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-16T10:25-03:00",
+"fim": "2026-12-16T10:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-16T14:25-03:00",
+"fim": "2026-12-16T14:26-03:00",
+"minutos": 1,
+"buscas_web": 2,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-16T19:25-03:00",
+"fim": "2026-12-16T19:27-03:00",
+"minutos": 2,
+"buscas_web": 14,
+"noticias_novas": 3,
+"dados_ok": true,
+"alerta": true,
+"erro": null
+},
+{
+"inicio": "2026-12-17T08:25-03:00",
+"fim": "2026-12-17T08:29-03:00",
+"minutos": 4,
+"buscas_web": 3,
+"noticias_novas": 1,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-17T10:25-03:00",
+"fim": "2026-12-17T10:26-03:00",
+"minutos": 1,
+"buscas_web": 5,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-17T14:25-03:00",
+"fim": "2026-12-17T14:26-03:00",
+"minutos": 1,
+"buscas_web": 3,
+"noticias_novas": 0,
+"dados_ok": true,
+"alerta": false,
+"erro": null
+},
+{
+"inicio": "2026-12-17T19:25-03:00",
+"fim": "2026-12-17T19:26-03:00",
+"minutos": 1,
+"buscas_web": 9,
+"noticias_novas": 2,
+"dados_ok": true,
+"alerta": true,
+"erro": null
+},
+{
+"inicio": "2026-12-18T08:25-03:00",
+"fim": "2026-12-18T08:27-03:00",
+"minutos": 2,
+"buscas_web": 8,
+"noticias_novas": 3,
+"dados_ok": true,
+"alerta": true,
+"erro": null
+}
 ]

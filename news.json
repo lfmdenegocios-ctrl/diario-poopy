@@ -1,5 +1,35 @@
 [
 {
+"id": "2026-12-18-elliss-dnp",
+"tag": "nosso",
+"titulo": "Kaden Elliss (posterior da coxa) não treina na quinta; Pete Werner também fora",
+"texto": "Relatório oficial dos Saints: Elliss passou de treino limitado na quarta para ausência na quinta; o LB Pete Werner (posterior) também não treinou nos dois dias. Impacto: Elliss é nosso LB titular (dom 20/12 15h00) e vira dúvida séria — sem Werner, Danny Stutsman (nosso) tende a jogar mais; ter Stutsman/Perkins prontos como troca.",
+"quando": "17/12/2026 (hora não informada na fonte)",
+"ts": "2026-12-17T18:00-03:00",
+"fonte": "New Orleans Saints (relatório oficial de lesões)",
+"url": "https://www.neworleanssaints.com/news/injury-report-tampa-bay-buccaneers-vs-new-orleans-saints-2026-nfl-week-15-thursday"
+},
+{
+"id": "2026-12-18-hockenson-lp",
+"tag": "nosso",
+"titulo": "T.J. Hockenson volta a treinar (limitado) na quinta",
+"texto": "Relatório oficial dos Vikings: Hockenson (peito/doença) foi DNP na quarta e limitado na quinta. Impacto: nosso TE titular (dom 20/12 22h20) segue Questionable, mas com tendência de jogar; conferir o relatório de sexta.",
+"quando": "17/12/2026 (hora não informada na fonte)",
+"ts": "2026-12-17T18:01-03:00",
+"fonte": "Minnesota Vikings (relatório oficial de lesões)",
+"url": "https://www.vikings.com/news/lions-injury-report-week-15-2026-nfl-season"
+},
+{
+"id": "2026-12-18-bucs-safeties",
+"tag": "nosso",
+"titulo": "Bucs: Antoine Winfield fora dos treinos e Tykee Smith limitado",
+"texto": "No relatório oficial de quinta, o S Antoine Winfield (tornozelo) não treinou pelo 2º dia e Tykee Smith (tornozelo) foi limitado. Impacto: se Winfield ficar fora, Keionte Scott (nosso CB/S) tende a ganhar snaps contra os Saints.",
+"quando": "17/12/2026 (hora não informada na fonte)",
+"ts": "2026-12-17T18:02-03:00",
+"fonte": "New Orleans Saints (relatório oficial de lesões)",
+"url": "https://www.neworleanssaints.com/news/injury-report-tampa-bay-buccaneers-vs-new-orleans-saints-2026-nfl-week-15-thursday"
+},
+{
 "id": "2026-12-18-shedeur-sanders",
 "tag": "liga",
 "titulo": "6 equipes, 6 falhas: onde Shedeur Sanders 'Browns e os aspirantes a wild card da NFL podem ficar aquém",
@@ -495,116 +525,6 @@
 "auto": true,
 "jogador": "Jacoby Brissett",
 "titulo_en": "Ravens Snap Count Analysis, Week 14: Young players flash despite another bad loss",
-"pt": true
-},
-{
-"id": "2026-12-14-devonta-smith",
-"tag": "nosso",
-"titulo": "Winners and losers: Jaxon Smith-Njigba, Chuba Hubbard come up big",
-"texto": "Jaxon Smith-Njigba, Chuba Hubbard and Josh Allen propelled fantasy teams in Week 14, while Kenneth Walker III and DeVonta Smith were among the biggest disappointments. Impacto: DeVonta Smith (WR) está no nosso elenco — titular.",
-"quando": "14/12/2026 14:07",
-"ts": "2026-12-14T14:07-03:00",
-"fonte": "ESPN",
-"url": "https://www.espn.com/fantasy/football/story/_/page/FFSundayHighLows-50774344/nfl-week-14-fantasy-football-winners-losers-injuries-rankings-more",
-"auto": true,
-"jogador": "DeVonta Smith",
-"titulo_en": "Winners and losers: Jaxon Smith-Njigba, Chuba Hubbard come up big",
-"pt": false
-},
-{
-"id": "2026-12-14-ty-okada",
-"tag": "liga",
-"titulo": "Ty Okada (S, SEA) fratura osso da perna; Seahawks veem chance de volta nesta temporada",
-"texto": "Mike Macdonald disse na segunda que Okada fraturou um osso da perna na vitória sobre os Giants, mas pode voltar ainda em 2026. Impacto: Okada é do Steel Legions, nosso rival direto na divisão — perde um S para os próximos jogos.",
-"quando": "14/12/2026 (hora não informada na fonte)",
-"ts": "2026-12-14T12:00-03:00",
-"fonte": "NFL.com (declaração de Mike Macdonald)",
-"url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-14"
-},
-{
-"id": "2026-12-14-tommy-devito",
-"tag": "liga",
-"titulo": "Vrabel otimista: Tommy DeVito (costela) deve estar disponível na semana 15",
-"texto": "Mike Vrabel disse à rádio WEEI que está otimista com DeVito para enfrentar o Kansas City na segunda (21/12, 22h15). Impacto: DeVito (QB, NE) segue livre e no radar do Mercado, mas não supera Bryce Young; só interessa como reserva.",
-"quando": "14/12/2026 (hora não informada na fonte)",
-"ts": "2026-12-14T12:00-03:00",
-"fonte": "NFL.com (Mike Vrabel à WEEI)",
-"url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-14"
-},
-{
-"id": "2026-12-14-christian-barmore",
-"tag": "liga",
-"titulo": "Patriots dispensam DT Christian Barmore; ele vai para waivers da NFL",
-"texto": "Saída por decisão mútua, segundo Ian Rapoport: 2 jogos como titular em 11, 4,5 sacks e 9 QB hits. Impacto: Barmore é do Green Pigs - Parmerinha; sem time na NFL até ser reclamado, vale acompanhar onde cai antes de pensar em DT.",
-"quando": "14/12/2026 (hora não informada na fonte)",
-"ts": "2026-12-14T12:00-03:00",
-"fonte": "Ian Rapoport (NFL Network) via NFL.com",
-"url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-14"
-},
-{
-"id": "2026-12-14-kraft-bush",
-"tag": "liga",
-"titulo": "Tucker Kraft (TE, GB) e Devin Bush (LB, CHI) com lesões que encerram a temporada",
-"texto": "Rapoport: Kraft rompeu o MCL e deve passar por cirurgia; Bush rompeu o ACL na vitória dos Bears sobre Miami. Impacto: baixas para Monthanos Dust Makers (Kraft) e Iron Vipers (Bush) na reta final; nada muda para nós.",
-"quando": "14/12/2026 (hora não informada na fonte)",
-"ts": "2026-12-14T12:00-03:00",
-"fonte": "Ian Rapoport (NFL Network) via NFL.com",
-"url": "https://www.nfl.com/news/nfl-news-roundup-latest-league-updates-from-monday-dec-14"
-},
-{
-"id": "2026-12-14-tommy-devito",
-"tag": "liga",
-"titulo": "Opiniões de Vikes: Jacob Thomas deveria ver o campo mais contra Detroit?",
-"texto": "O Minnesota Vikings escapou do Gillette Stadium com uma vitória por 10-9 na noite de quinta-feira, e foi o novato não draftado safety Jacob Thomas quem selou o acordo. Impacto: Tommy DeVito (QB, NE) está livre na liga e aparece no radar do Mercado.",
-"quando": "14/12/2026 11:47",
-"ts": "2026-12-14T11:47-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/articles/vikes-views-jacob-thomas-see-144723138.html",
-"auto": true,
-"jogador": "Tommy DeVito",
-"titulo_en": "Vikes Views: Should Jacob Thomas See the Field More Against Detroit?",
-"pt": true
-},
-{
-"id": "2026-12-14-ed-oliver",
-"tag": "liga",
-"titulo": "Ed Oliver: Não acorde Josh Allen se você não estiver pronto para lidar com ele",
-"texto": "Depois que Bills quarterback Josh Allen foi parado em um par de tênis perto da end zone no final da derrota de Buffalo na semana 13 para o Patriots, ele disse aos repórteres que… Impacto: Ed Oliver é titular do Holy Cows, nosso adversário da semana.",
-"quando": "14/12/2026 08:57",
-"ts": "2026-12-14T08:57-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/articles/ed-oliver-dont-wake-josh-115758717.html",
-"auto": true,
-"jogador": "Ed Oliver",
-"titulo_en": "Ed Oliver: Don't wake Josh Allen up if you're not ready to deal with him",
-"pt": true
-},
-{
-"id": "2026-12-13-andy-dalton",
-"tag": "liga",
-"titulo": "Falcons planeja ficar com Andy Dalton como QB na semana 15",
-"texto": "O Falcons não está planejando outra mudança no quarterback na semana 15. Impacto: Andy Dalton (QB, ATL) está livre na liga e aparece no radar do Mercado.",
-"quando": "13/12/2026 20:32",
-"ts": "2026-12-13T20:32-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/articles/falcons-plan-stick-andy-dalton-233202111.html",
-"auto": true,
-"jogador": "Andy Dalton",
-"titulo_en": "Falcons plan to stick with Andy Dalton as QB in Week 15",
-"pt": true
-},
-{
-"id": "2026-12-13-tony-pollard",
-"tag": "nosso",
-"titulo": "Tony Pollard contabiliza dois touchdowns na semana 14",
-"texto": "Titans RB Tony Pollard registra um touchdown acelerado e um touchdown recebido na Semana 14 Impacto: Tony Pollard (RB) está no nosso elenco — titular.",
-"quando": "13/12/2026 18:37",
-"ts": "2026-12-13T18:37-03:00",
-"fonte": "Yahoo Sports",
-"url": "https://sports.yahoo.com/nfl/articles/tony-pollard-accounts-two-touchdowns-213707968.html",
-"auto": true,
-"jogador": "Tony Pollard",
-"titulo_en": "Tony Pollard accounts for two touchdowns in Week 14",
 "pt": true
 }
 ]
