@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-17-mike-green",
+"tag": "nosso",
+"titulo": "Ravens adiciona Mike Green ao relatório de lesões, rebaixa Nnamdi Madubuike",
+"texto": "O Ravens pode ficar sem seus três melhores pass rushers no domingo contra o Steelers. Impacto: Mike Green (DE/LB) está no nosso elenco — titular.",
+"quando": "17/12/2026 22:42",
+"ts": "2026-12-17T22:42-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/ravens-add-mike-green-injury-014249683.html",
+"auto": true,
+"jogador": "Mike Green",
+"titulo_en": "Ravens add Mike Green to injury report, downgrade Nnamdi Madubuike",
+"pt": true
+},
+{
+"id": "2026-12-17-jaylen-waddle",
+"tag": "nosso",
+"titulo": "Treino completo para Jaylen Waddle quinta-feira",
+"texto": "Denver Broncos WR Jaylen Waddle treina totalmente na quinta-feira Impacto: Jaylen Waddle (WR) está no nosso elenco — titular.",
+"quando": "17/12/2026 22:41",
+"ts": "2026-12-17T22:41-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/full-practice-jaylen-waddle-thursday-014158928.html",
+"auto": true,
+"jogador": "Jaylen Waddle",
+"titulo_en": "Full practice for Jaylen Waddle Thursday",
+"pt": true
+},
+{
 "id": "2026-12-17-denzel-ward",
 "tag": "liga",
 "titulo": "Cleveland Browns CB Denzel Ward está tendo uma temporada histórica",
