@@ -1,33 +1,17 @@
 [
 {
-"id": "2026-12-18-elliss-dnp",
+"id": "2026-12-18-trey-hendrickson",
 "tag": "nosso",
-"titulo": "Kaden Elliss (posterior da coxa) não treina na quinta; Pete Werner também fora",
-"texto": "Relatório oficial dos Saints: Elliss passou de treino limitado na quarta para ausência na quinta; o LB Pete Werner (posterior) também não treinou nos dois dias. Impacto: Elliss é nosso LB titular (dom 20/12 15h00) e vira dúvida séria — sem Werner, Danny Stutsman (nosso) tende a jogar mais; ter Stutsman/Perkins prontos como troca.",
-"quando": "17/12/2026 (hora não informada na fonte)",
-"ts": "2026-12-17T18:00-03:00",
-"fonte": "New Orleans Saints (relatório oficial de lesões)",
-"url": "https://www.neworleanssaints.com/news/injury-report-tampa-bay-buccaneers-vs-new-orleans-saints-2026-nfl-week-15-thursday"
-},
-{
-"id": "2026-12-18-hockenson-lp",
-"tag": "nosso",
-"titulo": "T.J. Hockenson volta a treinar (limitado) na quinta",
-"texto": "Relatório oficial dos Vikings: Hockenson (peito/doença) foi DNP na quarta e limitado na quinta. Impacto: nosso TE titular (dom 20/12 22h20) segue Questionable, mas com tendência de jogar; conferir o relatório de sexta.",
-"quando": "17/12/2026 (hora não informada na fonte)",
-"ts": "2026-12-17T18:01-03:00",
-"fonte": "Minnesota Vikings (relatório oficial de lesões)",
-"url": "https://www.vikings.com/news/lions-injury-report-week-15-2026-nfl-season"
-},
-{
-"id": "2026-12-18-bucs-safeties",
-"tag": "nosso",
-"titulo": "Bucs: Antoine Winfield fora dos treinos e Tykee Smith limitado",
-"texto": "No relatório oficial de quinta, o S Antoine Winfield (tornozelo) não treinou pelo 2º dia e Tykee Smith (tornozelo) foi limitado. Impacto: se Winfield ficar fora, Keionte Scott (nosso CB/S) tende a ganhar snaps contra os Saints.",
-"quando": "17/12/2026 (hora não informada na fonte)",
-"ts": "2026-12-17T18:02-03:00",
-"fonte": "New Orleans Saints (relatório oficial de lesões)",
-"url": "https://www.neworleanssaints.com/news/injury-report-tampa-bay-buccaneers-vs-new-orleans-saints-2026-nfl-week-15-thursday"
+"titulo": "Penas soltas: Trey Hendrickson pode pousar em injured reserve",
+"texto": "Resumindo as últimas notícias e análises sobre o Baltimore Ravens! Impacto: Trey Hendrickson (DE/LB) está no nosso elenco — banco.",
+"quando": "18/12/2026 08:00",
+"ts": "2026-12-18T08:00-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/loose-feathers-trey-hendrickson-could-110000554.html",
+"auto": true,
+"jogador": "Trey Hendrickson",
+"titulo_en": "Loose Feathers: Trey Hendrickson could land on injured reserve",
+"pt": true
 },
 {
 "id": "2026-12-18-shedeur-sanders",
@@ -112,6 +96,36 @@
 "jogador": "Dallas Goedert",
 "titulo_en": "Dallas Goedert ruled out, won't return vs. Seahawks on Saturday",
 "pt": true
+},
+{
+"id": "2026-12-18-bucs-safeties",
+"tag": "nosso",
+"titulo": "Bucs: Antoine Winfield fora dos treinos e Tykee Smith limitado",
+"texto": "No relatório oficial de quinta, o S Antoine Winfield (tornozelo) não treinou pelo 2º dia e Tykee Smith (tornozelo) foi limitado. Impacto: se Winfield ficar fora, Keionte Scott (nosso CB/S) tende a ganhar snaps contra os Saints.",
+"quando": "17/12/2026 (hora não informada na fonte)",
+"ts": "2026-12-17T18:02-03:00",
+"fonte": "New Orleans Saints (relatório oficial de lesões)",
+"url": "https://www.neworleanssaints.com/news/injury-report-tampa-bay-buccaneers-vs-new-orleans-saints-2026-nfl-week-15-thursday"
+},
+{
+"id": "2026-12-18-hockenson-lp",
+"tag": "nosso",
+"titulo": "T.J. Hockenson volta a treinar (limitado) na quinta",
+"texto": "Relatório oficial dos Vikings: Hockenson (peito/doença) foi DNP na quarta e limitado na quinta. Impacto: nosso TE titular (dom 20/12 22h20) segue Questionable, mas com tendência de jogar; conferir o relatório de sexta.",
+"quando": "17/12/2026 (hora não informada na fonte)",
+"ts": "2026-12-17T18:01-03:00",
+"fonte": "Minnesota Vikings (relatório oficial de lesões)",
+"url": "https://www.vikings.com/news/lions-injury-report-week-15-2026-nfl-season"
+},
+{
+"id": "2026-12-18-elliss-dnp",
+"tag": "nosso",
+"titulo": "Kaden Elliss (posterior da coxa) não treina na quinta; Pete Werner também fora",
+"texto": "Relatório oficial dos Saints: Elliss passou de treino limitado na quarta para ausência na quinta; o LB Pete Werner (posterior) também não treinou nos dois dias. Impacto: Elliss é nosso LB titular (dom 20/12 15h00) e vira dúvida séria — sem Werner, Danny Stutsman (nosso) tende a jogar mais; ter Stutsman/Perkins prontos como troca.",
+"quando": "17/12/2026 (hora não informada na fonte)",
+"ts": "2026-12-17T18:00-03:00",
+"fonte": "New Orleans Saints (relatório oficial de lesões)",
+"url": "https://www.neworleanssaints.com/news/injury-report-tampa-bay-buccaneers-vs-new-orleans-saints-2026-nfl-week-15-thursday"
 },
 {
 "id": "2026-12-17-darius-cooper-out",
