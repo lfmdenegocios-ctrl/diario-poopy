@@ -1,5 +1,47 @@
 [
 {
+"id": "2026-12-19-bryce-young",
+"tag": "nosso",
+"titulo": "Os segredos do sucesso ofensivo do Carolina Panthers nesta temporada",
+"texto": "Bryce Young está lançando a bola mais rápido, as corridas fora da zona de Chuba Hubbard decolaram e o ajuste de 11 funcionários de Brad Idzik deixou Carolina em 7-6 e em quarto lugar ... Impacto: Bryce Young (QB) está no nosso elenco — titular.",
+"quando": "19/12/2026 16:33",
+"ts": "2026-12-19T16:33-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/secrets-carolina-panthers-offensive-success-193351937.html",
+"auto": true,
+"jogador": "Bryce Young",
+"titulo_en": "The secrets to the Carolina Panthers’ offensive success this season",
+"pt": true
+},
+{
+"id": "2026-12-19-demarcco-hellams",
+"tag": "liga",
+"titulo": "Relatório de lesão Falcons vs. Commanders: DeMarcco Hellams questionável para jogar no domingo",
+"texto": "O Falcons tem uma lista mais curta de jogadores questionáveis ​​esta semana. Impacto: DeMarcco Hellams (DB, ATL) está livre na liga e aparece no radar do Mercado.",
+"quando": "19/12/2026 16:03",
+"ts": "2026-12-19T16:03-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/falcons-vs-commanders-injury-report-190334705.html",
+"auto": true,
+"jogador": "DeMarcco Hellams",
+"titulo_en": "Falcons vs. Commanders injury report: DeMarcco Hellams questionable to play on Sunday",
+"pt": true
+},
+{
+"id": "2026-12-19-nick-cross",
+"tag": "nosso",
+"titulo": "Bill Croskey-Merritt entre os cinco Commanders-chave para derrotar o Falcons no confronto vital da semana 15",
+"texto": "Conte Bill Croskey-Merritt, Lucas Patrick e Nick Cross entre Commanders que devem jogar bem para vencer Falcons Impacto: Nick Cross (S) está no nosso elenco — titular.",
+"quando": "19/12/2026 16:00",
+"ts": "2026-12-19T16:00-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/bill-croskey-merritt-among-five-190000369.html",
+"auto": true,
+"jogador": "Nick Cross",
+"titulo_en": "Bill Croskey-Merritt among five Commanders key to beating the Falcons in vital Week 15 matchup",
+"pt": true
+},
+{
 "id": "2026-12-19-zach-ertz",
 "tag": "liga",
 "titulo": "Eagles News: Zach Ertz talks about Harold Carmichael’s greatness",
