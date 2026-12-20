@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-20-andy-dalton",
+"tag": "liga",
+"titulo": "Falcons empata Commanders 7-7 na passagem Andy Dalton TD",
+"texto": "Os Falcons estão finalmente no conselho em Washington. Impacto: Andy Dalton (QB, ATL) está livre na liga e aparece no radar do Mercado.",
+"quando": "20/12/2026 16:53",
+"ts": "2026-12-20T16:53-03:00",
+"fonte": "ProFootballTalk",
+"url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/falcons-tie-commanders-7-7-on-andy-dalton-td-pass",
+"auto": true,
+"jogador": "Andy Dalton",
+"titulo_en": "Falcons tie Commanders 7-7 on Andy Dalton TD pass",
+"pt": true
+},
+{
+"id": "2026-12-20-mason-rudolph",
+"tag": "liga",
+"titulo": "A corrida TD de 6 jardas do Mason Rudolph dá ao Steelers uma vantagem de 10-7 no intervalo sobre o Ravens",
+"texto": "Tem sido uma luta de rock à moda antiga do AFC North no primeiro tempo entre Steelers e Ravens, com um touchdown tardio executado por Mason Rudolph dando a Pittsburgh um 10-7… Impacto: Mason Rudolph (QB, PIT) está livre na liga e aparece no radar do Mercado.",
+"quando": "20/12/2026 16:42",
+"ts": "2026-12-20T16:42-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/mason-rudolph-6-yard-td-194208247.html",
+"auto": true,
+"jogador": "Mason Rudolph",
+"titulo_en": "Mason Rudolph 6-yard TD run gives Steelers 10-7 halftime lead over Ravens",
+"pt": true
+},
+{
 "id": "2026-12-20-barion-brown",
 "tag": "nosso",
 "titulo": "New Orleans Saints x Tampa Bay Buccaneers Game Day Inativos: Barion Brown de WR e Bryce Lance descartados",
@@ -39,6 +67,20 @@
 "auto": true,
 "jogador": "Shedeur Sanders",
 "titulo_en": "Browns vs. Giants live updates, inactives, where to watch: Shedeur Sanders, J.J. McCarthy square off with playoff stakes in Week 15",
+"pt": true
+},
+{
+"id": "2026-12-20-jacory-croskey-merritt",
+"tag": "liga",
+"titulo": "Jacory Croskey-Merritt: Liberado para retornar no domingo",
+"texto": "Croskey-Merritt foi avaliado por uma concussão e liberado para retornar ao jogo de domingo contra o Falcons, relata John Keim, da ESPN.com. Impacto: Jacory Croskey-Merritt é titular do Iron Vipers, nosso adversário da semana.",
+"quando": "20/12/2026 08:53",
+"ts": "2026-12-20T08:53-03:00",
+"fonte": "RotoWire",
+"url": "https://www.rotowire.com//football/player/jacory-croskey-merritt-18811",
+"auto": true,
+"jogador": "Jacory Croskey-Merritt",
+"titulo_en": "Jacory Croskey-Merritt: Cleared to return Sunday",
 "pt": true
 },
 {
