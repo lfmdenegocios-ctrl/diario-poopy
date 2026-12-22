@@ -1,5 +1,19 @@
 [
 {
+"id": "2026-12-22-tommy-devito",
+"tag": "liga",
+"titulo": "Patriots flexionou para o jogo do horário nobre contra Broncos na semana 17 após vitória no último segundo sobre Chiefs",
+"texto": "Tommy DeVito rendeu ao Patriots outro jogo no horário nobre depois de levar o time à vitória na semana 15. Impacto: Tommy DeVito (QB, NE) está livre na liga e aparece no radar do Mercado.",
+"quando": "22/12/2026 13:51",
+"ts": "2026-12-22T13:51-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/breaking-news/article/patriots-flexed-into-primetime-game-vs-broncos-in-week-17-after-last-second-win-over-chiefs-165141964.html",
+"auto": true,
+"jogador": "Tommy DeVito",
+"titulo_en": "Patriots flexed into primetime game vs. Broncos in Week 17 after last-second win over Chiefs",
+"pt": true
+},
+{
 "id": "2026-12-22-spencer-rattler",
 "tag": "liga",
 "titulo": "O Saints poderia ter uma polêmica QB em mãos nesta entressafra?",
@@ -82,6 +96,20 @@
 "jogador": "Jacoby Brissett",
 "titulo_en": "Jesse Minter does not rule out playing Joe Fagnano at QB in last three weeks",
 "pt": false
+},
+{
+"id": "2026-12-21-tommy-devito",
+"tag": "liga",
+"titulo": "O Tommy DeVito jogará contra o Chiefs? Patriots QB listado como questionável antes do confronto ‘MNF’",
+"texto": "DeVito sofreu a lesão durante a derrota da Semana 14 da Nova Inglaterra para o Vikings Impacto: Tommy DeVito (QB, NE) está livre na liga e aparece no radar do Mercado.",
+"quando": "21/12/2026 12:49",
+"ts": "2026-12-21T12:49-03:00",
+"fonte": "CBS Sports",
+"url": "https://www.cbssports.com/nfl/news/will-tommy-devito-play-vs-chiefs-patriots-monday-night-football/",
+"auto": true,
+"jogador": "Tommy DeVito",
+"titulo_en": "Will Tommy DeVito play vs. the Chiefs? Patriots QB listed as questionable ahead of 'MNF' matchup",
+"pt": true
 },
 {
 "id": "2026-12-21-shedeur-sanders",
