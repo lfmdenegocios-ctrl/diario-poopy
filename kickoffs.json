@@ -1,10 +1,2 @@
-{"semana":15,"fonte":"Pro Football Reference (horário ET convertido para Brasília, +2h)","jogos":{
-"SF":"qui 17/12 22h15","LAC":"qui 17/12 22h15",
-"SEA":"sáb 19/12 19h00","PHI":"sáb 19/12 19h00","CHI":"sáb 19/12 22h20","BUF":"sáb 19/12 22h20",
-"CIN":"dom 20/12 15h00","CAR":"dom 20/12 15h00","MIA":"dom 20/12 15h00","GB":"dom 20/12 15h00",
-"JAX":"dom 20/12 15h00","HOU":"dom 20/12 15h00","CLE":"dom 20/12 15h00","NYG":"dom 20/12 15h00",
-"IND":"dom 20/12 15h00","TEN":"dom 20/12 15h00","BAL":"dom 20/12 15h00","PIT":"dom 20/12 15h00",
-"NO":"dom 20/12 15h00","TB":"dom 20/12 15h00","ATL":"dom 20/12 15h00","WAS":"dom 20/12 15h00",
-"NYJ":"dom 20/12 18h05","ARI":"dom 20/12 18h05",
-"DEN":"dom 20/12 18h25","LV":"dom 20/12 18h25","DAL":"dom 20/12 18h25","LAR":"dom 20/12 18h25",
-"DET":"dom 20/12 22h20","MIN":"dom 20/12 22h20","NE":"seg 21/12 22h15","KC":"seg 21/12 22h15"}}
+{"semana": 16, "fonte": "Pro Football Reference (horário ET convertido para Brasília, +2h)", "jogos":{
+"HOU": "qui 24/12 22h15", "PHI": "qui 24/12 22h15", "GB": "sex 25/12 15h00", "CHI": "sex 25/12 15h00", "BUF": "sex 25/12 18h30", "DEN": "sex 25/12 18h30", "LAR": "sex 25/12 22h15", "SEA": "sex 25/12 22h15", "TB": "dom 27/12 15h00", "ATL": "dom 27/12 15h00", "CIN": "dom 27/12 15h00", "IND": "dom 27/12 15h00", "LAC": "dom 27/12 15h00", "MIA": "dom 27/12 15h00", "WAS": "dom 27/12 15h00", "MIN": "dom 27/12 15h00", "ARI": "dom 27/12 15h00", "NO": "dom 27/12 15h00", "NE": "dom 27/12 15h00", "NYJ": "dom 27/12 15h00", "CAR": "dom 27/12 15h00", "PIT": "dom 27/12 15h00", "CLE": "dom 27/12 15h00", "BAL": "dom 27/12 15h00", "TEN": "dom 27/12 18h05", "LV": "dom 27/12 18h05", "SF": "dom 27/12 18h25", "KC": "dom 27/12 18h25", "JAX": "dom 27/12 22h20", "DAL": "dom 27/12 22h20", "NYG": "seg 28/12 22h15", "DET": "seg 28/12 22h15"}}
