@@ -431,10 +431,10 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <div class="card rv"><h3 style="font-size:22px">Cap de 2027 por time</h3><p class="note" style="margin:4px 0 8px">Soma dos contratos que já existem para 2027 (inclui IR e taxi; não inclui multas). Teto de referência: <b id="ofTeto"></b>, com teto soft de <b id="ofSoft"></b>. Valor negativo = já passa do teto.</p><div style="overflow:auto"><table class="stack"><thead><tr><th>Time</th><th class="n">2027</th><th class="n">Folga</th><th class="n">Vencem</th></tr></thead><tbody id="ofTimes"></tbody></table></div></div>
 </div>
 <h3 style="font-size:28px;margin:26px 0 4px">Contratos que vencem</h3>
-<p class="note" style="margin:0 0 8px">Jogadores no último ano de contrato, ordenados pelos pontos de fantasy da temporada. Se o time não usar a Franchise Tag (ou a WET, quem veio do waiver), eles vão para o leilão de FA.</p>
+<p class="note" style="margin:0 0 8px">Jogadores no último ano de contrato, ordenados pelos pontos da temporada na pontuação da nossa liga (semanas 1 a 14). Se o time não usar a Franchise Tag (ou a WET, quem veio do waiver), eles vão para o leilão de FA.</p>
 <div class="filters" id="ofPos" role="group" aria-label="Posição"></div>
-<div class="card" style="padding:0;overflow:auto;margin-top:10px"><table class="stack"><thead><tr><th>Jogador</th><th>Pos</th><th>Time na liga</th><th class="n">Pontos</th><th class="n">Salário</th><th class="n">Idade</th><th>Como reter</th></tr></thead><tbody id="ofVenc"></tbody></table></div>
-<p class="note" style="margin-top:8px">Fonte: Fantasy Black Belt (contratos) e Sleeper (pontos e idade). Posição do FBB.</p>
+<div class="card" style="padding:0;overflow:auto;margin-top:10px"><table class="stack"><thead><tr><th>Jogador</th><th>Pos</th><th>Time na liga</th><th class="n">Pontos</th><th class="n">Média</th><th class="n">Salário</th><th class="n">Idade</th><th>Como reter</th></tr></thead><tbody id="ofVenc"></tbody></table></div>
+<p class="note" style="margin-top:8px">Fonte: Fantasy Black Belt (contratos e posição) e Sleeper (pontos e idade).</p>
 </section>
 <section id="v-recorte" hidden>
 <div class="sh"><h2>Recorte de rodadas</h2><p>Pontos de cada jogador num intervalo de semanas, na pontuação da nossa liga. Semanas já jogadas = pontos reais; semanas futuras = projeção do Sleeper (bom para streaming de K, QB e defesa). Posição do nosso elenco pelo FBB; dos demais, pelo depth chart do Sleeper.</p></div>
@@ -568,7 +568,7 @@ function animate(view){
 function views(){const v=(location.hash||'#capa').slice(1);const ok=['capa','escalacao','mercado','elenco','classificacao','noticias','calendario','alertas','recorte','analise','offseason'].includes(v)?v:'capa';
  for(const s of document.querySelectorAll('main section'))s.hidden=s.id!=='v-'+ok;
  for(const a of document.querySelectorAll('.tabs a')){if(a.dataset.v===ok){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}
- if(ok==='offseason')ofLoad().catch(e=>{$('ofVenc').innerHTML='<tr><td colspan=7>Não consegui carregar agora.</td></tr>';console.error(e)});
+ if(ok==='offseason')ofLoad().catch(e=>{$('ofVenc').innerHTML='<tr><td colspan=8>Não consegui carregar agora.</td></tr>';console.error(e)});
  if(ok==='analise')anLoad().catch(e=>{console.error(e)});
  if(ok==='recorte')rcLoad().catch(e=>{$('rcBody').innerHTML='<tr><td colspan=9>Não consegui carregar o recorte agora.</td></tr>';console.error(e)});
  animate(ok)}
@@ -933,7 +933,7 @@ function ofDraw(){const d=OF,m=v=>(v<0?'−':'')+'$'+Math.abs(Number(v)).toFixed
  const ps=['Todos','QB','RB','WR','TE','K','DL','LB','DB'];$('ofPos').innerHTML=ps.map(p=>'<button data-k="'+p+'" aria-pressed="'+(p===ofP)+'">'+p+'</button>').join('');
  for(const b of $('ofPos').querySelectorAll('button'))b.onclick=()=>{ofP=b.dataset.k;ofDraw()};
  const L=d.vencendo.filter(v=>ofP==='Todos'||grp(v.pos)===ofP||(ofP==='LB'&&/LB/.test(v.pos)));
- $('ofVenc').innerHTML=L.length?L.map(v=>'<tr><td data-l="Jogador"><b>'+esc(v.nome)+'</b> <small style="color:var(--ink2)">'+esc(v.nfl)+(v.ir?' · IR':'')+'</small></td><td data-l="Pos">'+esc(v.pos)+'</td><td data-l="Time">'+esc(v.time)+'</td><td class="n" data-l="Pontos">'+v.pts.toFixed(1)+'</td><td class="n" data-l="Salário">'+m(v.sal)+'</td><td class="n" data-l="Idade">'+(v.idade||'—')+'</td><td data-l="Reter">'+esc(v.reter)+'</td></tr>').join(''):'<tr><td colspan=7>Ninguém nessa posição.</td></tr>'}
+ $('ofVenc').innerHTML=L.length?L.map(v=>'<tr><td data-l="Jogador"><b>'+esc(v.nome)+'</b> <small style="color:var(--ink2)">'+esc(v.nfl)+(v.ir?' · IR':'')+'</small></td><td data-l="Pos">'+esc(v.pos)+'</td><td data-l="Time">'+esc(v.time)+'</td><td class="n" data-l="Pontos">'+v.pts.toFixed(1)+'</td><td class="n" data-l="Média">'+v.media.toFixed(1)+' <small style="color:var(--ink2)">('+v.jogos+'j)</small></td><td class="n" data-l="Salário">'+m(v.sal)+'</td><td class="n" data-l="Idade">'+(v.idade||'—')+'</td><td data-l="Reter">'+esc(v.reter)+'</td></tr>').join(''):'<tr><td colspan=8>Ninguém nessa posição.</td></tr>'}
 addEventListener('hashchange',views);
 const pd=fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;$('upd').textContent='Atualizado às '+String(d.atualizado).slice(11);
  for(const f of [capa,escalacao,mercado,elenco,classif,calendario,alertas,campanha,placar,advMaps]){try{f()}catch(e){console.error(e)}}}).catch(e=>{$('upd').textContent='sem dados agora';console.error(e)});
