@@ -29,6 +29,18 @@ table{width:100%;border-collapse:collapse}th,td{padding:10px 12px;border-bottom:
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<style>
+.topnav{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topnav .w{display:flex;align-items:center;gap:14px;min-height:56px}
+.topnav b{flex:none;font-family:Cinzel,Georgia,serif;color:var(--acc2);white-space:nowrap;font-size:15px}
+.topnav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topnav nav a{flex:none;color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600;padding:10px 10px;white-space:nowrap;border-radius:8px}
+.topnav nav a:hover,.topnav nav a:focus-visible{color:var(--ink);background:rgba(255,255,255,.06)}
+.topnav nav a.on{color:var(--acc2)}
+</style>
+<div class="topnav"><div class="w"><b>Diário PF</b><nav aria-label="Diário">
+<a href="./#capa">Capa</a><a href="./#alertas">Alertas</a><a href="./#escalacao">Escalação</a><a href="./#elenco">Elenco e cap</a><a href="./#classificacao">Classificação</a><a href="./#calendario">Calendário</a><a href="./#mercado">Mercado</a><a href="./#recorte">Recorte</a><a href="./#analise">Análise</a><a href="./#noticias">Notícias</a><a href="./#offseason">Offseason</a><a class="on" href="#" aria-current="page">Gestores</a>
+</nav></div></div>
 
 <style>
 .hero{background:radial-gradient(1200px 500px at 80% -10%,#1d2c5c 0%,transparent 60%),var(--bg2);border-bottom:1px solid var(--line);padding:34px 0 30px}
