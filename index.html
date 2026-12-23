@@ -351,7 +351,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <a href="#analise" data-v="analise"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg>Análise</a>
 <a href="#noticias" data-v="noticias"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h3v9a2 2 0 0 1-2 2M8 9h6M8 13h6"/></svg>Notícias</a>
 <a href="#offseason" data-v="offseason"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg>Offseason</a>
-<a href="#estrategia" data-v="estrategia"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Estratégia</a>
 </nav></div></header>
 
 <main>
@@ -436,21 +435,6 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <div class="filters" id="ofPos" role="group" aria-label="Posição"></div>
 <div class="card" style="padding:0;overflow:auto;margin-top:10px"><table class="stack"><thead><tr><th>Jogador</th><th>Pos</th><th>Time na liga</th><th class="n">Pontos</th><th class="n">Média</th><th class="n">Salário</th><th class="n">Idade</th><th>Como reter</th></tr></thead><tbody id="ofVenc"></tbody></table></div>
 <p class="note" style="margin-top:8px">Fonte: Fantasy Black Belt (contratos e posição) e Sleeper (pontos e idade).</p>
-</section>
-<section id="v-estrategia" hidden>
-<div id="esLogin" class="card rv" style="max-width:460px;margin:30px auto">
-<h3 style="font-size:24px;margin-bottom:6px">Área dos gestores</h3>
-<p class="note" style="margin:0 0 14px">Sugestões, alvos do leilão, custo por ponto e pontos fracos de cada time. Só para quem tem o login.</p>
-<form id="esForm" autocomplete="on">
-<label class="note" for="esUser">Usuário</label>
-<input id="esUser" name="username" autocomplete="username" style="display:block;width:100%;min-height:44px;font-size:16px;margin:4px 0 12px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:inherit">
-<label class="note" for="esPass">Senha</label>
-<input id="esPass" name="password" type="password" autocomplete="current-password" style="display:block;width:100%;min-height:44px;font-size:16px;margin:4px 0 14px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:inherit">
-<button type="submit" style="min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--acc);color:#0b1020;font-weight:700;font-size:16px;cursor:pointer">Entrar</button>
-<span id="esMsg" class="note" style="margin-left:10px" aria-live="polite"></span>
-</form></div>
-<div id="esArea" hidden><div style="display:flex;justify-content:flex-end;margin:6px 0"><button id="esSair" type="button" style="min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer">Sair</button></div>
-<iframe id="esFrame" title="Área dos gestores" style="width:100%;border:0;border-radius:16px;display:block;min-height:600px"></iframe></div>
 </section>
 <section id="v-recorte" hidden>
 <div class="sh"><h2>Recorte de rodadas</h2><p>Pontos de cada jogador num intervalo de semanas, na pontuação da nossa liga. Semanas já jogadas = pontos reais; semanas futuras = projeção do Sleeper (bom para streaming de K, QB e defesa). Posição do nosso elenco pelo FBB; dos demais, pelo depth chart do Sleeper.</p></div>
@@ -581,10 +565,9 @@ function animate(view){
  if(view==='capa'){count($('usPt'),D.nos.pts,2);count($('opPt'),D.adv.pts,2);const c=D.chance;$('ringFg').style.strokeDashoffset=String(364.4*(1-c/100));count($('ringTxt'),c,0,'%');for(const el of document.querySelectorAll('#kpis [data-c]'))count(el,+el.dataset.c,+el.dataset.d||0,el.dataset.s||'')}
  if(view==='elenco'){for(const el of document.querySelectorAll('#v-elenco [data-w]'))el.style.width=el.dataset.w+'%';for(const el of document.querySelectorAll('#capk [data-c]'))count(el,+el.dataset.c,+el.dataset.d||0,el.dataset.s||'')}
 }
-function views(){const v=(location.hash||'#capa').slice(1);const ok=['capa','escalacao','mercado','elenco','classificacao','noticias','calendario','alertas','recorte','analise','offseason','estrategia'].includes(v)?v:'capa';
+function views(){const v=(location.hash||'#capa').slice(1);const ok=['capa','escalacao','mercado','elenco','classificacao','noticias','calendario','alertas','recorte','analise','offseason'].includes(v)?v:'capa';
  for(const s of document.querySelectorAll('main section'))s.hidden=s.id!=='v-'+ok;
  for(const a of document.querySelectorAll('.tabs a')){if(a.dataset.v===ok){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}
- if(ok==='estrategia')esLoad();
  if(ok==='offseason')ofLoad().catch(e=>{$('ofVenc').innerHTML='<tr><td colspan=8>Não consegui carregar agora.</td></tr>';console.error(e)});
  if(ok==='analise')anLoad().catch(e=>{console.error(e)});
  if(ok==='recorte')rcLoad().catch(e=>{$('rcBody').innerHTML='<tr><td colspan=9>Não consegui carregar o recorte agora.</td></tr>';console.error(e)});
@@ -951,17 +934,6 @@ function ofDraw(){const d=OF,m=v=>(v<0?'−':'')+'$'+Math.abs(Number(v)).toFixed
  for(const b of $('ofPos').querySelectorAll('button'))b.onclick=()=>{ofP=b.dataset.k;ofDraw()};
  const L=d.vencendo.filter(v=>ofP==='Todos'||grp(v.pos)===ofP||(ofP==='LB'&&/LB/.test(v.pos)));
  $('ofVenc').innerHTML=L.length?L.map(v=>'<tr><td data-l="Jogador"><b>'+esc(v.nome)+'</b> <small style="color:var(--ink2)">'+esc(v.nfl)+(v.ir?' · IR':'')+'</small></td><td data-l="Pos">'+esc(v.pos)+'</td><td data-l="Time">'+esc(v.time)+'</td><td class="n" data-l="Pontos">'+v.pts.toFixed(1)+'</td><td class="n" data-l="Média">'+v.media.toFixed(1)+' <small style="color:var(--ink2)">('+v.jogos+'j)</small></td><td class="n" data-l="Salário">'+m(v.sal)+'</td><td class="n" data-l="Idade">'+(v.idade||'—')+'</td><td data-l="Reter">'+esc(v.reter)+'</td></tr>').join(''):'<tr><td colspan=8>Ninguém nessa posição.</td></tr>'}
-let ES=null;
-async function esOpen(cred){const r=await fetch('estrategia.enc.json',{cache:'no-store'});const d=await r.json();const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
- const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(cred),'PBKDF2',false,['deriveKey']);
- const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(d.salt),iterations:d.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
- const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(d.iv)},key,b(d.ct));return new TextDecoder().decode(pt)}
-function esShow(html){const f=$('esFrame');f.srcdoc=html;$('esLogin').hidden=true;$('esArea').hidden=false;
- f.onload=()=>{const fit=()=>{try{f.style.height=f.contentDocument.documentElement.scrollHeight+'px'}catch(e){}};fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}setTimeout(fit,800)}}
-$('esForm').addEventListener('submit',async e=>{e.preventDefault();const cred=$('esUser').value.trim().toLowerCase()+':'+$('esPass').value;$('esMsg').textContent='Abrindo…';
- try{const h=await esOpen(cred);try{sessionStorage.setItem('pf-es',cred)}catch(x){}$('esMsg').textContent='';esShow(h)}catch(x){$('esMsg').textContent='Usuário ou senha incorretos.'}});
-$('esSair').addEventListener('click',()=>{try{sessionStorage.removeItem('pf-es')}catch(x){}$('esFrame').srcdoc='';$('esArea').hidden=true;$('esLogin').hidden=false;$('esPass').value=''});
-function esLoad(){if(!$('esArea').hidden)return;let c=null;try{c=sessionStorage.getItem('pf-es')}catch(x){}if(c)esOpen(c).then(esShow).catch(()=>{})}
 addEventListener('hashchange',views);
 const pd=fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;$('upd').textContent='Atualizado às '+String(d.atualizado).slice(11);
  for(const f of [capa,escalacao,mercado,elenco,classif,calendario,alertas,campanha,placar,advMaps]){try{f()}catch(e){console.error(e)}}}).catch(e=>{$('upd').textContent='sem dados agora';console.error(e)});
