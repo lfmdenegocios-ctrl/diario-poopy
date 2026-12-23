@@ -350,6 +350,7 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <a href="#recorte" data-v="recorte"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/><path d="M3 7h6M15 9h6"/></svg>Recorte</a>
 <a href="#analise" data-v="analise"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg>Análise</a>
 <a href="#noticias" data-v="noticias"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h3v9a2 2 0 0 1-2 2M8 9h6M8 13h6"/></svg>Notícias</a>
+<a href="#offseason" data-v="offseason"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg>Offseason</a>
 </nav></div></header>
 
 <main>
@@ -422,6 +423,18 @@ footer{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px) 40px;color:var(--i
 <p class="note" style="margin:0 0 10px">Quem os outros times cortaram nas últimas 3 rodadas e ainda está livre, do maior para o menor em média de pontos. Atenção ao "jogador de uma semana": média alta com poucos jogos, poucos snaps ou últimos 3 bem abaixo da média. Posição do Sleeper: confira no FBB.</p>
 <div class="filters" id="cfSort" role="group" aria-label="Ordenar"><button data-k="ppg" aria-pressed="true">Média</button><button data-k="ult3">Últimos 3</button><button data-k="proj">Projeção da semana</button><button data-k="snap">Snaps</button></div>
 <div class="card" style="padding:0;overflow:auto;margin-top:10px"><table class="stack"><thead><tr><th>Jogador</th><th class="n">Média</th><th class="n">Últ. 3</th><th class="n">Snaps</th><th class="n">Proj.</th><th>Depth</th><th>Cortado por</th><th>Alerta</th></tr></thead><tbody id="cortados"></tbody></table></div>
+</section>
+<section id="v-offseason" hidden>
+<div class="sh"><h2>Offseason</h2><p>Dados públicos da liga para preparar 2027: espaço de cap de cada time, contratos que vencem e as regras que valem a partir de agora. Retrato do FBB em <b id="ofUpd">—</b>.</p></div>
+<div class="grid g2">
+<div class="card rv"><h3 style="font-size:22px">O que muda na offseason <span class="cert c">regulamento</span></h3><div id="ofRegras" style="margin-top:8px"></div></div>
+<div class="card rv"><h3 style="font-size:22px">Cap de 2027 por time</h3><p class="note" style="margin:4px 0 8px">Soma dos contratos que já existem para 2027 (inclui IR e taxi; não inclui multas). Teto de referência: <b id="ofTeto"></b>, com teto soft de <b id="ofSoft"></b>. Valor negativo = já passa do teto.</p><div style="overflow:auto"><table class="stack"><thead><tr><th>Time</th><th class="n">2027</th><th class="n">Folga</th><th class="n">Vencem</th></tr></thead><tbody id="ofTimes"></tbody></table></div></div>
+</div>
+<h3 style="font-size:28px;margin:26px 0 4px">Contratos que vencem</h3>
+<p class="note" style="margin:0 0 8px">Jogadores no último ano de contrato, ordenados pelos pontos de fantasy da temporada. Se o time não usar a Franchise Tag (ou a WET, quem veio do waiver), eles vão para o leilão de FA.</p>
+<div class="filters" id="ofPos" role="group" aria-label="Posição"></div>
+<div class="card" style="padding:0;overflow:auto;margin-top:10px"><table class="stack"><thead><tr><th>Jogador</th><th>Pos</th><th>Time na liga</th><th class="n">Pontos</th><th class="n">Salário</th><th class="n">Idade</th><th>Como reter</th></tr></thead><tbody id="ofVenc"></tbody></table></div>
+<p class="note" style="margin-top:8px">Fonte: Fantasy Black Belt (contratos) e Sleeper (pontos e idade). Posição do FBB.</p>
 </section>
 <section id="v-recorte" hidden>
 <div class="sh"><h2>Recorte de rodadas</h2><p>Pontos de cada jogador num intervalo de semanas, na pontuação da nossa liga. Semanas já jogadas = pontos reais; semanas futuras = projeção do Sleeper (bom para streaming de K, QB e defesa). Posição do nosso elenco pelo FBB; dos demais, pelo depth chart do Sleeper.</p></div>
@@ -552,9 +565,10 @@ function animate(view){
  if(view==='capa'){count($('usPt'),D.nos.pts,2);count($('opPt'),D.adv.pts,2);const c=D.chance;$('ringFg').style.strokeDashoffset=String(364.4*(1-c/100));count($('ringTxt'),c,0,'%');for(const el of document.querySelectorAll('#kpis [data-c]'))count(el,+el.dataset.c,+el.dataset.d||0,el.dataset.s||'')}
  if(view==='elenco'){for(const el of document.querySelectorAll('#v-elenco [data-w]'))el.style.width=el.dataset.w+'%';for(const el of document.querySelectorAll('#capk [data-c]'))count(el,+el.dataset.c,+el.dataset.d||0,el.dataset.s||'')}
 }
-function views(){const v=(location.hash||'#capa').slice(1);const ok=['capa','escalacao','mercado','elenco','classificacao','noticias','calendario','alertas','recorte','analise'].includes(v)?v:'capa';
+function views(){const v=(location.hash||'#capa').slice(1);const ok=['capa','escalacao','mercado','elenco','classificacao','noticias','calendario','alertas','recorte','analise','offseason'].includes(v)?v:'capa';
  for(const s of document.querySelectorAll('main section'))s.hidden=s.id!=='v-'+ok;
  for(const a of document.querySelectorAll('.tabs a')){if(a.dataset.v===ok){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')}
+ if(ok==='offseason')ofLoad().catch(e=>{$('ofVenc').innerHTML='<tr><td colspan=7>Não consegui carregar agora.</td></tr>';console.error(e)});
  if(ok==='analise')anLoad().catch(e=>{console.error(e)});
  if(ok==='recorte')rcLoad().catch(e=>{$('rcBody').innerHTML='<tr><td colspan=9>Não consegui carregar o recorte agora.</td></tr>';console.error(e)});
  animate(ok)}
@@ -910,6 +924,16 @@ function feed(){
 }
 for(const b of document.querySelectorAll('#v-noticias .filters button'))b.addEventListener('click',()=>{filt=b.dataset.f;for(const x of document.querySelectorAll('#v-noticias .filters button'))x.setAttribute('aria-pressed',String(x===b));try{localStorage.setItem('pf-filt',filt)}catch(e){}feed()});
 try{const s=localStorage.getItem('pf-filt');if(s&&(s==='todas'||TAGS[s])){filt=s;for(const x of document.querySelectorAll('#v-noticias .filters button'))x.setAttribute('aria-pressed',String(x.dataset.f===s))}}catch(e){}
+let OF=null,ofP='Todos';
+function ofLoad(){if(OF){ofDraw();return Promise.resolve(OF)}return fetch('offseason.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{OF=d;ofDraw();return d})}
+function ofDraw(){const d=OF,m=v=>(v<0?'−':'')+'$'+Math.abs(Number(v)).toFixed(1)+'M';$('ofUpd').textContent=d.atualizado;$('ofTeto').textContent=m(d.teto);$('ofSoft').textContent=m(d.teto_soft);
+ $('ofRegras').innerHTML=d.regras.map(r=>'<p style="margin:0 0 8px"><b>'+esc(r[0])+':</b> '+esc(r[1])+'</p>').join('');
+ $('ofTimes').innerHTML=d.times.map(t=>{const c=t.folga2027<0?'var(--bad)':t.folga2027<20?'var(--mid)':'var(--ok)';const me=/Poopy/.test(t.time);return '<tr'+(me?' style="background:rgba(217,164,65,.10)"':'')+'><td data-l="Time">'+esc(t.time)+'</td><td class="n" data-l="2027">'+m(t.c2027)+'</td><td class="n" data-l="Folga" style="color:'+c+'">'+(t.folga2027>0?'+':'')+m(t.folga2027)+'</td><td class="n" data-l="Vencem">'+t.vencem+'</td></tr>'}).join('');
+ const grp=p=>{p=String(p);if(/DE|DT/.test(p))return 'DL';if(/CB|S/.test(p)&&!/LB/.test(p))return 'DB';if(/LB/.test(p))return 'LB';return p};
+ const ps=['Todos','QB','RB','WR','TE','K','DL','LB','DB'];$('ofPos').innerHTML=ps.map(p=>'<button data-k="'+p+'" aria-pressed="'+(p===ofP)+'">'+p+'</button>').join('');
+ for(const b of $('ofPos').querySelectorAll('button'))b.onclick=()=>{ofP=b.dataset.k;ofDraw()};
+ const L=d.vencendo.filter(v=>ofP==='Todos'||grp(v.pos)===ofP||(ofP==='LB'&&/LB/.test(v.pos)));
+ $('ofVenc').innerHTML=L.length?L.map(v=>'<tr><td data-l="Jogador"><b>'+esc(v.nome)+'</b> <small style="color:var(--ink2)">'+esc(v.nfl)+(v.ir?' · IR':'')+'</small></td><td data-l="Pos">'+esc(v.pos)+'</td><td data-l="Time">'+esc(v.time)+'</td><td class="n" data-l="Pontos">'+v.pts.toFixed(1)+'</td><td class="n" data-l="Salário">'+m(v.sal)+'</td><td class="n" data-l="Idade">'+(v.idade||'—')+'</td><td data-l="Reter">'+esc(v.reter)+'</td></tr>').join(''):'<tr><td colspan=7>Ninguém nessa posição.</td></tr>'}
 addEventListener('hashchange',views);
 const pd=fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;$('upd').textContent='Atualizado às '+String(d.atualizado).slice(11);
  for(const f of [capa,escalacao,mercado,elenco,classif,calendario,alertas,campanha,placar,advMaps]){try{f()}catch(e){console.error(e)}}}).catch(e=>{$('upd').textContent='sem dados agora';console.error(e)});
