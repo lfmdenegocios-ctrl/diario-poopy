@@ -858,5 +858,15 @@
   "dados_ok": true,
   "alerta": false,
   "erro": null
+ },
+ {
+  "inicio": "2026-12-24T08:25-03:00",
+  "fim": "2026-12-24T08:36-03:00",
+  "minutos": 11,
+  "buscas_web": 9,
+  "noticias_novas": 2,
+  "dados_ok": true,
+  "alerta": true,
+  "erro": null
  }
 ]
