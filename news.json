@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-25-mike-green",
+"tag": "nosso",
+"titulo": "Mike Green descartado, Kyle Hamilton listado como questionável para Ravens",
+"texto": "O Ravens está em alta na defesa antes do jogo de domingo contra o Browns. Impacto: Mike Green (DE/LB) está no nosso elenco — titular.",
+"quando": "25/12/2026 17:23",
+"ts": "2026-12-25T17:23-03:00",
+"fonte": "ProFootballTalk",
+"url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/mike-green-ruled-out-kyle-hamilton-listed-as-questionable-for-ravens",
+"auto": true,
+"jogador": "Mike Green",
+"titulo_en": "Mike Green ruled out, Kyle Hamilton listed as questionable for Ravens",
+"pt": true
+},
+{
+"id": "2026-12-25-bo-nix",
+"tag": "liga",
+"titulo": "Atualizações ao vivo de Bills x Broncos, inativos, onde assistir: Josh Allen e Bo Nix se enfrentam na revanche dos playoffs da rodada divisional",
+"texto": "Josh Allen e Bo Nix entram em campo para uma revanche da rodada divisional do ano passado no dia de Natal. Impacto: Bo Nix é titular do Little Gods, nosso adversário da semana.",
+"quando": "25/12/2026 17:19",
+"ts": "2026-12-25T17:19-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/live/bills-broncos-score-live-updates-highlights-stats-week-16-christmas-game-201941999.html",
+"auto": true,
+"jogador": "Bo Nix",
+"titulo_en": "Bills vs. Broncos live updates, inactives, where to watch: Josh Allen, Bo Nix face off in divisional-round playoff rematch",
+"pt": true
+},
+{
 "id": "2026-12-25-bryce-young",
 "tag": "nosso",
 "titulo": "Análise do jogo Panthers vs Bengals: estamos bem, estamos bem",
