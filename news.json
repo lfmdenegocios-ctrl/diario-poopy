@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-25-bryce-young",
+"tag": "nosso",
+"titulo": "Análise do jogo Panthers vs Bengals: estamos bem, estamos bem",
+"texto": "Bryce Young diz isso, então deve ser verdade. Eu confio nele. Impacto: Bryce Young (QB) está no nosso elenco — titular.",
+"quando": "25/12/2026 09:00",
+"ts": "2026-12-25T09:00-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/panthers-vs-bengals-game-review-120000018.html",
+"auto": true,
+"jogador": "Bryce Young",
+"titulo_en": "Panthers vs Bengals game review: We’re good, we’re good",
+"pt": true
+},
+{
+"id": "2026-12-25-devonta-smith",
+"tag": "nosso",
+"titulo": "DeVonta Smith é duro consigo mesmo depois de não conseguir jogar na embreagem",
+"texto": "O receptor Eagles, DeVonta Smith, foi duro consigo mesmo depois de não conseguir fazer o que teria sido uma jogada vencedora. Impacto: DeVonta Smith (WR) está no nosso elenco — titular.",
+"quando": "25/12/2026 04:00",
+"ts": "2026-12-25T04:00-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/devonta-smith-hard-himself-failing-070000733.html",
+"auto": true,
+"jogador": "DeVonta Smith",
+"titulo_en": "DeVonta Smith hard on himself after failing to make play in clutch",
+"pt": true
+},
+{
 "id": "2026-12-24-bo-nix",
 "tag": "liga",
 "titulo": "Previsão Bills vs. Broncos, probabilidades, onde assistir: a melhor cabeça-de-chave da AFC em jogo no confronto do dia de Natal",
