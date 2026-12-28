@@ -1,5 +1,61 @@
 [
 {
+"id": "2026-12-28-bryce-young",
+"tag": "nosso",
+"titulo": "Bryce Young does just enough to get a win in Week 16 slugfest",
+"texto": "Bryce Young's torrid two-game run came to an end in Week 16, as he mustered less than 200 yards of total offense against the Steelers. Impacto: Bryce Young (QB) está no nosso elenco — titular.",
+"quando": "28/12/2026 02:06",
+"ts": "2026-12-28T02:06-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/bryce-young-does-just-enough-050602308.html",
+"auto": true,
+"jogador": "Bryce Young",
+"titulo_en": "Bryce Young does just enough to get a win in Week 16 slugfest",
+"pt": false
+},
+{
+"id": "2026-12-28-nick-bosa",
+"tag": "liga",
+"titulo": "Travis Kelce likely facing fine for flipping off Nick Bosa in Week 16",
+"texto": "Kansas City’s legendary tight end let his feelings for San Francisco’s top edge rusher be known. Impacto: Nick Bosa é titular do Little Gods, nosso adversário da semana.",
+"quando": "28/12/2026 00:30",
+"ts": "2026-12-28T00:30-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/travis-kelce-likely-facing-fine-033000340.html",
+"auto": true,
+"jogador": "Nick Bosa",
+"titulo_en": "Travis Kelce likely facing fine for flipping off Nick Bosa in Week 16",
+"pt": false
+},
+{
+"id": "2026-12-28-tony-pollard",
+"tag": "nosso",
+"titulo": "Tony Pollard runs for TD against Raiders",
+"texto": "Tennessee Titans RB Tony Pollard handles 24 touches against Las Vegas Impacto: Tony Pollard (RB) está no nosso elenco — titular.",
+"quando": "28/12/2026 00:05",
+"ts": "2026-12-28T00:05-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/tony-pollard-runs-td-against-030523818.html",
+"auto": true,
+"jogador": "Tony Pollard",
+"titulo_en": "Tony Pollard runs for TD against Raiders",
+"pt": false
+},
+{
+"id": "2026-12-28-tyler-loop",
+"tag": "liga",
+"titulo": "Tyler Loop game-winning field goal highlights big weekend for ex-Arizona Wildcats in NFL",
+"texto": "On the last weekend of NFL in 2026, several former Arizona Wildcats football players made their impact felt. Impacto: Tyler Loop (K, BAL) está livre na liga e aparece no radar do Mercado.",
+"quando": "28/12/2026 00:00",
+"ts": "2026-12-28T00:00-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/tyler-loop-game-winning-field-030000443.html",
+"auto": true,
+"jogador": "Tyler Loop",
+"titulo_en": "Tyler Loop game-winning field goal highlights big weekend for ex-Arizona Wildcats in NFL",
+"pt": false
+},
+{
 "id": "2026-12-27-justin-tucker",
 "tag": "nosso",
 "titulo": "49ers, Chiefs head to halftime tied 6-6",
@@ -107,6 +163,20 @@
 "auto": true,
 "jogador": "Denzel Boston",
 "titulo_en": "Browns-Ravens fantasy and prop bets: Bet on Denzel Boston getting involved again",
+"pt": false
+},
+{
+"id": "2026-12-27-parker-washington",
+"tag": "liga",
+"titulo": "Parker Washington: One catch on seven targets in Week 16",
+"texto": "Washington caught one of seven targets for four yards in Sunday's 30-24 win over the Cowboys. Impacto: Parker Washington é titular do Little Gods, nosso adversário da semana.",
+"quando": "27/12/2026 06:46",
+"ts": "2026-12-27T06:46-03:00",
+"fonte": "RotoWire",
+"url": "https://www.rotowire.com//football/player/parker-washington-16690",
+"auto": true,
+"jogador": "Parker Washington",
+"titulo_en": "Parker Washington: One catch on seven targets in Week 16",
 "pt": false
 },
 {
