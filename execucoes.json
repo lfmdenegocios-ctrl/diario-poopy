@@ -1068,5 +1068,15 @@
   "dados_ok": true,
   "alerta": false,
   "erro": "feeds RSS bloqueados pelo proxy"
+ },
+ {
+  "inicio": "2026-12-29T10:25-03:00",
+  "fim": "2026-12-29T10:26-03:00",
+  "minutos": 1,
+  "buscas_web": 5,
+  "noticias_novas": 0,
+  "dados_ok": true,
+  "alerta": false,
+  "erro": null
  }
 ]
