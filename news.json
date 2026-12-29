@@ -1,5 +1,19 @@
 [
 {
+"id": "2026-12-29-dax-hill",
+"tag": "liga",
+"titulo": "Relatório de lesão Bengals vs. Ravens: Dalton Risner, Dax Hill ainda marginalizado",
+"texto": "Algumas entradas para assistir. Impacto: Dax Hill é titular do Mad Bulls, nosso adversário da semana.",
+"quando": "29/12/2026 20:18",
+"ts": "2026-12-29T20:18-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/bengals-vs-ravens-injury-report-231816760.html",
+"auto": true,
+"jogador": "Dax Hill",
+"titulo_en": "Bengals vs. Ravens Injury Report: Dalton Risner, Dax Hill still sidelined",
+"pt": true
+},
+{
 "id": "2026-12-29-drew-allar",
 "tag": "liga",
 "titulo": "The Steelers season is in the hands of Drew Allar",
@@ -39,6 +53,20 @@
 "auto": true,
 "jogador": "Nick Cross",
 "titulo_en": "Terps in the NFL Week 16: Nick Cross helps anchor Washington’s defense against Vikings",
+"pt": true
+},
+{
+"id": "2026-12-29-stefon-diggs",
+"tag": "liga",
+"titulo": "Stefon Diggs: Lidando com doenças",
+"texto": "Diggs (doença) foi listado como não participante no relatório de lesões de terça-feira. Impacto: Stefon Diggs é titular do Mad Bulls, nosso adversário da semana.",
+"quando": "29/12/2026 00:19",
+"ts": "2026-12-29T00:19-03:00",
+"fonte": "RotoWire",
+"url": "https://www.rotowire.com//football/player/stefon-diggs-10133",
+"auto": true,
+"jogador": "Stefon Diggs",
+"titulo_en": "Stefon Diggs: Dealing with illness",
 "pt": true
 },
 {
