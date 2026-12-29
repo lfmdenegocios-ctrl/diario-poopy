@@ -56,7 +56,7 @@ section,#resumo{scroll-margin-top:64px}
 </style>
 <header class="site"><div class="w"><img src="logo-sm.png" alt=""><h1><small>Diário do</small>Poopy Fictioneers</h1></div>
 <nav class="tabs" aria-label="Diário"><a href="./#capa">Capa</a><a href="./#alertas">Alertas</a><a href="./#escalacao">Escalação</a><a href="./#elenco">Elenco e cap</a><a href="./#classificacao">Classificação</a><a href="./#calendario">Calendário</a><a href="./#mercado">Mercado</a><a href="./#recorte">Recorte</a><a href="./#analise">Análise</a><a href="./#noticias">Notícias</a><a href="./#offseason">Offseason</a><a class="on" href="#resumo" aria-current="page">Gestores</a><a href="trocas.html">Trocas</a></nav></header>
-<div class="secnav"><nav class="in" aria-label="Seções desta página"><a href="#resumo">Resumo</a><a href="#alvos">Quem buscar</a><a href="#custo">Custo por ponto</a><a href="#leilao">Leilão</a><a href="#sugestoes">Sugestões</a><a href="#fracos">Pontos fracos</a><a href="#estourados">Estourados</a><a href="#draft">Draft e perguntas</a></nav></div>
+<div class="secnav"><nav class="in" aria-label="Seções desta página"><a href="#resumo">Resumo</a><a href="#alvos">Quem buscar</a><a href="#custo">Custo por ponto</a><a href="#leilao">Leilão</a><a href="#sugestoes">Sugestões</a><a href="#fracos">Pontos fracos</a><a href="#estourados">Estourados</a><a href="#draft">Draft e perguntas</a><a href="#legenda">Legenda</a></nav></div>
 
 <style>
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:40px 0 40px;background:
@@ -300,7 +300,18 @@ ol.q{margin:10px 0 0;padding-left:20px}ol.q li{margin:8px 0}
 <button class="copy" id="cp" type="button">Copiar perguntas</button> <span class="note" id="cpok" aria-live="polite"></span>
 </div>
 </div></section>
-
+<!--LEG-->
+<style>
+.lgd{columns:340px 3;column-gap:14px;margin-top:16px}.lgd .card{break-inside:avoid;margin:0 0 14px}
+.lgd h3{color:var(--acc2)}.lgd dl{margin:8px 0 0}.lgd dt{font-weight:700;margin-top:10px}.lgd dd{margin:2px 0 0;color:var(--ink2);font-size:15px}
+#avk{margin-top:4px}
+</style>
+<section id="legenda"><div class="w">
+<h2 style="font-size:clamp(26px,3.6vw,36px)">Legenda</h2>
+<p class="note">O que quer dizer cada coisa desta página.</p>
+<div class="lgd"><div class="card"><h3>Botões do "Quem buscar"</h3><dl><dt>Melhores alvos</dt><dd>Quem mais vale a pena buscar nas posições em que estamos fracos.</dd><dt>Barganhas</dt><dd>Quem rende bem mais do que ganha.</dd><dt>Montar troca</dt><dd>Escolha um jogador nosso e veja por quem daria para trocar.</dd><dt>Menos escalados</dt><dd>Quem o dono deixa no banco em metade dos jogos ou mais.</dd><dt>Por troca</dt><dd>Todos com contrato para 2027. Só saem negociando.</dd><dt>No leilão</dt><dd>Contrato que acaba agora. Podem ficar livres.</dd></dl></div><div class="card"><h3>Colunas</h3><dl><dt>Média</dt><dd>Pontos por jogo na nossa liga. As últimas semanas contam mais.</dd><dt>Salário 2027</dt><dd>Quanto ele ganha no ano que vem.</dd><dt>Titular</dt><dd>Quantas vezes o dono escalou, contando só jogos em que ele entrou em campo.</dd><dt>Economia por ano</dt><dd>Quanto ele rende a mais do que ganha, em milhões. É estimativa.</dd><dt>Vale</dt><dd>Quanto vale em pick do draft. 1.20 é a 20ª escolha da 1ª rodada; 2.05 é a 5ª da 2ª. "Até" quer dizer que o salário é pesado, então devem pagar menos.</dd><dt>Lance</dt><dd>Até quanto pagar por ano no leilão.</dd><dt>Eles em WR (ou outra posição)</dt><dd>A força do time deles na posição do nosso jogador. 1º é o mais forte e 24º é o que mais precisa.</dd><dt>Acerto</dt><dd>"Fecha": valores parecidos. "Pedir + 3.01": o nosso vale mais, dá para pedir essa pick junto. "Dar + 3.01": a gente teria que completar.</dd></dl></div><div class="card"><h3>Montar troca</h3><dl><dt>Junto com</dt><dd>Um segundo jogador nosso no pacote.</dd><dt>A gente assume do salário</dt><dd>Quanto do salário continuaria com a gente. O regulamento não prevê isso, precisa do ok do conselho.</dd><dt>Preço justo</dt><dd>O salário que combina com o que ele rende.</dd></dl></div><div class="card"><h3>Custo por ponto</h3><dl><dt>Pts úteis</dt><dd>Pontos no ano acima de um jogador que se acha no waiver.</dd><dt>Valor justo</dt><dd>Quanto ele deveria ganhar pelo que rende.</dd><dt>Sobra total</dt><dd>Valor justo menos salário, somando os anos que faltam. Verde é lucro, vermelho é prejuízo.</dd><dt>Pouca amostra</dt><dd>Jogou poucos jogos, então o número não é confiável.</dd></dl></div><div class="card"><h3>Termos da liga</h3><dl><dt>Cap</dt><dd>O teto de salários do time: $301,2M.</dd><dt>Folga</dt><dd>Quanto ainda cabe no cap.</dd><dt>Teto soft</dt><dd>Na offseason dá para passar 10% do teto, até $331,3M.</dd><dt>Anistia</dt><dd>Dispensar um jogador pagando só uma multa. É 1 por offseason.</dd><dt>Franchise Tag</dt><dd>Tenta segurar por mais um ano quem ficaria livre. Outro time ainda pode dar lance. É 1 por time.</dd><dt>Taxi</dt><dd>Vaga para novato em desenvolvimento. Não pode ser escalado.</dd><dt>IR</dt><dd>Lista de machucados.</dd></dl></div><div class="card"><h3>Etiquetas</h3><dl><dt>Regra</dt><dd>Está no regulamento.</dd><dt>Palpite</dt><dd>É conta ou opinião nossa. Serve para conversar, não para fechar.</dd><dt>Alta, Média, Baixa</dt><dd>A chance de o jogador chegar ao leilão. É palpite.</dd></dl></div></div>
+</div></section>
+<!--/LEG-->
 <footer class="w" style="padding:10px 18px 40px"><p class="note">Fontes: Fantasy Black Belt (contratos, posições e cap), Sleeper (pontos, idade e lesões) e o regulamento oficial da ZNMLE. Área dos gestores do Poopy Fictioneers.</p></footer>
 
 <script>
