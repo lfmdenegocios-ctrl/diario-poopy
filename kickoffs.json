@@ -1,2 +1,38 @@
-{"semana": 16, "fonte": "Pro Football Reference / NFL.com (horário ET convertido para Brasília, +2h)", "jogos":{
-"HOU": "qui 24/12 22h15", "PHI": "qui 24/12 22h15", "GB": "sex 25/12 15h00", "CHI": "sex 25/12 15h00", "BUF": "sex 25/12 18h30", "DEN": "sex 25/12 18h30", "LAR": "sex 25/12 22h15", "SEA": "sex 25/12 22h15", "TB": "dom 27/12 15h00", "ATL": "dom 27/12 15h00", "CIN": "sáb 26/12 18h30", "IND": "sáb 26/12 18h30", "LAC": "dom 27/12 15h00", "MIA": "dom 27/12 15h00", "WAS": "sáb 26/12 22h00", "MIN": "sáb 26/12 22h00", "ARI": "dom 27/12 15h00", "NO": "dom 27/12 15h00", "NE": "dom 27/12 15h00", "NYJ": "dom 27/12 15h00", "CAR": "dom 27/12 15h00", "PIT": "dom 27/12 15h00", "CLE": "dom 27/12 15h00", "BAL": "dom 27/12 15h00", "TEN": "dom 27/12 18h05", "LV": "dom 27/12 18h05", "SF": "dom 27/12 18h25", "KC": "dom 27/12 18h25", "JAX": "dom 27/12 22h20", "DAL": "dom 27/12 22h20", "NYG": "seg 28/12 22h15", "DET": "seg 28/12 22h15"}}
+{
+"semana": 17,
+"fonte": "FBSchedules / NFL.com (horário ET convertido para Brasília, +2h)",
+"jogos": {
+"BAL": "qui 31/12 22h15",
+"CIN": "qui 31/12 22h15",
+"WAS": "sáb 02/01 18h30",
+"JAX": "sáb 02/01 18h30",
+"KC": "sáb 02/01 22h00",
+"LAC": "sáb 02/01 22h00",
+"NO": "dom 03/01 15h00",
+"ATL": "dom 03/01 15h00",
+"SEA": "dom 03/01 15h00",
+"CAR": "dom 03/01 15h00",
+"IND": "dom 03/01 15h00",
+"CLE": "dom 03/01 15h00",
+"NYG": "dom 03/01 15h00",
+"DAL": "dom 03/01 15h00",
+"BUF": "dom 03/01 15h00",
+"MIA": "dom 03/01 15h00",
+"MIN": "dom 03/01 15h00",
+"NYJ": "dom 03/01 15h00",
+"LAR": "dom 03/01 15h00",
+"TB": "dom 03/01 15h00",
+"PIT": "dom 03/01 15h00",
+"TEN": "dom 03/01 15h00",
+"LV": "dom 03/01 18h05",
+"ARI": "dom 03/01 18h05",
+"DET": "dom 03/01 18h25",
+"CHI": "dom 03/01 18h25",
+"PHI": "dom 03/01 18h25",
+"SF": "dom 03/01 18h25",
+"DEN": "dom 03/01 22h20",
+"NE": "dom 03/01 22h20",
+"HOU": "seg 04/01 22h15",
+"GB": "seg 04/01 22h15"
+}
+}
