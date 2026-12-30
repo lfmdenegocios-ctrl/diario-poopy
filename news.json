@@ -1,5 +1,19 @@
 [
 {
+"id": "2026-12-30-justin-tucker",
+"tag": "nosso",
+"titulo": "Dave Toub says poor field not to blame for Justin Tucker’s 34-yard miss",
+"texto": "Kansas City’s kicking woes continued in Week 16. Impacto: Justin Tucker (K) está no nosso elenco — titular.",
+"quando": "30/12/2026 17:30",
+"ts": "2026-12-30T17:30-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/dave-toub-says-poor-field-203000129.html",
+"auto": true,
+"jogador": "Justin Tucker",
+"titulo_en": "Dave Toub says poor field not to blame for Justin Tucker’s 34-yard miss",
+"pt": false
+},
+{
 "id": "2026-12-30-maxx-crosby",
 "tag": "liga",
 "titulo": "Maxx Crosby not practicing Wednesday",
@@ -68,6 +82,20 @@
 "jogador": "Cade Klubnik",
 "titulo_en": "What Cade Klubnik Has To Show The Jets In The Last Two Games",
 "pt": true
+},
+{
+"id": "2026-12-30-devonta-smith",
+"tag": "nosso",
+"titulo": "DeVonta Smith: Not practicing Wednesday",
+"texto": "Smith wasn't spotted on the field during the open portion of Wednesday's practice, Martin Frank of The Delaware News Journal reports. Impacto: DeVonta Smith (WR) está no nosso elenco — titular.",
+"quando": "30/12/2026 09:26",
+"ts": "2026-12-30T09:26-03:00",
+"fonte": "RotoWire",
+"url": "https://www.rotowire.com//football/player/devonta-smith-15406",
+"auto": true,
+"jogador": "DeVonta Smith",
+"titulo_en": "DeVonta Smith: Not practicing Wednesday",
+"pt": false
 },
 {
 "id": "2026-12-29-stefon-diggs",
