@@ -1,5 +1,33 @@
 [
 {
+"id": "2026-12-30-tony-pollard",
+"tag": "nosso",
+"titulo": "Qual a altura que o Titans tem para projetar um running back?",
+"texto": "O veterano Titans do Tennessee deve combinar o veterano running back Tony Pollard com um draft novato na próxima temporada? Impacto: Tony Pollard (RB) está no nosso elenco — titular.",
+"quando": "30/12/2026 11:30",
+"ts": "2026-12-30T11:30-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/high-titans-draft-running-back-143000817.html",
+"auto": true,
+"jogador": "Tony Pollard",
+"titulo_en": "How high do the Titans have to draft a running back?",
+"pt": true
+},
+{
+"id": "2026-12-30-drew-allar",
+"tag": "liga",
+"titulo": "Sala de cinema: o que aprendemos com a primeira viagem de Drew Allar como Steeler",
+"texto": "Drew Allar foi o único ponto positivo no ataque de domingo. Impacto: Drew Allar (QB, PIT) está livre na liga e aparece no radar do Mercado.",
+"quando": "30/12/2026 11:00",
+"ts": "2026-12-30T11:00-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/film-room-learned-drew-allar-140000503.html",
+"auto": true,
+"jogador": "Drew Allar",
+"titulo_en": "Film room: What we learned from Drew Allar’s first drive as a Steeler",
+"pt": true
+},
+{
 "id": "2026-12-30-sam-laporta",
 "tag": "liga",
 "titulo": "A noite em que Monti Ossenfort trocou as escolhas de Will Anderson, Jahmyr Gibbs e Sam LaPorta",
