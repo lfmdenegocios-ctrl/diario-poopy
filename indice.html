@@ -54,7 +54,7 @@ section,#resumo{scroll-margin-top:64px}
 </style>
 <header class="site"><div class="w"><img src="logo-sm.png" alt=""><h1><small>Diário do</small>Poopy Fictioneers</h1></div>
 <nav class="tabs" aria-label="Diário"><a href="./#capa">Capa</a><a href="./#alertas">Alertas</a><a href="./#escalacao">Escalação</a><a href="./#elenco">Elenco e cap</a><a href="./#classificacao">Classificação</a><a href="./#calendario">Calendário</a><a href="./#mercado">Mercado</a><a href="./#recorte">Recorte</a><a href="./#analise">Análise</a><a href="./#noticias">Notícias</a><a href="./#offseason">Offseason</a><a href="gestores-42c73851.html">Gestores</a><a href="trocas.html">Trocas</a><a class="on" href="#ranking" aria-current="page">Índice</a></nav></header>
-<div class="secnav"><nav class="in" aria-label="Seções desta página"><a href="#montar">Monte o índice</a><a href="#ranking">Ranking</a><a href="#vorp">Valor da posição</a><a href="#prova">Valor das picks</a><a href="#comparar">Comparar jogadores</a><a href="#conta">Como é a conta</a></nav></div>
+<div class="secnav"><nav class="in" aria-label="Seções desta página"><a href="#montar">Monte o índice</a><a href="#ranking">Ranking</a><a href="#fracos">Quem precisa de quê</a><a href="#vorp">Valor da posição</a><a href="#prova">Valor das picks</a><a href="#comparar">Comparar jogadores</a><a href="#conta">Como é a conta</a></nav></div>
 <style>
 .hero2{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:34px 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 2px,transparent 2px 10%),repeating-linear-gradient(90deg,rgba(46,120,74,.20) 0 5%,rgba(22,72,44,.20) 5% 10%),#0e1530}
 .hero2 .crest{position:absolute;right:-30px;top:50%;transform:translateY(-50%);width:min(40vw,360px);opacity:.16;pointer-events:none}
@@ -123,25 +123,32 @@ input,select{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-ra
 <label>Salário 2027<select id="fs"><option value="">Qualquer</option><option value="3">Até $3M</option><option value="6">Até $6M</option><option value="10">Até $10M</option><option value="20">Até $20M</option></select></label>
 <label>Idade<select id="fi"><option value="">Qualquer</option><option value="24">Até 24 anos</option><option value="26">Até 26 anos</option><option value="28">Até 28 anos</option></select></label>
 <label>Contrato<select id="fa"><option value="">Qualquer</option><option value="1">Pelo menos 1 ano</option><option value="2">Pelo menos 2 anos</option><option value="3">Pelo menos 3 anos</option></select></label>
-<label>Regularidade<select id="fr"><option value="">Qualquer</option><option value="60">60% ou mais</option><option value="75">75% ou mais</option><option value="90">90% ou mais</option></select></label></div>
+<label>Regularidade<select id="fr"><option value="">Qualquer</option><option value="60">60% ou mais</option><option value="75">75% ou mais</option><option value="90">90% ou mais</option></select></label>
+<label>No time do dono<select id="fd"><option value="">Qualquer</option><option value="1">É o principal da posição</option><option value="2">Não é o principal</option><option value="3">Sobra: abaixo dos titulares</option></select></label>
+<label>Dono está fraco em<select id="fw"><option value="">Qualquer</option></select></label></div>
 <p id="ct" class="note" aria-live="polite"></p>
 <div class="card" style="padding:0"><table id="ix"><thead></thead><tbody></tbody></table></div>
 <button class="btn" id="mais" type="button" style="margin-top:12px">Mostrar mais</button>
 <p class="note">Toque no nome para ver <b>como a nota dele foi feita</b>, passo a passo. Ordene por "Jogador" para ver quem produz mais e por "Contrato" para ver quem compensa mais. <b>Regularidade</b> é em quantos jogos ele fez pelo menos o que um reserva da posição faz.</p>
 </div></section>
-<section id="vorp"><div class="w"><h2 style="font-size:clamp(26px,3.6vw,36px)">Valor de cada posição</h2>
+<section id="fracos"><div class="w"><h2 style="font-size:clamp(26px,3.6vw,36px)">Quem precisa de quê</h2>
+<p class="note">Escolha uma posição para ver os 8 times mais fracos nela, contando só quem tem contrato para 2027. São os que mais precisam comprar.</p>
+<div class="fb" id="fp" role="group" aria-label="Posição que falta"></div>
+<div class="card" style="padding:0"><table class="vt" id="ft"><thead><tr><th>Time</th><th>O que tem hoje</th><th>Sobra em</th><th>Cap livre em 2027</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="fn"></p></div></section>
+<section id="vorp" style="background:var(--bg2)"><div class="w"><h2 style="font-size:clamp(26px,3.6vw,36px)">Valor de cada posição</h2>
 <p class="note">É o VORP: quantos pontos por jogo o cara faz <b>a mais do que um reserva</b> da posição. Quanto maior a queda do 1º para o 12º, mais vale brigar pelos primeiros.</p>
 <div class="card" style="padding:0"><table class="vt" id="vt"><thead><tr><th>Posição</th><th>1º</th><th>6º</th><th>12º</th><th>24º</th><th>Reserva faz</th><th>Queda 1º ao 12º</th></tr></thead><tbody></tbody></table></div><p class="note" id="vtn"></p></div></section>
-<section id="prova" style="background:var(--bg2)"><div class="w"><h2 style="font-size:clamp(26px,3.6vw,36px)">Prova real: quanto vale uma pick</h2>
+<section id="prova"><div class="w"><h2 style="font-size:clamp(26px,3.6vw,36px)">Prova real: quanto vale uma pick</h2>
 <p class="note">As 96 escolhas do nosso draft de calouros de 2026 e quanto cada uma vale hoje no índice. <b>Deu certo</b> é quem tem nota de jogador 35 ou mais.</p>
 <div class="card" style="padding:0"><table class="vt" id="pv"><thead><tr><th>Escolha</th><th>Deu certo</th><th>Nota média</th><th>Rende</th><th>Ganha</th><th>Sobra em 2027</th></tr></thead><tbody></tbody></table></div>
 <p class="note">É uma turma só e um ano só. Calouro ainda cresce, então serve de referência, não de tabela fixa.</p>
 <h3 id="pt9" style="margin-top:22px"></h3><div class="card" style="padding:0"><table class="vt" id="pl"><thead><tr><th>Pick</th><th>Jogador</th><th>Nota</th><th>Média 2026</th></tr></thead><tbody></tbody></table></div><button class="btn" id="pb" type="button" style="margin-top:12px"></button></div></section>
-<section id="comparar"><div class="w"><h2 style="font-size:clamp(26px,3.6vw,36px)">Comparar jogadores</h2>
+<section id="comparar" style="background:var(--bg2)"><div class="w"><h2 style="font-size:clamp(26px,3.6vw,36px)">Comparar jogadores</h2>
 <p class="note">Escreva o nome de dois ou três jogadores para ver lado a lado.</p>
 <datalist id="dl"></datalist><div class="esc"><label>Jogador 1<input list="dl" id="j0"></label><label>Jogador 2<input list="dl" id="j1"></label><label>Jogador 3 (opcional)<input list="dl" id="j2"></label></div>
 <div id="cv" aria-live="polite"></div><div class="cmp" id="cm"></div></div></section>
-<section id="conta" style="background:var(--bg2)"><div class="w"><h2 style="font-size:clamp(26px,3.6vw,36px)">Como é a conta</h2>
+<section id="conta"><div class="w"><h2 style="font-size:clamp(26px,3.6vw,36px)">Como é a conta</h2>
 <div class="ct">
 <div class="card"><h3>1. Pontos</h3><p>Média por jogo na nossa pontuação, com mais peso nas últimas semanas da temporada, e com desconto se ele já passou do auge da posição. Com 2 ou 3 anos, o ano passado vale metade do atual e o retrasado vale um quarto.</p></div>
 <div class="card"><h3>2. Acima do reserva</h3><p>Tira o que um reserva da posição faria no lugar dele, numa liga de 24 times. É o VORP.</p></div>
@@ -187,7 +194,7 @@ const $=i=>document.getElementById(i),es=s=>String(s).replace(/[&<>"]/g,c=>({'&'
 const PS=['Todas','QB','RB','WR','TE','DE','DT','LB','CB','S','K'],MD=[['c','Todos'],['n','Nossos'],['b','Na mira'],['r','Repetiu 2 anos'],['j','Contrato de calouro'],['f','Fora do radar'],['l','Livres e quem vence agora']],MDS={c:'Todos com contrato para 2027.',n:'O nosso elenco com contrato para 2027.',b:'Estão bem no índice, são de outro time e tem um motivo para o dono negociar: está com o cap de 2027 estourado ou tem gente sobrando na posição. CB, DT e S entram com nota menor, porque pontuam menos.',r:'Ficaram entre os melhores da posição em 2025 e em 2026. Nos testes, quem repetiu seguiu no topo em 59% dos casos, contra 39% de quem foi bem só um ano. No CB e no S, repetir não fez diferença.',j:'Até o 4º ano de NFL e salário de até $20M em 2027. É onde costuma sobrar mais cap. O FBB não separa quem veio do draft de quem veio do leilão, por isso o corte é por idade de NFL e salário.',f:'Até 25 anos, fora do topo do ranking, jogando 60% ou mais dos snaps e terminando o ano acima de um reserva. Nos testes, 17% e 30% deles viraram destaque no ano seguinte, contra 7% e 8% do normal. São apostas.',l:'O valor é até quanto pagar por ano.'},NL=['Elite','Muito bom','Bom','Reserva'],nv=x=>x>=70?0:x>=55?1:x>=35?2:3;
 const PN=['só 2026, com o fim da temporada pesando mais','2026 e 2025, com 2025 valendo metade','2026, 2025 e 2024, com os mais antigos valendo menos'],PT=['Último ano','Últimos 2 anos','Últimos 3 anos'];
 const DF={p:0,w:.5,v:1,c:1,k:.25};const lim=s=>s.normalize('NFD').replace(/[\u0300-\u036f.'’]/g,'').toLowerCase().trim(),AP={cmc:'christian mccaffrey',arsb:'amon-ra st brown',jj:'justin jefferson',jt:'jonathan taylor'},ini=d=>d.i??=lim(d.n.replace(/ (Jr\.?|Sr\.?|I{2,3}|IV|V)$/,'')).split(/[\s-]+/).map(x=>x[0]).join(''),acha=(d,q)=>{q=lim(q);const x=lim(d.n);return x.includes(q)||AP[q]===x||q.length>2&&ini(d)===q};
-const DI={};D.forEach(d=>DI[d.id]=d);
+const DI={};D.forEach(d=>DI[d.id]=d);const NOS='Poopy Fictioneers';let TT,FO={},pf='WR';const TMS=[...new Set(D.map(d=>d.t))].filter(t=>t!=='Livre'),fraco=(t,g)=>FO[g].find(x=>x.t===t).f<=8;
 let cf={...DF},m='c',p='Todas',n=40,rate=0;
 const ret=(g,a)=>g==='QB'?(a<33?.93:.78):g==='K'?.93:a<26?.93:a<29?.8:.75;
 const nota=x=>Math.round(50+50*x/(Math.abs(x)+30)),cor=x=>x>=50?'var(--ok)':x>=35?'var(--acc2)':'var(--bad)';
@@ -198,22 +205,30 @@ d.v0=(d.wp*d.pr+(1-d.wp)*d.mv)*(1+(d.aj||0)/100);{const r=RP[d.g],r0=R0[d.g],a=M
 D.forEach(d=>{let x=1+rate*d.v;d.y=[x];for(let i=1;i<3;i++){x=1+(x-1)*ret(d.g,d.a+.7+i-1);d.y.push(x)}
 if(d.s.length){const N=cf.c?d.s.length:1;d.so=0;for(let i=0;i<N;i++)d.so+=d.y[i]-d.s[i];d.nc=nota(d.so)}else{d.so=null;d.nc=null}const z=d.y[0]-1;d.nj=100*z/(z+15);d.fx=d.so===null?null:(1-cf.k)*d.nj+cf.k*(50+50*d.so/(Math.abs(d.so)+30));d.ix=d.fx===null?null:Math.round(d.fx);d.nj=Math.round(d.nj);d.q=null});
 D.sort((a,b)=>(a.so===null)-(b.so===null)||(a.so===null?b.y[0]-a.y[0]:b.fx-a.fx));let k=0;D.forEach(d=>{if(d.so!==null)d.q=++k});
-const TT={QB:1,RB:2,WR:3,TE:1,K:1,DE:2,DT:2,LB:3,CB:2,S:2},bom=d=>d.s.length&&d.ix>=(d.g==='CB'||d.g==='DT'||d.g==='S'?20:50),N={};D.forEach(d=>{if(bom(d))N[d.t+d.g]=(N[d.t+d.g]||0)+1});
-D.forEach(d=>{const o=[];if(!d.u&&d.g!=='K'&&bom(d)&&d.nj>=(d.g==='CB'||d.g==='DT'||d.g==='S'?20:35)){if(Q.CF[d.t]<0)o.push('dono estourado');if(N[d.t+d.g]>TT[d.g])o.push('dono tem '+N[d.t+d.g]+' '+d.g+' bons')}d.mi=o.length?o:null})}
+TT={QB:1,RB:2,WR:3,TE:1,K:1,DE:2,DT:2,LB:3,CB:2,S:2};const bom=d=>d.s.length&&d.ix>=(d.g==='CB'||d.g==='DT'||d.g==='S'?20:50),N={};D.forEach(d=>{if(bom(d))N[d.t+d.g]=(N[d.t+d.g]||0)+1});
+{const G={};D.forEach(d=>{d.dp=0;if(d.s.length)(G[d.t+'|'+d.g]=G[d.t+'|'+d.g]||[]).push(d)});FO={};
+for(const k in G){G[k].sort((a,b)=>b.nj-a.nj||b.y[0]-a.y[0]).forEach((d,i)=>d.dp=i+1)}
+TMS.forEach(t=>PS.slice(1).forEach(g=>{const L=G[t+'|'+g]||[];let v=0;for(let i=0;i<TT[g];i++)v+=L[i]?L[i].nj:0;(FO[g]=FO[g]||[]).push({t,L,v:v/TT[g]})}));
+for(const g in FO){FO[g].sort((a,b)=>a.v-b.v||a.L.length-b.L.length);FO[g].forEach((x,i)=>x.f=i+1)}}
+D.forEach(d=>{const o=[];if(!d.u&&d.g!=='K'&&bom(d)&&d.nj>=(d.g==='CB'||d.g==='DT'||d.g==='S'?20:35)){if(Q.CF[d.t]<0)o.push('dono estourado');if(d.dp>1&&N[d.t+d.g]>TT[d.g])o.push('dono tem '+N[d.t+d.g]+' '+d.g+' bons')}d.mi=o.length?o:null})}
 const FX=[[1,8,'1ª rodada, 1 a 8'],[9,16,'1ª rodada, 9 a 16'],[17,24,'1ª rodada, 17 a 24'],[25,36,'2ª rodada, 1 a 12'],[37,48,'2ª rodada, 13 a 24'],[49,72,'3ª rodada'],[73,96,'4ª rodada']],pk=n=>Math.ceil(n/24)+'.'+String((n-1)%24+1).padStart(2,'0');let vt96=false;
 function prova(){const M=Q.DR.map(([n,i])=>({n,d:DI[i]})),md=L=>L.reduce((a,b)=>a+b,0)/L.length;
 $('pv').tBodies[0].innerHTML=FX.map(([a,z,l])=>{const L=M.filter(x=>x.n>=a&&x.n<=z).map(x=>x.d),ok=L.filter(d=>d.nj>=35).length,re=md(L.map(d=>d.y[0])),sa=md(L.map(d=>d.s[0]||0));return '<tr><td><b style="font-size:inherit">'+l+'</b></td><td><b>'+ok+' de '+L.length+'</b></td><td>'+Math.round(md(L.map(d=>d.nj)))+'</td><td>'+din(re)+'</td><td>'+din(sa)+'</td><td>'+sg(re-sa)+'</td></tr>'}).join('');
 const cl=x=>'<tr'+(x.d.u?' class="me"':'')+'><td>'+pk(x.n)+'</td><td><b style="font-size:inherit">'+es(x.d.n)+'</b><br><small style="color:var(--ink2)">'+x.d.p+' · '+es(x.d.t)+'</small></td><td style="color:'+cor(x.d.nj)+'"><b>'+x.d.nj+'</b></td><td>'+(x.d.av[2]===null?'—':nb(x.d.av[2]))+'</td></tr>',B=[...M].sort((a,b)=>b.d.nj-a.d.nj);
 $('pl').tBodies[0].innerHTML=(vt96?M:B.slice(0,12)).map(cl).join('');$('pt9').textContent=vt96?'As 96 escolhas, na ordem do draft':'Os 12 calouros com a maior nota';$('pb').textContent=vt96?'Ver só os 12 melhores':'Ver as 96 escolhas'}
+function fracos(){bt('fp',PS.slice(1).map(g=>[g,g]),pf,k=>{pf=k;fracos()});const F=FO[pf];
+$('ft').tBodies[0].innerHTML=F.slice(0,8).map(x=>{const sb=PS.slice(1).filter(g=>g!==pf&&g!=='K').map(g=>[g,FO[g].find(y=>y.t===x.t)]).filter(([g,y])=>y.f>=17).sort((a,b)=>b[1].f-a[1].f).slice(0,3).map(a=>a[0]).join(', '),c=Q.CF[x.t];
+return '<tr'+(x.t===NOS?' class="me"':'')+'><td><b style="font-size:inherit">'+es(x.t)+'</b></td><td>'+(x.L.slice(0,TT[pf]).map(d=>es(d.n)+' ('+d.nj+')').join(', ')||'ninguém')+'</td><td>'+(sb||'—')+'</td><td style="color:'+(c<0?'var(--bad,#ff8a8a)':'inherit')+'">'+(c===undefined?'—':sg(c))+'</td></tr>'}).join('');
+const n=F.find(x=>x.t===NOS);$('fn').textContent='Entre parênteses, a nota do jogador. "Sobra em" são as posições em que o time está entre os 8 melhores. A gente é o '+(25-n.f)+'º melhor de 24 em '+pf+'.'}
 function vorp(){const V=Q.VP[cf.p],RP=Q.RP[cf.p],L=PS.slice(1).map(g=>({g,q:V[g][0]-V[g][2]})).sort((a,b)=>b.q-a.q);
 $('vt').tBodies[0].innerHTML=L.map(({g,q})=>'<tr><td data-l="Posição"><b>'+g+'</b></td>'+V[g].map((v,i)=>'<td data-l="'+['1º','6º','12º','24º'][i]+'">'+(v===null?'—':'<b>+'+nb(Math.max(0,v-RP[g]))+'</b>')+'</td>').join('')+'<td data-l="Um reserva faz">'+nb(RP[g])+'</td><td data-l="Queda do 1º ao 12º">'+nb(q)+'</td></tr>').join('');$('vtn').textContent='Pontos de: '+PT[cf.p].toLowerCase()+'. Maior queda: '+L[0].g+' e '+L[1].g+'. Menor: '+L[L.length-1].g+'.'}
 const so=SRT($('ix'),()=>{n=40;draw()});
 $('tm').innerHTML='<option value="">Todos</option>'+[...new Set(D.map(d=>d.t))].sort((a,b)=>a.localeCompare(b)).map(t=>'<option>'+es(t)+'</option>').join('');
 const bt=(id,L,cur,fn)=>{$(id).innerHTML=L.map(([k,l])=>'<button type="button" data-k="'+k+'" aria-pressed="'+(String(k)===String(cur))+'">'+l+'</button>').join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.k)}};
-function cfg(){const up=(k,v)=>{cf[k]=+v;n=40;calc();cfg();draw();cmp();vorp();prova()};
+function cfg(){const up=(k,v)=>{cf[k]=+v;n=40;calc();cfg();draw();cmp();vorp();fracos();prova()};
 bt('cp',PT.map((l,i)=>[i,l]),cf.p,v=>up('p',v));$('cpn').textContent='Usando '+PN[cf.p]+'.';bt('cw',[[0,'0%'],[.25,'25%'],[.5,'50%'],[.75,'75%'],[1,'100%']],cf.w,v=>up('w',v));
 bt('ck',[[0,'0%'],[.25,'25%'],[.5,'50%'],[.75,'75%'],[1,'100%']],cf.k,v=>up('k',v));bt('cv0',[[1,'Com'],[0,'Sem']],cf.v,v=>up('v',v));bt('cc',[[1,'Inteiro'],[0,'Só 2027']],cf.c,v=>up('c',v));$('rs').hidden=Object.keys(DF).every(k=>cf[k]===DF[k])}
-$('rs').onclick=()=>{cf={...DF};calc();cfg();draw();cmp();vorp();prova()};
+$('rs').onclick=()=>{cf={...DF};calc();cfg();draw();cmp();vorp();fracos();prova()};
 const sc=x=>'<span class="sc"><b style="color:'+cor(x)+'">'+x+'</b><i><u style="width:'+x+'%;background:'+cor(x)+'"></u></i></span>';
 const anos=d=>'<table class="yr"><tr class="yy"><th>Ano</th><th>Pontos</th><th>Rende</th><th>Ganha</th><th>Sobra</th></tr>'+[0,1,2].map(i=>'<tr class="yy"'+(!cf.c&&i?' style="opacity:.45"':'')+'><td>'+(2027+i)+'</td><td>'+nb(Math.max(0,d.pj[i]))+'</td><td>'+din(d.y[i])+'</td><td>'+(i<d.s.length?din(d.s[i]):'—')+'</td><td>'+(i<d.s.length?sg(d.y[i]-d.s[i]):'—')+'</td></tr>').join('')+'</table><p class="note" style="margin:0 0 8px">Pontos: nossa projeção por jogo.</p>';
 const ajb=d=>'<p style="margin:0">Acha que ele vale mais ou menos? Ajuste do grupo:</p><div class="ajs" data-id="'+d.id+'">'+[-30,-20,-10,0,10,20,30].map(v=>'<button type="button" data-v="'+v+'" aria-pressed="'+((d.aj||0)===v)+'">'+(v>0?'+':v<0?'−':'')+Math.abs(v)+'%</button>').join('')+'</div>';
@@ -228,24 +243,24 @@ o.push('<b>Rende:</b> '+din(d.y[0])+' por ano<small>É o que a liga paga hoje po
 if(d.s.length)o.push('<b>Menos o salário:</b> '+sg(d.so)+(cf.c&&d.s.length>1?' em '+d.s.length+' anos':' em 2027'),'<b>Notas:</b> jogador '+d.nj+' e contrato '+d.nc+'<small>No contrato, 50 é empate.</small>','<b>Índice: '+d.ix+' ('+NL[nv(d.ix)].toLowerCase()+')</b><small>'+Math.round(100-cf.k*100)+'% jogador e '+Math.round(cf.k*100)+'% contrato.</small>');else o.push('<b>Nota do jogador: '+d.nj+'</b>');return '<ol class="st">'+o.map(x=>'<li>'+x+'</li>').join('')+'</ol>'};
 const m3=(d,t)=>!d.a3?'—':nb(d.a3[0])+(d.a3[2]<3?(t?' (só '+d.a3[2]+(d.a3[2]>1?' anos)':' ano)'):'<small style="display:block;color:var(--ink2);font-size:12px">só '+d.a3[2]+(d.a3[2]>1?' anos':' ano')+'</small>'):'');
 const sem=d=>d.t==='Livre'?'livre':'vence agora',selo=d=>{const o=[];if(d.rs)o.push(['rp',d.rs===3?'repetiu 3 anos':'repetiu 2 anos']);if(d.cl)o.push(['cl','até o 4º ano']);if(d.ra)o.push(['ra','fora do radar']);if(m==='b'&&d.mi)d.mi.forEach(x=>o.push(['ra',x]));if(d.aj)o.push(['aj','ajuste '+(d.aj>0?'+':'−')+Math.abs(d.aj)+'%']);return o.length?'<span class="sl">'+o.map(x=>'<em class="'+x[0]+'">'+x[1]+'</em>').join('')+'</span>':''};
-const base=d=>Math.floor(d.a)+' anos'+(d.z?', '+d.z:'')+(d.r===null?'':', regular em '+d.r+'% dos jogos')+'.';
+const base=d=>Math.floor(d.a)+' anos'+(d.z?', '+d.z:'')+(d.r===null?'':', regular em '+d.r+'% dos jogos')+'.'+(d.dp?' É o '+d.g+d.dp+' '+(d.u?'do nosso time':'do '+es(d.t))+'.':'');
 function draw(){bt('md',MD,m,k=>{m=k;n=40;so.reset();draw()});bt('ps',PS.map(x=>[x,x]),p,k=>{p=k;n=40;draw()});
-const q=$('q').value.trim().toLowerCase(),t=$('tm').value,lv=m==='l',fs=+$('fs').value,fi=+$('fi').value,fa=+$('fa').value,fr=+$('fr').value;$('fs').disabled=$('fa').disabled=lv;
-let L=D.filter(d=>(lv?d.so===null:m==='r'?d.rs>=2:m==='f'?d.ra:m==='b'?d.mi:d.so!==null)&&(m!=='n'||d.u)&&(m!=='j'||d.cl)&&(p==='Todas'||d.g===p)&&(!t||d.t===t)&&(!q||acha(d,q))&&(lv||!fs||d.s.length&&d.s[0]<=fs)&&(!fi||d.a<fi+1)&&(lv||!fa||d.s.length>=fa)&&(!fr||d.r!==null&&d.r>=fr));
+const q=$('q').value.trim().toLowerCase(),t=$('tm').value,lv=m==='l',fs=+$('fs').value,fi=+$('fi').value,fa=+$('fa').value,fr=+$('fr').value,fd=+$('fd').value,fw=$('fw').value;$('fd').disabled=lv;$('fs').disabled=$('fa').disabled=lv;
+let L=D.filter(d=>(lv?d.so===null:m==='r'?d.rs>=2:m==='f'?d.ra:m==='b'?d.mi:d.so!==null)&&(m!=='n'||d.u)&&(m!=='j'||d.cl)&&(p==='Todas'||d.g===p)&&(!t||d.t===t)&&(!q||acha(d,q))&&(lv||!fs||d.s.length&&d.s[0]<=fs)&&(!fi||d.a<fi+1)&&(lv||!fa||d.s.length>=fa)&&(!fr||d.r!==null&&d.r>=fr)&&(lv||!fd||d.dp&&(fd===1?d.dp===1:fd===2?d.dp>1:d.dp>TT[d.g]))&&(!fw||d.t!=='Livre'&&fraco(d.t,fw)));
 $('mdn').textContent=MDS[m];$('ct').textContent=L.length+(L.length===1?' jogador':' jogadores')+'. Pontos: '+PT[cf.p].toLowerCase()+'.';
-const C=[['Jogador',d=>d.n,'','t'],...(lv?[]:[['Índice',d=>d.fx],['Nota jogador',d=>d.nj],['Nota contrato',d=>d.so]]),['Pos.',d=>d.p,'','t'],['Time',d=>d.t,'','t'],['Média 2026',d=>d.av[2]],['Média 3 anos',d=>d.a3&&d.a3[0]],['Rende',d=>d.y[0]],...(lv?[]:[['Salário 2027',d=>d.s.length?d.s[0]:null],['Anos',d=>d.s.length]]),['Regularidade',d=>d.r]];
+const C=[['Jogador',d=>d.n,'','t'],...(lv?[]:[['Índice',d=>d.fx],['Nota jogador',d=>d.nj],['Nota contrato',d=>d.so]]),['Pos. no time',d=>d.dp?d.g+String(d.dp).padStart(2,'0'):d.g+'99','','t'],['Time',d=>d.t,'','t'],['Média 2026',d=>d.av[2]],['Média 3 anos',d=>d.a3&&d.a3[0]],['Rende',d=>d.y[0]],...(lv?[]:[['Salário 2027',d=>d.s.length?d.s[0]:null],['Anos',d=>d.s.length]]),['Regularidade',d=>d.r]];
 L=so.sort(C,L);const td=(x,c)=>'<td'+(c?' class="'+c+'"':'')+'>'+x+'</td>';
-$('ix').tBodies[0].innerHTML=L.slice(0,n).map(d=>'<tr'+(d.u?' class="me"':'')+'><td class="c1"><button type="button" class="nm" aria-expanded="false" data-i="'+D.indexOf(d)+'">'+(d.q?d.q+'º ':'')+es(d.n)+'<i></i>'+selo(d)+'<small>'+d.p+' · '+es(d.t)+' · média 2026: '+(d.av[2]===null?'—':nb(d.av[2]))+' · 3 anos: '+m3(d,1)+(lv?'':d.s.length?' · ganha '+din(d.s[0])+' · jogador '+d.nj+' · contrato '+d.nc:' · '+sem(d)+' · jogador '+d.nj)+'</small></button></td>'+(lv?'':td(d.ix===null?'—':sc(d.ix),'vl')+td('<b>'+d.nj+'</b>')+td('<b style="color:'+cor(d.nc)+'">'+(d.nc===null?'—':d.nc)+'</b>'))+td(d.p)+td(es(d.t))+td(d.av[2]===null?'—':nb(d.av[2]))+td(m3(d))+td(din(d.y[0]),lv?'vl':'')+(lv?'':td(d.s.length?din(d.s[0]):sem(d))+td(d.s.length||'—'))+td(d.r===null?'—':d.r+'%')+'</tr>').join('')||'<tr class="dt"><td colspan="12">Ninguém com esses filtros. Tire algum deles.</td></tr>';
+$('ix').tBodies[0].innerHTML=L.slice(0,n).map(d=>'<tr'+(d.u?' class="me"':'')+'><td class="c1"><button type="button" class="nm" aria-expanded="false" data-i="'+D.indexOf(d)+'">'+(d.q?d.q+'º ':'')+es(d.n)+'<i></i>'+selo(d)+'<small>'+d.p+' · '+es(d.t)+(d.dp?' ('+d.g+d.dp+' do time)':'')+' · média 2026: '+(d.av[2]===null?'—':nb(d.av[2]))+' · 3 anos: '+m3(d,1)+(lv?'':d.s.length?' · ganha '+din(d.s[0])+' · jogador '+d.nj+' · contrato '+d.nc:' · '+sem(d)+' · jogador '+d.nj)+'</small></button></td>'+(lv?'':td(d.ix===null?'—':sc(d.ix),'vl')+td('<b>'+d.nj+'</b>')+td('<b style="color:'+cor(d.nc)+'">'+(d.nc===null?'—':d.nc)+'</b>'))+td(d.dp?d.g+d.dp:d.p)+td(es(d.t))+td(d.av[2]===null?'—':nb(d.av[2]))+td(m3(d))+td(din(d.y[0]),lv?'vl':'')+(lv?'':td(d.s.length?din(d.s[0]):sem(d))+td(d.s.length||'—'))+td(d.r===null?'—':d.r+'%')+'</tr>').join('')||'<tr class="dt"><td colspan="12">Ninguém com esses filtros. Tire algum deles.</td></tr>';
 $('mais').hidden=L.length<=n}
 
 const ler=t=>String(t||'').split(',').forEach(x=>{const [i,v]=x.split(':');if(DI[i]&&[-30,-20,-10,10,20,30].includes(+v))DI[i].aj=+v}),grava=()=>{const t=D.filter(d=>d.aj).map(d=>d.id+':'+d.aj).join(',');try{localStorage.setItem('indice_ajustes',t)}catch(e){}return t},temAj=()=>{const n=D.filter(d=>d.aj).length;$('ajx').hidden=!n;$('ajn').textContent=n+(n===1?' jogador ajustado':' jogadores ajustados')+' por vocês. Fica salvo só neste aparelho.'};
-const refaz=()=>{calc();draw();cmp();temAj();prova()};$('pb').onclick=()=>{vt96=!vt96;prova()};
+const refaz=()=>{calc();draw();cmp();temAj();fracos();prova()};$('pb').onclick=()=>{vt96=!vt96;prova()};
 $('ajc').onclick=async()=>{const u=location.href.split('#')[0]+'#aj='+grava();try{await navigator.clipboard.writeText(u);$('ajm').textContent='Link copiado. Quem abrir vê os mesmos ajustes.'}catch(e){$('ajm').textContent=u}};
 $('ajl').onclick=()=>{D.forEach(d=>d.aj=0);grava();$('ajm').textContent='';refaz()};
 $('ix').addEventListener('click',e=>{const b=e.target.closest('.ajs button');if(!b)return;const d=DI[b.parentNode.dataset.id];d.aj=+b.dataset.v;grava();refaz();const n=[...document.querySelectorAll('#ix .nm')].find(x=>D[x.dataset.i]===d);if(n){n.click();n.scrollIntoView({block:'center'})}});
 $('ix').onclick=e=>{const b=e.target.closest('.nm');if(!b)return;const r=b.closest('tr'),o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);if(o){r.nextElementSibling.remove();return}
 const d=D[b.dataset.i];r.insertAdjacentHTML('afterend','<tr class="dt"><td colspan="12"><p>'+base(d)+'</p>'+ajb(d)+passos(d)+anos(d)+(d.s.length?ren(d):'<p>Pagar até '+din(d.y[0])+' por ano fica no preço justo.</p>')+'</td></tr>')};
-['q','tm','fs','fi','fa','fr'].forEach(i=>$(i).addEventListener(i==='q'?'input':'change',()=>{n=40;draw()}));$('mais').onclick=()=>{n+=40;draw()};
+$('fw').innerHTML+=PS.slice(1).map(g=>'<option>'+g+'</option>').join('');['q','tm','fs','fi','fa','fr','fd','fw'].forEach(i=>$(i).addEventListener(i==='q'?'input':'change',()=>{n=40;draw()}));$('mais').onclick=()=>{n+=40;draw()};
 const lab=d=>d.n+' ('+d.p+', '+d.t+')',X={};D.forEach(d=>X[lab(d).toLowerCase()]=d);
 const ach=v=>{v=v.trim().toLowerCase();if(!v)return null;if(X[v])return X[v];const f=D.filter(d=>acha(d,v));return f.length===1?f[0]:f.length?'mais':'nada'};
 function cmp(){const V=[0,1,2].map(i=>$('j'+i).value).map(v=>[v,ach(v)]),ok=[...new Set(V.map(x=>x[1]).filter(d=>d&&typeof d==='object'))];
@@ -255,6 +270,6 @@ h+='<div class="card ver">'+(dif<=5?'No índice, ficam muito perto: <b>'+es(a[0]
 $('cv').innerHTML=h;$('cm').innerHTML=ok.map(d=>'<div class="card"><h3>'+es(d.n)+'</h3><p class="note" style="margin:0 0 8px">'+d.p+' · '+es(d.t)+(d.q?' · '+d.q+'º no ranking':'')+'</p>'+(d.so!==null?sc(d.ix):'<p>Sem contrato para 2027.</p>')+'<p class="note" style="margin:8px 0">'+base(d)+'</p>'+selo(d)+passos(d)+anos(d)+(d.s.length?ren(d):'')+'</div>').join('')}
 [0,1,2].forEach(i=>$('j'+i).oninput=cmp);
 {const h=location.hash.match(/^#aj=([\d:,-]+)$/);if(h)ler(h[1]);else try{ler(localStorage.getItem('indice_ajustes'))}catch(e){}}
-calc();temAj();$('dl').innerHTML=D.map(d=>'<option value="'+es(lab(d))+'">').join('');cfg();draw();vorp();prova();window.__ix={D,get cf(){return cf}}}</script>
+calc();temAj();$('dl').innerHTML=D.map(d=>'<option value="'+es(lab(d))+'">').join('');cfg();draw();vorp();fracos();prova();window.__ix={D,get cf(){return cf}}}</script>
 <footer class="w" style="padding:10px 18px 40px"><p class="note">Fontes: Fantasy Black Belt, Sleeper e FantasyPros. Ideia do EVA: Éder, Neimar e Thiago. Os números não se atualizam sozinhos.</p></footer>
 </body></html>
