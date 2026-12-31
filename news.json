@@ -1,5 +1,19 @@
 [
 {
+"id": "2026-12-31-josh-jacobs",
+"tag": "liga",
+"titulo": "Josh Jacobs não estará em campo de treino na quinta-feira",
+"texto": "Packers RB Josh Jacobs perde o primeiro treino da semana devido a lesão, mas foi apenas um passo a passo Impacto: Josh Jacobs é titular do Mad Bulls, nosso adversário da semana.",
+"quando": "31/12/2026 19:30",
+"ts": "2026-12-31T19:30-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/josh-jacobs-not-practice-field-223032422.html",
+"auto": true,
+"jogador": "Josh Jacobs",
+"titulo_en": "Josh Jacobs not on practice field Thursday",
+"pt": true
+},
+{
 "id": "2026-12-31-maxx-crosby",
 "tag": "liga",
 "titulo": "Maxx Crosby retorna aos treinos antes do confronto Las Vegas Raiders Semana 17 contra Arizona Cardinals",
@@ -67,6 +81,20 @@
 "auto": true,
 "jogador": "Bryce Young",
 "titulo_en": "Chuba Hubbard a Pro Bowl snub, Panthers have no selections despite winning NFC South",
+"pt": true
+},
+{
+"id": "2026-12-30-josh-jacobs",
+"tag": "liga",
+"titulo": "Josh Jacobs: Tendência para problema quádruplo",
+"texto": "Jacobs não participou da caminhada de quinta-feira devido a uma lesão no quadríceps, relata Rob Demovsky, da ESPN.com. Impacto: Josh Jacobs é titular do Mad Bulls, nosso adversário da semana.",
+"quando": "30/12/2026 23:16",
+"ts": "2026-12-30T23:16-03:00",
+"fonte": "RotoWire",
+"url": "https://www.rotowire.com//football/player/josh-jacobs-13582",
+"auto": true,
+"jogador": "Josh Jacobs",
+"titulo_en": "Josh Jacobs: Tending to quad issue",
 "pt": true
 },
 {
