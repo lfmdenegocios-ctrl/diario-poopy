@@ -1,5 +1,19 @@
 [
 {
+"id": "2026-12-31-devonta-smith",
+"tag": "nosso",
+"titulo": "Relatório de lesão Eagles: DeVonta Smith entre os principais jogadores que perderam o treino novamente",
+"texto": "Notícias e atualizações de quinta-feira. Impacto: DeVonta Smith (WR) está no nosso elenco — titular.",
+"quando": "31/12/2026 20:02",
+"ts": "2026-12-31T20:02-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/eagles-injury-report-devonta-smith-230220115.html",
+"auto": true,
+"jogador": "DeVonta Smith",
+"titulo_en": "Eagles Injury Report: DeVonta Smith among key players who missed practice again",
+"pt": true
+},
+{
 "id": "2026-12-31-josh-jacobs",
 "tag": "liga",
 "titulo": "Josh Jacobs não estará em campo de treino na quinta-feira",
