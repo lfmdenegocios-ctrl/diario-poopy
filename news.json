@@ -1,5 +1,33 @@
 [
 {
+"id": "2027-01-01-devonta-smith",
+"tag": "nosso",
+"titulo": "Eagles-49ers Final Injury Report: DeVonta Smith among 5 ruled OUT, Jalen Carter doubtful",
+"texto": "Week 17 game status updates. Impacto: DeVonta Smith (WR) está no nosso elenco — titular.",
+"quando": "01/01/2027 18:49",
+"ts": "2027-01-01T18:49-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/eagles-49ers-final-injury-report-214956419.html",
+"auto": true,
+"jogador": "DeVonta Smith",
+"titulo_en": "Eagles-49ers Final Injury Report: DeVonta Smith among 5 ruled OUT, Jalen Carter doubtful",
+"pt": false
+},
+{
+"id": "2027-01-01-josh-jacobs",
+"tag": "liga",
+"titulo": "Packers Injury Report: Josh Jacobs remains out; Sean Rhyan added",
+"texto": "Matt LaFleur claims that Josh Jacobs was injured against the Chicago Bears Impacto: Josh Jacobs é titular do Mad Bulls, nosso adversário da semana.",
+"quando": "01/01/2027 18:33",
+"ts": "2027-01-01T18:33-03:00",
+"fonte": "Yahoo Sports",
+"url": "https://sports.yahoo.com/nfl/articles/packers-injury-report-josh-jacobs-213346192.html",
+"auto": true,
+"jogador": "Josh Jacobs",
+"titulo_en": "Packers Injury Report: Josh Jacobs remains out; Sean Rhyan added",
+"pt": false
+},
+{
 "id": "2027-01-01-mike-sainristil",
 "tag": "liga",
 "titulo": "NFLPA names Commanders CB Mike Sainristil their Community MVP for Week 17",
