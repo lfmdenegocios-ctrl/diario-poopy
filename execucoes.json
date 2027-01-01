@@ -1198,5 +1198,15 @@
   "dados_ok": true,
   "alerta": false,
   "erro": null
+ },
+ {
+  "inicio": "2027-01-01T14:25-03:00",
+  "fim": "2027-01-01T14:26-03:00",
+  "minutos": 1,
+  "buscas_web": 3,
+  "noticias_novas": 0,
+  "dados_ok": true,
+  "alerta": false,
+  "erro": null
  }
 ]
